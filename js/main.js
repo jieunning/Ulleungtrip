@@ -645,8 +645,22 @@ var AI_RECO = {
         }
         svg.innerHTML = '<g stroke="' + color + '" stroke-width="0.42" stroke-dasharray="1.3 1.1" opacity="0.85" fill="none" class="pl-routeline">' + lines + '</g>' + arrows;
         pinBox.innerHTML = pts.map(function (p, k) {
-          return '<span class="pl-pin" style="left:' + p.x + '%;top:' + p.y + '%;background:' + color + '">' + (k + 1) + '</span>';
+          return '<span class="pl-pin" style="left:' + p.x + '%;top:' + p.y + '%;background:' + color + '" data-n="' + p.n + '" title="' + p.n + '">' + (k + 1) + '</span>';
         }).join('');
+        // 지도 핀 클릭 → 좌측 일정 리스트의 해당 장소로 스크롤 + 하이라이트 (PC 시안성 개선)
+        pinBox.querySelectorAll('.pl-pin').forEach(function (pin) {
+          pin.addEventListener('click', function () {
+            var name = pin.dataset.n, target = null;
+            resultEl.querySelectorAll('.pl-day[data-d="' + di + '"] .pl-item b').forEach(function (b) {
+              if (!target && b.textContent === name) target = b.closest('.pl-item');
+            });
+            if (!target) return;
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            resultEl.querySelectorAll('.pl-item.hl').forEach(function (x) { x.classList.remove('hl'); });
+            target.classList.add('hl');
+            setTimeout(function () { target.classList.remove('hl'); }, 2200);
+          });
+        });
         resultEl.querySelectorAll('.pl-daytab').forEach(function (t) { t.classList.toggle('on', parseInt(t.dataset.d, 10) === di); });
         resultEl.querySelectorAll('.pl-day').forEach(function (d) { d.classList.toggle('dim', parseInt(d.dataset.d, 10) !== di); });
       }
@@ -1389,4 +1403,33 @@ document.addEventListener('click', function (e) {
     });
   });
   render('dodong');
+})();
+
+
+// ── 홈: 긴 섹션 부분 접기 (전문가 피드백: 스크롤 길이 완화) ──
+(function () {
+  function clamp(el, h) {
+    if (!el || el.scrollHeight <= h + 140) return;
+    el.classList.add('clampable');
+    el.style.maxHeight = h + 'px';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'clamp-btn';
+    btn.textContent = '더 보기 ↓';
+    el.parentNode.insertBefore(btn, el.nextSibling);
+    btn.addEventListener('click', function () {
+      var open = el.classList.toggle('open');
+      el.style.maxHeight = open ? el.scrollHeight + 200 + 'px' : h + 'px';
+      btn.textContent = open ? '접기 ↑' : '더 보기 ↓';
+      if (!open) el.parentNode.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+  clamp(document.querySelector('.act-grid'), 330);
+  ['지금 뜨는 울릉 명소', '여행자들이 사랑한 숙소'].forEach(function (title) {
+    var h2 = Array.prototype.slice.call(document.querySelectorAll('h2')).filter(function (h) { return h.textContent.indexOf(title) >= 0; })[0];
+    if (!h2) return;
+    var sec = h2.closest('section, .section');
+    var grid = sec && sec.querySelector('.dest-grid.on, .stay-grid.on');
+    if (grid) clamp(grid.parentNode === sec ? grid : grid.parentNode, 340);
+  });
 })();
