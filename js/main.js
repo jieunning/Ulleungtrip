@@ -431,90 +431,228 @@ var AI_RECO = {
   });
 })();
 
-// ── AI 동선 플래너 ──
+// ── AI 동선 플래너 (5단계: 기간·출발일 / 동반 / 출발지·이동 / 숙소 / 테마) ──
 (function () {
   var body = document.getElementById('plBody');
   if (!body) return;
   var stepsEl = document.getElementById('plSteps'), prevBtn = document.getElementById('plPrev'), nextBtn = document.getElementById('plNext');
   var card = document.getElementById('plCard'), resultEl = document.getElementById('plResult');
 
-  var DUR = [{ t: '1박 2일', n: 1, e: '🗓️' }, { t: '2박 3일', n: 2, e: '📅', hot: true }, { t: '3박 4일', n: 3, e: '🗓️' }];
-  var COMP = [{ k: 'solo', t: '혼자', e: '🧍' }, { k: 'couple', t: '둘이서', e: '💑' }, { k: 'family', t: '아이와 가족', e: '👨‍👩‍👧' }, { k: 'friends', t: '친구들과', e: '🎒' }];
+  // 미니 인물 아이콘 (사이트 라인 아이콘과 톤 통일)
+  function svgWrap(inner) {
+    return '<svg class="pl-fig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
+  }
+  function fig(cx, r, ny) { // 사람: 머리 + 어깨 아치
+    var y = ny || 7.5, arc = r * 1.6;
+    return '<circle cx="' + cx + '" cy="' + y + '" r="' + r + '"/><path d="M' + (cx - arc) + ' 21c0-' + (arc * 1.5) + ' ' + (arc * 2) + '-' + (arc * 1.5) + ' ' + (arc * 2) + ' 0"/>';
+  }
+  var ICONS = {
+    solo: svgWrap(fig(12, 3.4)),
+    couple: svgWrap(fig(8, 3) + fig(16, 3)),
+    family: svgWrap(fig(7, 3) + fig(17, 3) + '<circle cx="12" cy="11.5" r="2.1"/><path d="M9.4 21c0-3.4 5.2-3.4 5.2 0"/>'),
+    parents: svgWrap(fig(6.5, 2.9) + fig(13.5, 2.9) + '<path d="M19.5 12v9M19.5 12c0-1.6 1.4-2 2-1.2"/>'),
+    friends: svgWrap(fig(5.5, 2.7) + fig(12, 2.7) + fig(18.5, 2.7))
+  };
+
+  var DUR = [{ t: '1박 2일', n: 1, e: '🗓️', d: '짧고 알차게' }, { t: '2박 3일', n: 2, e: '📅', hot: true, d: '울릉도 핵심 여행' }, { t: '3박 4일', n: 3, e: '🗓️', d: '독도까지 여유롭게' }];
+  var COMP = [
+    { k: 'solo', t: '나홀로', a: 1, c: 0 },
+    { k: 'couple', t: '커플·부부', a: 2, c: 0 },
+    { k: 'family', t: '아이동반 가족', a: 2, c: 1 },
+    { k: 'parents', t: '부모님 동반', a: 3, c: 0 },
+    { k: 'friends', t: '친구들과', a: 3, c: 0 }
+  ];
+  var PORTS = [
+    { k: 'pohang', t: '포항', ship: '포항 → 울릉(사동) 쾌속선', dur: '약 3시간 30분' },
+    { k: 'gangneung', t: '강릉', ship: '강릉 → 울릉(저동) 쾌속선', dur: '약 3시간' },
+    { k: 'mukho', t: '묵호(동해)', ship: '묵호 → 울릉(도동) 쾌속선', dur: '약 3시간' },
+    { k: 'hupo', t: '후포(울진)', ship: '후포 → 울릉(사동) 쾌속선', dur: '약 2시간 30분' },
+    { k: 'auto', t: '잘 모르겠어요', auto: true }
+  ];
+  var MOVES = [
+    { k: 'mycar', t: '내 차로 편하게', s: '내 차 (선적)', tip: '차량 선적 가능한 배편으로 추천해요' },
+    { k: 'rent', t: '렌터카로 자유롭게', s: '렌터카', tip: '' },
+    { k: 'bus', t: '버스로 여유롭게', s: '버스', tip: '' },
+    { k: 'walk', t: '도보', s: '도보', tip: '' },
+    { k: 'taxi', t: '택시', s: '택시', tip: '' },
+    { k: 'auto', t: '추천받기', s: '렌터카', auto: true }
+  ];
+  var STAYP = [
+    { k: 'value', t: '실속 있게', d: '모텔·호스텔·민박·가성비 펜션' },
+    { k: 'hotel', t: '편안한 호텔', d: '관광호텔·상급 호텔' },
+    { k: 'familyroom', t: '가족과 여유롭게', d: '리조트·가족형 호텔·넓은 펜션' },
+    { k: 'emo', t: '감성 숙소', d: '펜션·스테이·뷰 좋은 숙소' },
+    { k: 'auto', t: '숙소도 추천해줘', d: '동행·이동·일정에 맞춰 AI가 자동 선정', auto: true }
+  ];
+  // 여행 테마 8종 (여행사 자문 반영)
   var THEMES = [
-    { k: '산', t: '산·자연', img: 'images/spot-nari.jpg' },
-    { k: '바다', t: '바다·해안', img: 'images/walk-haengnam.jpg' },
-    { k: '액티비티', t: '액티비티', img: 'images/hero3.jpg' },
-    { k: '미식', t: '미식', img: 'images/food-honghap.jpg' },
-    { k: '카페', t: '카페', img: 'images/kids-yerimwon.jpg' },
-    { k: '사진', t: '사진 스팟', img: 'images/drive-samseonam.jpg' },
-    { k: '섬', t: '섬 속의 섬', img: 'images/hero2.jpg' },
-    { k: '가족', t: '가족 체험', img: 'images/kids-cablecar.jpg' }
+    { k: '자연', t: '자연·절경', img: 'images/spot-nari.jpg' },
+    { k: '트레킹', t: '트레킹·산책', img: 'images/walk-haengnam.jpg' },
+    { k: '독도', t: '독도여행', img: 'images/hero2.jpg' },
+    { k: '바다체험', t: '바다·체험', img: 'images/hero3.jpg' },
+    { k: '미식', t: '울릉미식', img: 'images/food-honghap.jpg' },
+    { k: '사진', t: '사진·감성', img: 'images/drive-samseonam.jpg' },
+    { k: '역사', t: '역사·문화', img: 'images/spot-cablecar.jpg' },
+    { k: '힐링', t: '여유·힐링', img: 'images/kids-yerimwon.jpg' }
   ];
   var POIS = [
-    { n: '태하향목 모노레일 · 대풍감', type: 'spot', area: '서면', x: 20, y: 41.5, th: ['사진', '바다', '산'], img: 'images/spot-monorail.jpg', fam: 1 },
-    { n: '독도전망대 케이블카', type: 'spot', area: '울릉읍 도동', x: 62, y: 64.5, th: ['액티비티', '사진', '가족'], img: 'images/spot-cablecar.jpg', fam: 1 },
-    { n: '행남해안산책로', type: 'spot', area: '도동 ↔ 저동', x: 79, y: 61, th: ['바다', '산', '사진'], img: 'images/walk-haengnam.jpg' },
-    { n: '관음도', type: 'spot', area: '북면', x: 84.5, y: 19, th: ['섬', '바다', '가족'], img: 'images/spot-gwaneumdo.jpg', fam: 1 },
-    { n: '나리분지', type: 'spot', area: '북면', x: 53, y: 41, th: ['산', '가족'], img: 'images/spot-nari.jpg' },
-    { n: '성인봉 등반', type: 'spot', area: '나리분지 출발', x: 50, y: 50, th: ['산', '액티비티'], img: 'images/walk-seonginbong.jpg' },
-    { n: '봉래폭포', type: 'spot', area: '울릉읍 사동', x: 57.5, y: 52, th: ['산', '가족'], img: 'images/kids-bongnae.jpg', fam: 1 },
-    { n: '예림원', type: 'spot', area: '북면', x: 36, y: 36, th: ['사진', '가족'], img: 'images/kids-yerimwon.jpg', fam: 1 },
-    { n: '삼선암', type: 'spot', area: '북면', x: 60.5, y: 20.5, th: ['사진', '바다'], img: 'images/drive-samseonam.jpg' },
-    { n: '통구미 거북바위', type: 'spot', area: '서면', x: 46.5, y: 79.5, th: ['사진', '바다'], img: 'images/drive-geobuk.jpg' },
-    { n: '해양 체험 (스노클링·카약)', type: 'spot', area: '저동 · 천부', x: 72, y: 40, th: ['액티비티', '바다'], img: 'images/hero3.jpg' },
-    { n: '독도 (여객선 왕복)', type: 'spot', area: '저동항 출발', x: 87.5, y: 84.5, th: ['섬', '바다'], img: 'images/hero2.jpg', dokdo: 1 },
+    { n: '태하향목 모노레일 · 대풍감', type: 'spot', area: '서면', x: 20, y: 41.5, th: ['자연', '사진'], img: 'images/spot-monorail.jpg', fam: 1, ez: 1 },
+    { n: '독도전망대 케이블카', type: 'spot', area: '울릉읍 도동', x: 62, y: 64.5, th: ['자연', '사진', '역사'], img: 'images/spot-cablecar.jpg', fam: 1, ez: 1 },
+    { n: '행남해안산책로', type: 'spot', area: '도동 ↔ 저동', x: 79, y: 61, th: ['트레킹', '사진', '바다체험'], img: 'images/walk-haengnam.jpg' },
+    { n: '관음도', type: 'spot', area: '북면', x: 84.5, y: 19, th: ['자연', '트레킹'], img: 'images/spot-gwaneumdo.jpg', fam: 1 },
+    { n: '나리분지', type: 'spot', area: '북면', x: 53, y: 41, th: ['자연', '힐링'], img: 'images/spot-nari.jpg', ez: 1 },
+    { n: '성인봉 등반', type: 'spot', area: '나리분지 출발', x: 50, y: 50, th: ['트레킹'], img: 'images/walk-seonginbong.jpg' },
+    { n: '봉래폭포', type: 'spot', area: '울릉읍 사동', x: 57.5, y: 52, th: ['자연', '힐링'], img: 'images/kids-bongnae.jpg', fam: 1, ez: 1 },
+    { n: '예림원', type: 'spot', area: '북면', x: 36, y: 36, th: ['사진', '힐링'], img: 'images/kids-yerimwon.jpg', fam: 1, ez: 1 },
+    { n: '삼선암', type: 'spot', area: '북면', x: 60.5, y: 20.5, th: ['자연', '사진'], img: 'images/drive-samseonam.jpg', ez: 1 },
+    { n: '통구미 거북바위', type: 'spot', area: '서면', x: 46.5, y: 79.5, th: ['자연', '사진'], img: 'images/drive-geobuk.jpg', ez: 1 },
+    { n: '해양 체험 (스노클링·카약·낚시)', type: 'spot', area: '저동 · 천부', x: 72, y: 40, th: ['바다체험'], img: 'images/hero3.jpg' },
+    { n: '독도박물관 · 향토사료관', type: 'spot', area: '도동', x: 63.5, y: 63, th: ['역사'], fam: 1, ez: 1 },
+    { n: '독도 (여객선 왕복)', type: 'spot', area: '저동항 출발', x: 87.5, y: 84.5, th: ['독도', '바다체험'], img: 'images/hero2.jpg', dokdo: 1 },
     { n: '홍합밥 골목', type: 'food', area: '도동', x: 63, y: 66, th: ['미식'], img: 'images/food-honghap.jpg' },
     { n: '따개비칼국수집', type: 'food', area: '저동', x: 74, y: 57, th: ['미식'], img: 'images/food-ttagaebi.jpg' },
     { n: '울릉 약소불고기', type: 'food', area: '도동', x: 61, y: 68, th: ['미식'], img: 'images/food-yakso.jpg' },
-    { n: '나리분지 산채식당', type: 'food', area: '나리', x: 52, y: 43, th: ['미식', '산'], img: 'images/food-sanchae.jpg' },
-    { n: '저동항 회센터', type: 'food', area: '저동', x: 75.5, y: 58.5, th: ['미식', '바다'] },
-    { n: '오션뷰 카페', type: 'cafe', area: '북면 해안', x: 40, y: 24, th: ['카페', '바다', '사진'] },
-    { n: '도동 골목 카페', type: 'cafe', area: '도동', x: 62.5, y: 66.5, th: ['카페'] }
+    { n: '나리분지 산채식당', type: 'food', area: '나리', x: 52, y: 43, th: ['미식', '자연'], img: 'images/food-sanchae.jpg' },
+    { n: '저동항 회센터', type: 'food', area: '저동', x: 75.5, y: 58.5, th: ['미식', '바다체험'] },
+    { n: '오션뷰 카페', type: 'cafe', area: '북면 해안', x: 40, y: 24, th: ['힐링', '사진'] },
+    { n: '도동 골목 카페', type: 'cafe', area: '도동', x: 62.5, y: 66.5, th: ['힐링'] }
   ];
-  var STAY_BY = {
+  var STAY_BY_PREF = {
+    value: { n: '살로메스테이', type: 'stay', area: '도동', x: 63, y: 65 },
+    hotel: { n: '섬바디 관광호텔', type: 'stay', area: '도동', x: 62.5, y: 65.5 },
+    familyroom: { n: '울릉 대아리조트', type: 'stay', area: '사동', x: 55, y: 72 },
+    emo: { n: '코스모스 울릉도', type: 'stay', area: '북면', x: 33, y: 22 }
+  };
+  var STAY_BY_COMP = {
     solo: { n: '살로메스테이', type: 'stay', area: '도동', x: 63, y: 65 },
     couple: { n: '코스모스 울릉도', type: 'stay', area: '북면', x: 33, y: 22 },
     family: { n: '울릉 대아리조트', type: 'stay', area: '사동', x: 55, y: 72 },
+    parents: { n: '울릉 대아리조트', type: 'stay', area: '사동', x: 55, y: 72 },
     friends: { n: '상일펜션', type: 'stay', area: '사동', x: 56, y: 70 }
   };
   var DAY_COLORS = ['#00aebd', '#1c2554', '#f5a623', '#18a558'];
   var TYPE_LABEL = { spot: '여행지', food: '음식점', cafe: '카페', stay: '숙소', port: '항구' };
 
-  var step = 0, sel = { dur: 1, comp: 'couple', themes: [] };
+  function nextFriday() {
+    var d = new Date();
+    d.setDate(d.getDate() + ((5 - d.getDay() + 7) % 7 || 7));
+    return d;
+  }
+  function fmtDate(d) {
+    var w = ['일', '월', '화', '수', '목', '금', '토'];
+    return d.getFullYear() + '. ' + String(d.getMonth() + 1).padStart(2, '0') + '. ' + String(d.getDate()).padStart(2, '0') + ' (' + w[d.getDay()] + ')';
+  }
+  function toInput(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  var step = 0, TOTAL = 5;
+  var sel = {
+    dur: 1, dateMode: 'auto', date: nextFriday(),
+    comp: 'couple', adults: 2, kids: 0,
+    port: null, move: null,
+    stay: null, themes: []
+  };
 
   function renderSteps() {
-    stepsEl.innerHTML = [0, 1, 2].map(function (i) {
-      return '<b class="' + (i === step ? 'on' : (i < step ? 'done' : '')) + '">0' + (i + 1) + '</b>' + (i < 2 ? '<i></i>' : '');
+    var arr = [];
+    for (var i = 0; i < TOTAL; i++) arr.push(i);
+    stepsEl.innerHTML = arr.map(function (i) {
+      return '<b class="' + (i === step ? 'on' : (i < step ? 'done' : '')) + '">0' + (i + 1) + '</b>' + (i < TOTAL - 1 ? '<i></i>' : '');
     }).join('');
   }
+
+  function pills(list, selKey, dataAttr) {
+    return '<div class="pl-pills">' + list.map(function (o) {
+      return '<button type="button" class="pl-pill' + (sel[selKey] === o.k ? ' on' : '') + '" data-' + dataAttr + '="' + o.k + '">' + o.t + (o.auto ? ' <em>AI</em>' : '') + '</button>';
+    }).join('') + '</div>';
+  }
+
   function render() {
     renderSteps();
     prevBtn.style.visibility = step === 0 ? 'hidden' : 'visible';
-    nextBtn.textContent = step === 2 ? '완료' : '다음';
+    nextBtn.textContent = step === TOTAL - 1 ? '완료' : '다음';
     var html = '';
     if (step === 0) {
-      html = '<p class="pl-sub">일정이 길수록 섬을 더 깊게 볼 수 있어요.</p><h3 class="pl-q">여행 기간을<br>선택해 주세요.</h3><div class="pl-opts">'
+      html = '<p class="pl-sub">일정이 길수록 섬을 더 깊게 볼 수 있어요.</p><h3 class="pl-q">언제, 얼마나<br>머무르시나요?</h3><div class="pl-opts">'
         + DUR.map(function (d, i) {
-          return '<button type="button" class="pl-opt' + (sel.dur === i ? ' on' : '') + '" data-i="' + i + '"><span>' + d.e + '</span><b>' + d.t + '</b>' + (d.hot ? '<em>인기</em>' : '') + '</button>';
-        }).join('') + '</div>';
+          return '<button type="button" class="pl-opt' + (sel.dur === i ? ' on' : '') + '" data-i="' + i + '"><span>' + d.e + '</span><b>' + d.t + '</b><small class="pl-optd">' + d.d + '</small>' + (d.hot ? '<em>인기</em>' : '') + '</button>';
+        }).join('') + '</div>'
+        + '<div class="pl-grouplabel">출발 날짜가 정해졌나요?</div>'
+        + '<div class="pl-datebox">'
+        + '<button type="button" class="pl-pill' + (sel.dateMode === 'set' ? ' on' : '') + '" data-dm="set">📅 날짜가 정해졌어요</button>'
+        + '<button type="button" class="pl-pill' + (sel.dateMode === 'auto' ? ' on' : '') + '" data-dm="auto">추천 날짜로 먼저 둘러볼게요 <em>AI</em></button>'
+        + '</div>'
+        + (sel.dateMode === 'set'
+          ? '<div class="pl-datepick"><input type="date" id="plDate" value="' + toInput(sel.date) + '"></div>'
+          : '<p class="pl-datehint"><b>' + fmtDate(sel.date) + ' 출발</b> 일정으로 먼저 만들어볼게요. 실제 여행 날짜는 언제든 변경할 수 있어요.</p>');
     } else if (step === 1) {
-      html = '<p class="pl-sub">동행에 따라 동선과 숙소가 달라져요.</p><h3 class="pl-q">누구와 함께<br>떠나시나요?</h3><div class="pl-opts">'
+      html = '<p class="pl-sub">동행에 따라 동선과 숙소가 달라져요.</p><h3 class="pl-q">누구와 함께<br>떠나시나요?</h3><div class="pl-opts pl-opts5">'
         + COMP.map(function (c) {
-          return '<button type="button" class="pl-opt' + (sel.comp === c.k ? ' on' : '') + '" data-k="' + c.k + '"><span>' + c.e + '</span><b>' + c.t + '</b></button>';
+          return '<button type="button" class="pl-opt' + (sel.comp === c.k ? ' on' : '') + '" data-k="' + c.k + '"><span>' + ICONS[c.k] + '</span><b>' + c.t + '</b></button>';
+        }).join('') + '</div>'
+        + '<div class="pl-grouplabel">인원을 조정할 수 있어요</div>'
+        + '<div class="pl-steppers">'
+        + '<div class="pl-stepper"><span>성인</span><button type="button" data-st="a-">−</button><b>' + sel.adults + '</b><button type="button" data-st="a+">+</button></div>'
+        + '<div class="pl-stepper"><span>아동</span><button type="button" data-st="c-">−</button><b>' + sel.kids + '</b><button type="button" data-st="c+">+</button></div>'
+        + '</div>';
+    } else if (step === 2) {
+      html = '<p class="pl-sub">출발 지역과 이동 방법에 따라 배편과 여행 동선이 달라져요.</p><h3 class="pl-q">어떻게 울릉도로 떠나고,<br>여행하고 싶으세요?</h3>'
+        + '<div class="pl-grouplabel">① 울릉도로 가는 배는 어디에서 타실까요?</div>' + pills(PORTS, 'port', 'port')
+        + (sel.port === 'auto' ? '<p class="pl-datehint">배편이 많고 가장 많이 이용하는 <b>포항</b>으로 추천해 드릴게요.</p>' : '')
+        + '<div class="pl-grouplabel">② 울릉도에서는 어떻게 이동하고 싶으세요?</div>' + pills(MOVES, 'move', 'move')
+        + (sel.move === 'mycar' ? '<p class="pl-datehint">내 차로 여행을 선택하면 <b>차량 선적이 가능한 배편</b>으로 추천해 드려요.</p>' : '')
+        + (sel.move === 'auto' ? '<p class="pl-datehint">섬 안 이동이 자유로운 <b>렌터카</b>로 추천해 드릴게요.</p>' : '');
+    } else if (step === 3) {
+      html = '<p class="pl-sub">숙소 취향과 여행 동선을 함께 고려해 추천해드려요.</p><h3 class="pl-q">어떤 숙소에서<br>머물고 싶으세요?</h3>'
+        + '<div class="pl-pills pl-pills-col">' + STAYP.map(function (o) {
+          return '<button type="button" class="pl-pill pl-pill-wide' + (sel.stay === o.k ? ' on' : '') + '" data-stay="' + o.k + '"><b>' + o.t + (o.auto ? ' <em>AI</em>' : '') + '</b><small>' + o.d + '</small></button>';
         }).join('') + '</div>';
     } else {
       html = '<p class="pl-sub">마지막으로 이번 여행의 테마를 정해볼까요?</p><h3 class="pl-q">원하는 여행 테마를 2개 이상<br>선택해 주세요. (최대 4개)</h3><div class="pl-themes">'
         + THEMES.map(function (t) {
-          return '<button type="button" class="pl-theme' + (sel.themes.indexOf(t.k) >= 0 ? ' on' : '') + '" data-k="' + t.k + '"><img src="' + t.img + '" alt="" loading="lazy"><b>' + t.t + '</b></button>';
+          return '<button type="button" class="pl-theme' + (sel.themes.indexOf(t.k) >= 0 ? ' on' : '') + '" data-k="' + t.k + '">' + (t.img ? '<img src="' + t.img + '" alt="" loading="lazy">' : '') + '<b>' + t.t + '</b></button>';
         }).join('') + '</div>';
     }
     body.innerHTML = html;
+
     body.querySelectorAll('.pl-opt').forEach(function (b) {
       b.addEventListener('click', function () {
         if (step === 0) sel.dur = parseInt(b.dataset.i, 10);
-        else sel.comp = b.dataset.k;
+        else if (step === 1) {
+          sel.comp = b.dataset.k;
+          var c = COMP.filter(function (x) { return x.k === sel.comp; })[0];
+          sel.adults = c.a; sel.kids = c.c;
+        }
         render();
       });
+    });
+    body.querySelectorAll('[data-dm]').forEach(function (b) {
+      b.addEventListener('click', function () { sel.dateMode = b.dataset.dm; render(); });
+    });
+    var dateInput = document.getElementById('plDate');
+    if (dateInput) dateInput.addEventListener('change', function () {
+      var v = dateInput.value.split('-');
+      if (v.length === 3) sel.date = new Date(+v[0], +v[1] - 1, +v[2]);
+    });
+    body.querySelectorAll('[data-st]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.dataset.st;
+        if (k === 'a+') sel.adults = Math.min(9, sel.adults + 1);
+        if (k === 'a-') sel.adults = Math.max(1, sel.adults - 1);
+        if (k === 'c+') sel.kids = Math.min(9, sel.kids + 1);
+        if (k === 'c-') sel.kids = Math.max(0, sel.kids - 1);
+        render();
+      });
+    });
+    body.querySelectorAll('[data-port]').forEach(function (b) {
+      b.addEventListener('click', function () { sel.port = b.dataset.port; render(); });
+    });
+    body.querySelectorAll('[data-move]').forEach(function (b) {
+      b.addEventListener('click', function () { sel.move = b.dataset.move; render(); });
+    });
+    body.querySelectorAll('[data-stay]').forEach(function (b) {
+      b.addEventListener('click', function () { sel.stay = b.dataset.stay; render(); });
     });
     body.querySelectorAll('.pl-theme').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -527,13 +665,31 @@ var AI_RECO = {
   }
   prevBtn.addEventListener('click', function () { if (step > 0) { step--; render(); } });
   nextBtn.addEventListener('click', function () {
-    if (step < 2) { step++; render(); return; }
-    if (sel.themes.length < 2) { alertMsg(); return; }
+    if (step === 2) {
+      if (!sel.port) { hint('배 타는 곳을 선택해 주세요! 모르시면 "잘 모르겠어요"를 눌러주세요.'); return; }
+      if (!sel.move) { hint('울릉도 안에서의 이동 방법을 선택해 주세요!'); return; }
+    }
+    if (step === 3 && !sel.stay) { hint('숙소 취향을 선택해 주세요! 고민되면 "숙소도 추천해줘"를 눌러주세요.'); return; }
+    if (step < TOTAL - 1) { step++; render(); return; }
+    if (sel.themes.length < 2) { hint('테마를 2개 이상 선택해 주세요! (최대 4개)'); return; }
     showResult();
   });
-  function alertMsg() {
+  function hint(msg) {
     var q = body.querySelector('.pl-q');
-    q.innerHTML = '테마를 <em style="color:#e0685f;font-style:normal">2개 이상</em> 선택해 주세요! (최대 4개)';
+    q.innerHTML = '<em style="color:#e0685f;font-style:normal">' + msg + '</em>';
+  }
+
+  function resolvedPort() {
+    var p = PORTS.filter(function (x) { return x.k === (sel.port === 'auto' ? 'pohang' : sel.port); })[0];
+    return p;
+  }
+  function resolvedMove() {
+    var m = MOVES.filter(function (x) { return x.k === sel.move; })[0] || MOVES[1];
+    return m;
+  }
+  function resolvedStay() {
+    if (sel.stay && sel.stay !== 'auto' && STAY_BY_PREF[sel.stay]) return STAY_BY_PREF[sel.stay];
+    return STAY_BY_COMP[sel.comp];
   }
 
   function buildCourse() {
@@ -542,10 +698,12 @@ var AI_RECO = {
     function score(p) {
       var s = 0;
       p.th.forEach(function (t) { if (themes.indexOf(t) >= 0) s += 2; });
-      if (comp === 'family' && p.fam) s += 2;
+      if ((comp === 'family' || sel.kids > 0) && p.fam) s += 2;
+      if (comp === 'parents' && p.ez) s += 2;
       if (comp === 'couple' && p.th.indexOf('사진') >= 0) s += 1;
-      if (comp === 'friends' && p.th.indexOf('액티비티') >= 0) s += 1;
-      if (comp === 'solo' && p.th.indexOf('산') >= 0) s += 1;
+      if (comp === 'friends' && p.th.indexOf('바다체험') >= 0) s += 1;
+      if (comp === 'solo' && p.th.indexOf('트레킹') >= 0) s += 1;
+      if (sel.move === 'walk' && (p.area.indexOf('도동') >= 0 || p.area.indexOf('저동') >= 0)) s += 2;
       return s;
     }
     function pick(type) {
@@ -554,11 +712,14 @@ var AI_RECO = {
       if (c.length) { used[c[0].n] = 1; return c[0]; }
       return null;
     }
-    var stay = STAY_BY[comp], plan = [];
+    var stay = resolvedStay(), port = resolvedPort(), move = resolvedMove(), plan = [];
     for (var d = 1; d <= days; d++) {
       var items = [];
-      if (d === 1) items.push({ n: '도동항 · 사동항 도착', type: 'port', area: '울릉도 입도' });
-      if (d === 2 && themes.indexOf('섬') >= 0) {
+      if (d === 1) {
+        items.push({ n: port.t + '항 출항 — ' + port.ship, type: 'port', area: '여객선 ' + port.dur });
+        items.push({ n: '울릉도 도착 · ' + move.s + ' 이동 시작', type: 'port', area: move.k === 'mycar' ? '차량 선적 하선' : move.s + '로 섬 안 이동' });
+      }
+      if (d === 2 && themes.indexOf('독도') >= 0) {
         var dk = POIS.filter(function (p) { return p.dokdo; })[0];
         used[dk.n] = 1; items.push(dk);
       } else {
@@ -566,9 +727,9 @@ var AI_RECO = {
       }
       var f = pick('food'); if (f) items.push(f);
       var s2 = pick('spot'); if (s2) items.push(s2);
-      if (themes.indexOf('카페') >= 0) { var cf = pick('cafe'); if (cf) items.push(cf); }
+      if (themes.indexOf('힐링') >= 0) { var cf = pick('cafe'); if (cf) items.push(cf); }
       if (d <= nights) items.push(Object.assign({}, stay));
-      if (d === days) items.push({ n: '도동항 · 사동항 출항', type: 'port', area: '여행 마무리' });
+      if (d === days) items.push({ n: '울릉도 출항 → ' + port.t + ' 귀항', type: 'port', area: '여행 마무리 · ' + port.dur });
       plan.push(items);
     }
     return plan;
@@ -576,10 +737,11 @@ var AI_RECO = {
 
   function showResult() {
     card.style.display = 'none';
-    resultEl.innerHTML = '<div class="pl-loading">🤖 AI가 취향과 실시간 변수를 분석해 동선을 계산하고 있어요...</div>';
+    resultEl.innerHTML = '<div class="pl-loading">🤖 AI가 배편·이동·취향을 함께 분석해 동선을 계산하고 있어요...</div>';
     setTimeout(function () {
       var plan = buildCourse();
       var compT = COMP.filter(function (c) { return c.k === sel.comp; })[0].t;
+      var port = resolvedPort(), move = resolvedMove();
       var total = 0, dist = 0;
       plan.forEach(function (day) {
         var prev = null;
@@ -592,11 +754,10 @@ var AI_RECO = {
         });
       });
       var km = Math.max(10, Math.round(dist * 0.11 + plan.length * 3));
-      // 예상 경비 비중
       var ex = { t: 40, s: 35, f: 25 };
-      if (sel.comp === 'family') { ex.s += 6; ex.t -= 3; ex.f -= 3; }
+      if (sel.comp === 'family' || sel.comp === 'parents') { ex.s += 6; ex.t -= 3; ex.f -= 3; }
       if (sel.themes.indexOf('미식') >= 0) { ex.f += 8; ex.t -= 4; ex.s -= 4; }
-      if (sel.themes.indexOf('액티비티') >= 0) { ex.t += 6; ex.s -= 3; ex.f -= 3; }
+      if (sel.themes.indexOf('바다체험') >= 0) { ex.t += 6; ex.s -= 3; ex.f -= 3; }
 
       var daysHtml = '', dayTabs = '';
       plan.forEach(function (day, di) {
@@ -610,14 +771,15 @@ var AI_RECO = {
         daysHtml += '</div>';
       });
 
+      var peopleT = '성인 ' + sel.adults + (sel.kids ? ' · 아동 ' + sel.kids : '') + '명';
       resultEl.innerHTML =
-        '<div class="pl-sum"><div><span class="pl-sum-badge">' + DUR[sel.dur].t + '</span><h3>당신을 위한 울릉 여행코스</h3>'
+        '<div class="pl-sum"><div><span class="pl-sum-badge">' + fmtDate(sel.date) + ' 출발 · ' + DUR[sel.dur].t + '</span><h3>당신을 위한 울릉 여행코스</h3>'
         + '<p>' + compT + ' · 테마 ' + sel.themes.map(function (t) { return '#' + t; }).join(' ') + ' · 총 ' + total + '곳 추천</p></div>'
         + '<button class="btn btn-ghost" id="plRetry" type="button">다시 만들기</button></div>'
         + '<div class="pl-stats">'
-        + '<div class="pl-stat"><span>여행 기간</span><b>' + DUR[sel.dur].t + '</b><small>여객선 일정에 맞춰 조정 가능</small></div>'
-        + '<div class="pl-stat"><span>동행</span><b>' + compT + '</b><small>동행 맞춤 숙소 포함</small></div>'
-        + '<div class="pl-stat"><span>총 이동 거리</span><b>약 ' + km + 'km</b><small>섬 내 이동 기준</small></div>'
+        + '<div class="pl-stat"><span>여행 기간</span><b>' + DUR[sel.dur].t + '</b><small>' + fmtDate(sel.date) + ' 출발 · 변경 가능</small></div>'
+        + '<div class="pl-stat"><span>동행</span><b>' + compT + '</b><small>' + peopleT + ' · 맞춤 숙소 포함</small></div>'
+        + '<div class="pl-stat"><span>출발 · 이동</span><b>' + port.t + ' 출발 · ' + move.s + '</b><small>' + port.dur + ' · 섬 내 약 ' + km + 'km</small></div>'
         + '<div class="pl-stat pl-exp"><span>예상 경비 비중</span><div class="pl-bubbles">'
         + '<i class="bb1" style="width:' + (ex.t + 40) + 'px;height:' + (ex.t + 40) + 'px">' + ex.t + '%</i>'
         + '<i class="bb2" style="width:' + (ex.s + 40) + 'px;height:' + (ex.s + 40) + 'px">' + ex.s + '%</i>'
@@ -627,10 +789,9 @@ var AI_RECO = {
         + '<div class="pl-res"><div class="pl-days">' + daysHtml + '</div>'
         + '<div class="pl-mapwrap"><div class="pl-daytabs">' + dayTabs + '</div>'
         + '<div class="pl-map"><img src="images/map.jpg" alt="울릉도 지도"><svg class="pl-routes" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div id="plPins"></div></div>'
-        + '<p class="pl-maphint">Day 탭을 누르면 그날의 이동 동선이 지도에 표시돼요.</p></div></div>'
-        + '<div class="notice">날씨·운항·혼잡도에 따라 동선이 자동으로 조정돼요. 출발 전 최신 정보를 확인하세요.</div>';
+        + '<p class="pl-maphint">Day 탭을 누르면 그날의 이동 동선이 지도에 표시돼요. 핀을 누르면 일정에서 위치를 찾아드려요.</p></div></div>'
+        + '<div class="notice">날씨·운항·혼잡도에 따라 동선이 자동으로 조정돼요. ' + (move.k === 'mycar' ? '차량 선적은 선사 사전 예약이 필요해요. ' : '') + '출발 전 최신 정보를 확인하세요.</div>';
 
-      // ── 지도: 선택한 Day의 동선 라인 + 화살표 ──
       var svg = resultEl.querySelector('.pl-routes'), pinBox = document.getElementById('plPins');
       function drawDay(di) {
         var color = DAY_COLORS[di % DAY_COLORS.length];
