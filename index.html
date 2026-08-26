@@ -3,101 +3,329 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>숙소 목록 — 울릉트립 관리자 (데모)</title>
-<meta name="robots" content="noindex">
+<title>울릉트립 — 울릉도 여행의 시작</title>
+<meta name="description" content="울릉도 여행 정보: 명소, 추천 코스, 맛집, 뱃길 안내를 한곳에서.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="admin.css">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="layout">
-<aside class="sb">
-  <div class="sb-logo"><i>🌊</i>울릉트립 관리자</div>
-  <nav></nav>
-</aside>
-<div class="main">
-  <div class="topbar">
-    <span class="crumb">숙박 관리 &nbsp;›&nbsp; <b>숙소 목록 (전체)</b></span>
-    <div class="top-right">
-      <span class="bell">🔔<em>12</em></span>
-      <span class="who"><i>👤</i>관리자님 ▾</span>
-    </div>
-  </div>
-  <div class="content">
-    <div class="page-head">
-      <h1>숙소 목록</h1><span class="cnt-badge">총 48개</span>
-      <span class="sp"></span>
-      <a href="stay-edit.html"><button class="btn btn-pri">+ 숙소 등록</button></a>
-    </div>
+<header class="site-header"><div class="wrap nav">
+<a class="logo" href="index.html"><img src="images/logo.png" alt="울릉트립"></a>
+<nav class="nav-links" id="navLinks"><a href="index.html" class="active">홈</a><a href="courses.html" class=""><em class="nav-ai">AI</em>추천 코스</a><a href="places.html" class="">볼거리</a><a href="experience.html" class="">즐길거리</a><a href="food.html" class="">먹거리·특산물</a><a href="stay.html" class="">숙박</a><a href="info.html" class="">여행 정보</a></nav>
+<div class="nav-side"><span class="chip-sm">₩ KRW</span><span class="chip-sm">한국어</span><span class="avatar">지</span>
+<button class="menu-btn" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button></div>
+</div></header>
 
-    <div class="panel">
-      <div class="filters">
-        <span class="search">🔍 <input placeholder="숙소명 검색"></span>
-        <select><option>숙소 유형 전체</option><option>호텔</option><option>리조트</option><option>펜션</option><option>모텔</option><option>민박</option><option>호스텔</option><option>기타</option></select>
-        <select><option>지역 전체</option><option>도동</option><option>저동</option><option>사동</option><option>천부</option><option>나리</option></select>
-        <select><option>운영 상태 전체</option><option>운영중</option><option>휴업중</option><option>시즌 운영</option></select>
-        <select><option>등급 전체</option><option>★5</option><option>★4</option><option>★3 이하</option></select>
-        <button class="btn btn-ghost" onclick="toast('필터를 초기화했습니다 (데모)')">초기화</button>
-        <button class="btn btn-pri" onclick="toast('검색 결과 8건 (데모)')">검색</button>
-      </div>
-    </div>
+<div class="panel"><div class="wrap" style="padding-bottom:54px">
 
-    <div class="panel" style="padding:0;overflow-x:auto">
-      <table class="grid" id="stayTable">
-        <thead><tr>
-          <th>순위 ⇅</th><th>숙소 유형 ⇅</th><th>호텔명 ⇅</th><th>호텔 등급 ⇅</th><th>요금 ⓘ</th><th>지역</th><th>대표사진</th><th>운영 상태</th><th>최종 수정일 ⇅</th><th>관리</th>
-        </tr></thead>
-        <tbody></tbody>
-      </table>
-      <div style="display:flex;align-items:center;padding:0 16px">
-        <span style="font-size:12.5px;color:var(--ink3)">전체 48개 중 1–10개 표시</span>
-        <div class="pager" style="flex:1">
-          <button onclick="toast('데모입니다')">‹</button><button class="on">1</button><button onclick="toast('데모입니다')">2</button><button onclick="toast('데모입니다')">3</button><button onclick="toast('데모입니다')">4</button><button onclick="toast('데모입니다')">5</button><button onclick="toast('데모입니다')">…</button><button onclick="toast('데모입니다')">›</button>
-        </div>
-        <select style="border:1px solid var(--line);border-radius:8px;padding:7px 10px"><option>10개씩 보기</option><option>30개씩 보기</option><option>50개씩 보기</option></select>
-      </div>
-    </div>
+<div class="hero-media">
+<img class="hero-slide show" src="images/hero1.jpg" alt="울릉도 해안 풍경">
+<img class="hero-slide" src="images/hero2.jpg" alt="독도 전경">
+<img class="hero-slide" src="images/hero3.jpg" alt="울릉 바다 스노클링">
+<img class="hero-slide" src="images/hero4.jpg" alt="울릉도 항구 전경">
+<div class="hero-overlay"><h1>AI가 설계하는 나만의 울릉 여행</h1>
+<p>날씨·뱃길·취향까지 읽는 AI 맞춤 추천 — 명소부터 맛집까지 한 번에</p></div>
+<div class="hero-dots"><span class="on"></span><span></span><span></span><span></span></div>
+</div>
 
-    <div class="foot-note">
-      <b>안내</b>
-      · 숙소명을 클릭하면 숙소 상세 페이지로 이동합니다.<br>
-      · 요금 관리 버튼을 클릭하면 숙소의 객실별 요금 정보를 입력/수정할 수 있습니다.<br>
-      · 운영 상태가 '휴업' 또는 '시즌 운영'인 숙소는 AI 추천에서 제외될 수 있습니다.
-      <span style="float:right"><button class="btn btn-ghost" onclick="toast('도움말 (데모)')">❓ 도움말 보기</button></span>
-    </div>
-  </div>
+<a class="wx-strip" href="weather.html">
+<span class="wxs-live"><i></i>LIVE</span>
+<span class="wxs-item"><i><svg viewBox="0 0 48 48" class="ic"><defs><linearGradient id="hg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd76e"/><stop offset="1" stop-color="#f5a623"/></linearGradient></defs><circle cx="20" cy="19" r="10" fill="url(#hg1)"/><path d="M14 34a8 8 0 0 1 2-15.8A10 10 0 0 1 35 21a7 7 0 0 1 3 13z" fill="#e8f0f8" stroke="#d4e0ec" stroke-width="1.5"/></svg></i><b>26°</b> 울릉 오늘</span>
+<span class="wxs-div"></span>
+<span class="wxs-item"><i><svg viewBox="0 0 48 48" class="ic"><defs><linearGradient id="hg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb7f6"/><stop offset="1" stop-color="#3a72e0"/></linearGradient></defs><path d="M6 30c0-11 8-19 19-19-4 2.5-5.5 5-5.5 8 6.5-1.6 12 1.6 13.6 7-3.2-1.6-6.4-1.6-8.8 0 2.4 1.6 3.2 3.2 3.2 5.6H9a6.5 6.5 0 0 1-3-1.6z" fill="url(#hg2)"/></svg></i>파고 <b>0.8m</b></span>
+<span class="wxs-div"></span>
+<span class="wxs-item"><i><svg viewBox="0 0 48 48" class="ic"><defs><linearGradient id="hg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd8e2"/><stop offset="1" stop-color="#2eb4c4"/></linearGradient></defs><rect x="17" y="10" width="14" height="8" rx="2.5" fill="#fff" stroke="#cfe0ea" stroke-width="1.6"/><path d="M10 22h28l-4 12H14z" fill="url(#hg3)"/><path d="M7 39c3 2.4 6 2.4 9 0s6-2.4 9 0 6 2.4 9 0" stroke="#9fd4ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg></i>여객선 <b class="ok">정상 운항</b></span>
+<span class="wxs-div"></span>
+<span class="wxs-item"><i><svg viewBox="0 0 48 48" class="ic"><defs><linearGradient id="hg4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd8a0"/><stop offset="1" stop-color="#2f9e56"/></linearGradient></defs><path d="M8 34 20 12l8 13 4-6 8 15z" fill="url(#hg4)"/><circle cx="37" cy="9" r="4" fill="#ffd08a"/></svg></i>독도 접안 <b class="mid">보통</b></span>
+<span class="wxs-more">날씨 대시보드 →</span>
+</a>
+
+<div class="search-wrap"><div class="ai-card">
+<div class="ai-tabs">
+<button class="ai-chip" onclick="aiAsk('추천 여행코스 알려줘')"><svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd8e2"/><stop offset="1" stop-color="#2eb4c4"/></linearGradient></defs><path d="M9 4 4 5.6v14L9 18l6 1.6 5-1.6v-14L15 5.6z" fill="url(#m1)" opacity=".9"/><path d="M9 4v14M15 5.6v14" stroke="#fff" stroke-width="1.2"/></svg> 추천 여행코스 알려줘</button>
+<button class="ai-chip" onclick="aiAsk('배편 시간표 확인')"><svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb7f6"/><stop offset="1" stop-color="#3a72e0"/></linearGradient></defs><rect x="8.5" y="4.5" width="7" height="4.5" rx="1.2" fill="#cfe0f5"/><path d="M4 11h16l-2 6H6z" fill="url(#m2)"/><path d="M4 20c1.6 1 3.2 1 4.8 0s3.2-1 4.8 0 3.2 1 4.8 0" stroke="#9fd4ee" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg> 배편 시간표 확인</button>
+<button class="ai-chip" onclick="aiAsk('오늘 독도 갈 수 있어?')"><svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="m3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd8a0"/><stop offset="1" stop-color="#2f9e56"/></linearGradient></defs><path d="M4 18 11 6l4.4 7.6L17 11l3 7z" fill="url(#m3)"/><circle cx="18.5" cy="5.5" r="2.2" fill="#ffd08a"/></svg> 오늘 독도 갈 수 있어?</button>
+<button class="ai-chip" onclick="aiAsk('맛집 추천해줘')"><svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="m4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc46e"/><stop offset="1" stop-color="#f0864c"/></linearGradient></defs><path d="M4 11h16a8 8 0 0 1-16 0z" fill="url(#m4)"/><ellipse cx="12" cy="11" rx="7" ry="2.4" fill="#fff" opacity=".85"/></svg> 맛집 추천해줘</button>
+</div>
+<div class="ai-input-row">
+<input id="aiInput" type="text" placeholder="궁금한 걸 물어보세요 — 예: 내일 배 뜨나요?">
+<button class="ai-ask" onclick="aiAsk()">💬 AI 비서에게 묻기</button>
+</div>
+
+</div></div>
+
+<div class="section" style="padding-bottom:0">
+<div class="theme-banner">
+<img class="tb-bg" src="images/hero3.jpg" alt="울릉 바다" loading="lazy">
+<div class="tb-overlay"></div>
+<div class="tb-content">
+<div class="kicker">AI Custom Curation</div>
+<h2>취향대로 떠나는 <em>울릉</em></h2>
+<p>AI가 날씨·혼잡도·뱃길을 분석해 딱 맞는 코스를 추천해드려요 <a class="tb-arrow" href="courses.html">→</a></p>
+<div class="tb-live" id="tbLive">
+<span class="tbl-item">🌤️ 울릉 날씨 <b>20°C 흐림</b><i class="ok">양호</i></span>
+<span class="tbl-item">👥 관광지 혼잡도 <b>보통 45%</b><i class="mid">보통</i></span>
+<span class="tbl-item">⛴️ 선박 운항 <b>정상 운항</b><i class="ok">정상</i></span>
+</div>
+<div class="tb-cards">
+<a class="tb-card" href="courses.html"><span class="tb-match">🤖 매칭 94%</span><img src="images/kids-cablecar.jpg" alt="액티브 울릉"><h4>액티브 울릉</h4><span>1박 2일 | 인기</span></a>
+<a class="tb-card" href="courses.html"><span class="tb-match">🤖 매칭 91%</span><img src="images/food-honghap.jpg" alt="미식 탐방 코스"><h4>미식 탐방 코스</h4><span>당일 | 인기</span></a>
+<a class="tb-card" href="courses.html"><span class="tb-match">🤖 매칭 88%</span><img src="images/hero2.jpg" alt="독도 뱃길 코스"><h4>독도 뱃길 코스</h4><span>1박 2일 | 추천</span></a>
 </div>
 </div>
-<div class="demo-tag">DEMO · 기획 시안 — 실제 데이터가 아닙니다</div>
-<script src="admin.js"></script>
-<script>
-sidebar('list');
-var ROWS = [
-  ['호텔','t-hotel','코스모스 호텔',5,'저동','../images/stay-kosmos.jpg','on','2026-08-22'],
-  ['리조트','t-resort','씨앤뷰 리조트',4,'도동','../images/stay-lafeluz.jpg','on','2026-08-21'],
-  ['펜션','t-pension','바다정원 펜션',4,'사동','../images/stay-punggyeongchae.jpg','on','2026-08-21'],
-  ['모텔','t-motel','울릉모텔',3,'저동','../images/stay-daon.jpg','on','2026-08-20'],
-  ['민박','t-minbak','해안가 민박',3,'천부','../images/stay-yeonhajeong.jpg','on','2026-08-20'],
-  ['호스텔','t-hostel','울릉 백패커스 호스텔',3,'도동','../images/stay-binteum.jpg','on','2026-08-19'],
-  ['기타','t-etc','독도사랑 게스트하우스',3,'저동','../images/stay-aura.jpg','on','2026-08-19'],
-  ['호텔','t-hotel','한마음 호텔',4,'저동','../images/stay-beachon.jpg','on','2026-08-18'],
-  ['리조트','t-resort','울릉 대아리조트',4,'사동','../images/stay-daea.jpg','on','2026-08-18'],
-  ['펜션','t-pension','상일펜션',4,'사동','../images/stay-sangil.jpg','off','2026-08-17']
-];
-document.querySelector('#stayTable tbody').innerHTML = ROWS.map(function(r,i){
-  var stars=''; for(var s=0;s<5;s++) stars += s<r[3] ? '★' : '<i>★</i>';
-  return '<tr>'
-   +'<td>'+(i+1)+'</td>'
-   +'<td><span class="typechip '+r[1]+'">'+r[0]+'</span></td>'
-   +'<td><span class="stname" onclick="location.href=\'stay-edit.html\'">'+r[2]+'</span></td>'
-   +'<td><span class="stars">'+stars+'</span></td>'
-   +'<td><button class="btn-mini blue" onclick="location.href=\'room-price.html\'">요금 관리</button></td>'
-   +'<td>'+r[4]+'</td>'
-   +'<td><img class="thumb" src="'+r[5]+'" alt=""></td>'
-   +'<td><span class="state '+(r[6]==='on'?'s-on':'s-off')+'"><i></i>'+(r[6]==='on'?'운영중':'휴업중')+'</span></td>'
-   +'<td>'+r[7]+'</td>'
-   +'<td><button class="btn-mini" onclick="location.href=\'stay-edit.html\'">수정</button> <button class="btn-danger-o" onclick="toast(\'삭제는 데모에서 지원하지 않아요\')">삭제</button></td>'
-  +'</tr>';
-}).join('');
-</script>
+<div class="tb-search">
+<div class="tbs-field ux-dd" data-dd="theme"><label>취향대로 코스를 골라보세요</label>
+<button type="button" class="ux-value"><span>자연 생태 코스</span><i class="chev">▾</i></button>
+<div class="ux-panel">
+<div class="ux-opt on">자연 생태 코스</div><div class="ux-opt">액티브 울릉</div><div class="ux-opt">독도 뱃길 코스</div><div class="ux-opt">뚜벅이 힐링 코스</div><div class="ux-opt">미식 탐방 코스</div><div class="ux-opt">인생샷 사진 코스</div>
+</div></div>
+<div class="tbs-field ux-dd" data-dd="dep"><label>출발</label>
+<button type="button" class="ux-value"><span>날짜 선택</span><i>📅</i></button>
+<div class="ux-panel ux-cal"></div></div>
+<div class="tbs-field ux-dd" data-dd="ret"><label>도착</label>
+<button type="button" class="ux-value"><span>날짜 선택</span><i>📅</i></button>
+<div class="ux-panel ux-cal"></div></div>
+<div class="tbs-field ux-dd" data-dd="pax" style="border-right:none"><label>인원</label>
+<button type="button" class="ux-value"><span>성인 2</span><i class="chev">▾</i></button>
+<div class="ux-panel">
+<div class="ux-opt">성인 1</div><div class="ux-opt on">성인 2</div><div class="ux-opt">성인 3</div><div class="ux-opt">성인 4</div><div class="ux-opt">성인 2 · 아이 1</div><div class="ux-opt">성인 2 · 아이 2</div>
+</div></div>
+<button class="btn btn-primary" id="aiRecBtn" type="button">✨ AI 추천 받기</button>
+</div>
+<div class="tb-result" id="tbResult">
+<div class="tbr-bot">🤖</div>
+<div class="tbr-body">
+<b id="tbrTitle"></b>
+<p id="tbrText"></p>
+<a href="planner.html" class="tbr-link">AI 플래너로 전체 동선 만들기 →</a>
+</div>
+</div>
+</div>
+</div>
+
+</div></div>
+
+<div class="panel"><div class="wrap section">
+<div class="sec-head"><div><h2>지금 뜨는 울릉 명소</h2></div><a class="sec-link" href="places.html">전체 보기 →</a></div>
+<div class="chips" id="destChips"><button class="chip on" data-tag="drive">🚗 드라이브 코스</button><button class="chip" data-tag="sns">📸 SNS 핫플</button><button class="chip" data-tag="food">🍚 현지인 맛집</button><button class="chip" data-tag="walk">🥾 걷기 좋은 길</button><button class="chip" data-tag="kids">👨‍👩‍👧 아이와 함께</button></div>
+<div class="dest-grid on" data-tag="drive"><a class="dest-card" href="places.html"><img class="dest-ph" src="images/drive-iljudoro.jpg" alt="울릉 일주도로" loading="lazy"><div class="shade"></div><div class="txt"><h3>울릉 일주도로</h3><div class="from">울릉순환로 · 약 1시간 30분</div><p>섬을 한 바퀴, 창밖이 전부 절경인 44km</p></div></a><a class="dest-card" href="places.html"><img class="dest-ph" src="images/drive-samseonam.jpg" alt="삼선암" loading="lazy"><div class="shade"></div><div class="txt"><h3>삼선암</h3><div class="from">북면 해안</div><p>기암괴석이 이어지는 북면 해안도로 하이라이트</p></div></a><a class="dest-card" href="places.html"><img class="dest-ph" src="images/drive-taeha.jpg" alt="태하 ~ 현포 절경 구간" loading="lazy"><div class="shade"></div><div class="txt"><h3>태하 ~ 현포 절경 구간</h3><div class="from">서면 → 북면</div><p>대풍감 절벽과 노을이 아름다운 서북 해안길</p></div></a><a class="dest-card" href="places.html"><img class="dest-ph" src="images/drive-geobuk.jpg" alt="통구미 거북바위" loading="lazy"><div class="shade"></div><div class="txt"><h3>통구미 거북바위</h3><div class="from">서면 통구미</div><p>거북 모양 바위와 향나무 자생지, 인생샷 스팟</p></div></a></div><div class="dest-grid" data-tag="sns"><a class="dest-card" href="places.html"><img class="dest-ph" src="images/spot-monorail.jpg" alt="태하향목 모노레일" loading="lazy"><div class="shade"></div><div class="txt"><h3>태하향목 모노레일</h3><div class="from">왕복 4,000원대</div><p>대풍감 절경 스카이워크</p></div></a><a class="dest-card" href="places.html"><img class="dest-ph" src="images/spot-cablecar.jpg" alt="독도일출전망대" loading="lazy"><div class="shade"></div><div class="txt"><h3>독도일출전망대</h3><div class="from">왕복 7,500원</div><p>케이블카로 오르는 독도 조망</p></div></a><a class="dest-card" href="places.html"><img class="dest-ph" src="images/spot-gwaneumdo.jpg" alt="관음도" loading="lazy"><div class="shade"></div><div class="txt"><h3>관음도</h3><div class="from">입장 4,000원</div><p>연도교 건너 무인도 산책</p></div></a><a class="dest-card" href="places.html"><img class="dest-ph" src="images/spot-nari.jpg" alt="나리분지" loading="lazy"><div class="shade"></div><div class="txt"><h3>나리분지</h3><div class="from">무료 개방</div><p>울릉도 유일의 평지 마을</p></div></a></div><div class="dest-grid" data-tag="food"><a class="dest-card" href="places.html"><img class="dest-ph" src="images/food-honghap.jpg" alt="홍합밥 골목" loading="lazy"><div class="shade"></div><div class="txt"><h3>홍합밥 골목</h3><div class="from">도동 시가지</div><p>자연산 홍합을 듬뿍 넣어 지은 울릉도 대표 한 끼</p></div></a><a class="dest-card" href="places.html"><img class="dest-ph" src="images/food-ttagaebi.jpg" alt="따개비칼국수" loading="lazy"><div class="shade"></div><div class="txt"><h3>따개비칼국수</h3><div class="from">저동 · 도동</div><p>따개비 육수의 시원한 감칠맛, 현지인 해장 코스</p></div></a><a class="dest-card" href="places.html"><img class="dest-ph" src="images/food-yakso.jpg" alt="울릉 약소불고기" loading="lazy"><div class="shade"></div><div class="txt"><h3>울릉 약소불고기</h3><div class="from">도동 · 사동</div><p>산나물 먹고 자란 약소, 예약하고 가야 하는 집들</p></div></a><a class="dest-card" href="places.html"><img class="dest-ph" src="images/food-sanchae.jpg" alt="나리분지 산채식당" loading="lazy"><div class="shade"></div><div class="txt"><h3>나리분지 산채식당</h3><div class="from">북면 나리</div><p>명이·부지깽이·삼나물 한상. 재료 소진 시 마감</p></div></a></div><div class="dest-grid" data-tag="walk"><a class="dest-card" href="places.html"><img class="dest-ph" src="images/walk-haengnam.jpg" alt="행남해안산책로" loading="lazy"><div class="shade"></div><div class="txt"><h3>행남해안산책로</h3><div class="from">저동 ↔ 도동 · 2~3시간</div><p>절벽과 바다 사이를 걷는 울릉 대표 산책로</p></div></a><a class="dest-card" href="places.html"><img class="dest-ph" src="images/walk-naesujeon.jpg" alt="내수전 옛길" loading="lazy"><div class="shade"></div><div class="txt"><h3>내수전 옛길</h3><div class="from">내수전 ↔ 석포 · 약 2시간</div><p>옛 섬사람들이 걷던 원시림 숲길. 여름에도 서늘해요</p></div></a><a class="dest-card" href="places.html"><img class="dest-ph" src="images/walk-seonginbong.jpg" alt="성인봉 등반로" loading="lazy"><div class="shade"></div><div class="txt"><h3>성인봉 등반로</h3><div class="from">나리분지 출발 · 4~5시간</div><p>울릉도 최고봉(984m). 나리분지 코스가 완만한 편</p></div></a><a class="dest-card" href="places.html"><img class="dest-ph" src="images/walk-gwaneumdo.jpg" alt="관음도 산책로" loading="lazy"><div class="shade"></div><div class="txt"><h3>관음도 산책로</h3><div class="from">북면 천부 · 약 1시간</div><p>연도교 건너 한 바퀴, 가볍게 걷는 데크길</p></div></a></div><div class="dest-grid" data-tag="kids"><a class="dest-card" href="places.html"><img class="dest-ph" src="images/kids-cablecar.jpg" alt="독도전망대 케이블카" loading="lazy"><div class="shade"></div><div class="txt"><h3>독도전망대 케이블카</h3><div class="from">울릉읍 도동 · 왕복 7,500원</div><p>오르는 길 자체가 놀이가 되는 케이블카</p></div></a><a class="dest-card" href="places.html"><img class="dest-ph" src="images/kids-monorail.jpg" alt="태하향목 모노레일" loading="lazy"><div class="shade"></div><div class="txt"><h3>태하향목 모노레일</h3><div class="from">서면 태하 · 왕복 4,000원대</div><p>천천히 오르는 모노레일과 스카이워크 전망</p></div></a><a class="dest-card" href="places.html"><img class="dest-ph" src="images/kids-yerimwon.jpg" alt="예림원" loading="lazy"><div class="shade"></div><div class="txt"><h3>예림원</h3><div class="from">북면 · 입장 5,000원</div><p>절벽 위 정원 산책과 포토존, 아이 걸음에도 무리 없어요</p></div></a><a class="dest-card" href="places.html"><img class="dest-ph" src="images/kids-bongnae.jpg" alt="봉래폭포" loading="lazy"><div class="shade"></div><div class="txt"><h3>봉래폭포</h3><div class="from">울릉읍 사동 · 입장 2,000원대</div><p>삼단 폭포와 천연 에어컨 '풍혈', 여름 필수 코스</p></div></a></div>
+
+<a class="chart-banner" href="chart.html">
+<div class="cb-left"><span class="cb-ico">📊</span>
+<div><b>빅데이터가 알려주는 울릉 맛집차트</b><span>현지인 픽 vs 여행자 픽, 지금 울릉에서 뜨는 맛집은?</span></div>
+</div>
+<span class="btn btn-navy">차트 보러 가기 →</span>
+</a>
+</div></div>
+
+<div class="panel"><div class="wrap section">
+<div class="act-wrap">
+<div class="act-video">
+<video id="actPlayer" src="videos/activity.mp4" autoplay muted playsinline></video>
+<div class="act-shade"></div>
+<a class="act-more" href="experience.html">자세히 보기 →</a>
+<div class="act-caption"><b id="actCapT"></b><span id="actCapS"></span></div>
+<div class="act-bar">
+<div class="act-prog"><i id="actProg"></i></div>
+<button class="act-btn" id="actPrev" aria-label="이전 영상">‹</button>
+<button class="act-btn" id="actNext" aria-label="다음 영상">›</button>
+<button class="act-btn" id="actToggle" aria-label="재생/정지">❚❚</button>
+</div>
+</div>
+<div class="act-right">
+<div class="sec-head"><div><h2>이번 주말 추천 액티비티</h2><p>지금 울릉도에서 가장 인기 있는 액티비티예요</p></div><a class="sec-link" href="experience.html">더 보기 →</a></div>
+<div class="grid c2 act-grid"><a class="card pv-card" href="act.html?id=cruise"><div class="thumb"><span class="heart">♡</span><img src="images/deal-cruise.jpg" alt="독도 크루즈 투어" loading="lazy"></div>
+<div class="card-body"><div class="rate-row"><span class="rate-badge">4.6</span><b>아주 좋음</b><span>리뷰 214</span></div>
+<h3>독도 크루즈 투어</h3><div class="loc">저동항 출발</div><span class="deal-badge">주말 추천</span>
+<div class="price-row">1인 <b>₩약 55,000</b></div></div></a><a class="card pv-card" href="spot.html?id=cablecar"><div class="thumb"><span class="heart">♡</span><img src="images/deal-cablecar.jpg" alt="케이블카 + 전망대" loading="lazy"></div>
+<div class="card-body"><div class="rate-row"><span class="rate-badge">4.7</span><b>아주 좋음</b><span>리뷰 483</span></div>
+<h3>케이블카 + 전망대</h3><div class="loc">울릉읍 도동</div><span class="deal-badge">인기</span>
+<div class="price-row">1인 <b>₩왕복 7,500</b></div></div></a><a class="card pv-card" href="spot.html?id=monorail"><div class="thumb"><span class="heart">♡</span><img src="images/deal-monorail.jpg" alt="태하향목 모노레일" loading="lazy"></div>
+<div class="card-body"><div class="rate-row"><span class="rate-badge">4.8</span><b>아주 좋음</b><span>리뷰 356</span></div>
+<h3>태하향목 모노레일</h3><div class="loc">서면 태하리</div><span class="deal-badge">필수 코스</span>
+<div class="price-row">1인 <b>₩약 4,000</b></div></div></a><a class="card pv-card" href="spot.html?id=yerimwon"><div class="thumb"><span class="heart">♡</span><img src="images/deal-yerim.jpg" alt="예림원 정원 산책" loading="lazy"></div>
+<div class="card-body"><div class="rate-row"><span class="rate-badge">4.5</span><b>아주 좋음</b><span>리뷰 128</span></div>
+<h3>예림원 정원 산책</h3><div class="loc">북면 울릉순환로</div><span class="deal-badge">여유롭게</span>
+<div class="price-row">1인 <b>₩입장 5,000</b></div></div></a></div>
+</div>
+</div>
+</div></div>
+
+<div class="panel"><div class="wrap section">
+<div class="sights-map">
+<div class="map-left"><img class="map-img" src="images/map.jpg" alt="울릉도 일러스트 지도" loading="lazy">
+<div class="map-pin-layer"><button type="button" class="map-pin" data-region="eup" data-name="행남해안산책로" data-rname="울릉읍" data-img="images/walk-haengnam.jpg" style="left:79%;top:61%" aria-label="행남해안산책로"></button><button type="button" class="map-pin" data-region="eup" data-name="독도전망대 케이블카" data-rname="울릉읍" data-img="images/spot-cablecar.jpg" style="left:62%;top:64.5%" aria-label="독도전망대 케이블카"></button><button type="button" class="map-pin" data-region="eup" data-name="봉래폭포" data-rname="울릉읍" data-img="images/kids-bongnae.jpg" style="left:57.5%;top:52%" aria-label="봉래폭포"></button><button type="button" class="map-pin" data-region="seo" data-name="태하향목 모노레일 · 대풍감" data-rname="서면" data-img="images/spot-monorail.jpg" style="left:20%;top:41.5%" aria-label="태하향목 모노레일 · 대풍감"></button><button type="button" class="map-pin" data-region="seo" data-name="통구미 거북바위" data-rname="서면" data-img="images/drive-geobuk.jpg" style="left:46.5%;top:79.5%" aria-label="통구미 거북바위"></button><button type="button" class="map-pin" data-region="seo" data-name="태하 ~ 현포 해안" data-rname="서면" data-img="images/drive-taeha.jpg" style="left:17%;top:30%" aria-label="태하 ~ 현포 해안"></button><button type="button" class="map-pin" data-region="buk" data-name="관음도" data-rname="북면" data-img="images/spot-gwaneumdo.jpg" style="left:84.5%;top:19%" aria-label="관음도"></button><button type="button" class="map-pin" data-region="buk" data-name="나리분지" data-rname="북면" data-img="images/spot-nari.jpg" style="left:53%;top:41%" aria-label="나리분지"></button><button type="button" class="map-pin" data-region="buk" data-name="삼선암" data-rname="북면" data-img="images/drive-samseonam.jpg" style="left:60.5%;top:20.5%" aria-label="삼선암"></button><button type="button" class="map-pin" data-region="dokdo" data-name="독도" data-rname="독도" data-img="images/hero2.jpg" style="left:87.5%;top:84.5%" aria-label="독도"></button>
+<div class="map-tip" id="mapTip"></div>
+</div>
+</div>
+<div class="map-right">
+<div class="kicker">지도로 찾아보는 권역별 관광지</div>
+<h2 class="map-title">놓치면 아쉬운 절경</h2>
+<div class="rg-tabs"><button class="rg-tab on" data-region="eup"><small>생기 넘치는 울릉도의 관문</small><b>울릉읍</b></button><button class="rg-tab" data-region="seo"><small>깊고 그윽한 절경의 서쪽</small><b>서면</b></button><button class="rg-tab" data-region="buk"><small>마음 설레는 자연미의 극치</small><b>북면</b></button><button class="rg-tab" data-region="dokdo"><small>가슴 벅차오르는 우리 땅</small><b>독도</b></button></div>
+<div class="rg-grid on" data-region="eup"><div class="rg-card"><img src="images/walk-haengnam.jpg" alt="행남해안산책로" loading="lazy"><div class="rg-shade"></div><div class="rg-txt"><span class="rg-chip">울릉읍</span><b>행남해안산책로</b></div></div><div class="rg-card"><img src="images/spot-cablecar.jpg" alt="독도전망대 케이블카" loading="lazy"><div class="rg-shade"></div><div class="rg-txt"><span class="rg-chip">울릉읍</span><b>독도전망대 케이블카</b></div></div><div class="rg-card"><img src="images/kids-bongnae.jpg" alt="봉래폭포" loading="lazy"><div class="rg-shade"></div><div class="rg-txt"><span class="rg-chip">울릉읍</span><b>봉래폭포</b></div></div></div><div class="rg-grid" data-region="seo"><div class="rg-card"><img src="images/spot-monorail.jpg" alt="태하향목 모노레일 · 대풍감" loading="lazy"><div class="rg-shade"></div><div class="rg-txt"><span class="rg-chip">서면</span><b>태하향목 모노레일 · 대풍감</b></div></div><div class="rg-card"><img src="images/drive-geobuk.jpg" alt="통구미 거북바위" loading="lazy"><div class="rg-shade"></div><div class="rg-txt"><span class="rg-chip">서면</span><b>통구미 거북바위</b></div></div><div class="rg-card"><img src="images/drive-taeha.jpg" alt="태하 ~ 현포 해안" loading="lazy"><div class="rg-shade"></div><div class="rg-txt"><span class="rg-chip">서면</span><b>태하 ~ 현포 해안</b></div></div></div><div class="rg-grid" data-region="buk"><div class="rg-card"><img src="images/spot-gwaneumdo.jpg" alt="관음도" loading="lazy"><div class="rg-shade"></div><div class="rg-txt"><span class="rg-chip">북면</span><b>관음도</b></div></div><div class="rg-card"><img src="images/spot-nari.jpg" alt="나리분지" loading="lazy"><div class="rg-shade"></div><div class="rg-txt"><span class="rg-chip">북면</span><b>나리분지</b></div></div><div class="rg-card"><img src="images/drive-samseonam.jpg" alt="삼선암" loading="lazy"><div class="rg-shade"></div><div class="rg-txt"><span class="rg-chip">북면</span><b>삼선암</b></div></div></div><div class="rg-grid" data-region="dokdo"><div class="rg-card"><img src="images/hero2.jpg" alt="독도 전경" loading="lazy"><div class="rg-shade"></div><div class="rg-txt"><span class="rg-chip">독도</span><b>독도 전경</b></div></div><div class="rg-card"><img src="images/hero4.jpg" alt="독도 뱃길" loading="lazy"><div class="rg-shade"></div><div class="rg-txt"><span class="rg-chip">독도</span><b>독도 뱃길</b></div></div></div>
+</div>
+</div>
+</div></div>
+
+<div class="panel"><div class="wrap section">
+<div class="quiz-wrap">
+<div class="quiz-intro">
+<div class="kicker">AI Travel Type Test</div>
+<h2 class="map-title" style="margin-bottom:12px">나는 어떤<br>울릉 여행자일까?</h2>
+<p style="color:var(--ink-2);font-size:15px;max-width:340px">세 가지 질문에 답하면 AI가 여행 유형을 진단하고, 딱 맞는 테마 코스를 추천해드려요</p>
+<div class="tag-row" style="margin-top:18px"><span class="tag">🔥 액티브 탐험가</span><span class="tag">🌿 물멍 힐링러</span><span class="tag">🍚 맛길 미식가</span><span class="tag">📸 감성 수집가</span></div>
+</div>
+<div class="quiz-card" id="quizCard"></div>
+</div>
+</div></div>
+
+
+<div class="rv-band"><div class="wrap section">
+<div class="sec-head" style="justify-content:center;text-align:center"><div><div class="kicker">Real Travelers Course</div><h2>다녀온 사람들의 리얼 코스</h2><p style="margin-left:auto;margin-right:auto">실제 여행자들의 후기를 모았어요. 카드를 누르면 그 여행자가 다녀온 동선을 지도로 볼 수 있어요</p></div></div>
+<div class="rv-row" id="rvRow"></div>
+<div class="rv-ctrl"><span class="rv-count" id="rvCount">1 / 5</span><div><button class="rv-nav" id="rvPrev" aria-label="이전">‹</button><button class="rv-nav" id="rvNext" aria-label="다음">›</button></div></div>
+</div></div>
+<div class="rv-modal" id="rvModal" aria-hidden="true"><div class="rv-box" role="dialog" aria-modal="true">
+<button class="rv-close" id="rvClose" aria-label="닫기">✕</button>
+<div id="rvBody"></div>
+</div></div>
+
+<div class="panel" style="display:none"><div class="wrap section">
+<div class="sec-head"><div><h2>영상으로 만나는 울릉</h2></div></div>
+<div class="motion">
+<div class="motion-main"><svg viewBox="0 0 900 420" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="kmo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3c2"/><stop offset="1" stop-color="#ffb27c"/></linearGradient>
+<linearGradient id="mmo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5cae"/><stop offset="1" stop-color="#4a3486"/></linearGradient>
+</defs>
+<rect width="900" height="277" fill="url(#kmo)"/>
+<circle cx="738" cy="63" r="29" fill="#fff2d9" opacity=".85"/>
+<ellipse cx="270" cy="58" rx="90" ry="14" fill="#fff" opacity=".55"/>
+<ellipse cx="495" cy="37" rx="72" ry="12" fill="#fff" opacity=".4"/>
+<path d="M-72 277 L360 75 L792 277 Z" fill="#3f7d5c"/><path d="M495 277 L765 168 L972 277 Z" fill="#265640" opacity=".8"/>
+<rect y="277" width="900" height="143" fill="url(#mmo)"/>
+<path d="M0 283 Q108 279 225 283 T450 283 T675 283 T900 283" stroke="#fff" stroke-width="2" fill="none" opacity=".4"/>
+<path d="M0 293 Q135 289 270 293 T540 293 T900 293" stroke="#fff" stroke-width="1.5" fill="none" opacity=".25"/>
+</svg><div class="shade"></div>
+<div class="motion-txt"><h2>사계절이 다른 섬,<br>울릉의 순간들</h2>
+<p>봄의 나리분지부터 겨울 설경까지 —<br> 울릉도의 가장 아름다운 장면들을 모았습니다</p>
+<a class="btn btn-primary" href="places.html">전체 보기</a></div>
+</div>
+<div class="motion-side">
+<div class="motion-thumb"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="kmt0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6e1f8"/><stop offset="1" stop-color="#c3b8ec"/></linearGradient>
+<linearGradient id="mmt0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6ea8"/><stop offset="1" stop-color="#1b4778"/></linearGradient>
+</defs>
+<rect width="300" height="132" fill="url(#kmt0)"/>
+<circle cx="245" cy="30" r="14" fill="#ffffff" opacity=".85"/>
+<ellipse cx="90" cy="28" rx="30" ry="7" fill="#fff" opacity=".55"/>
+<ellipse cx="165" cy="18" rx="24" ry="6" fill="#fff" opacity=".4"/>
+<ellipse cx="75" cy="140" rx="114" ry="60" fill="#356b52"/><path d="M150 132 L225 40 L315 132 Z" fill="#204b38"/>
+<rect y="132" width="300" height="68" fill="url(#mmt0)"/>
+<path d="M0 138 Q36 134 75 138 T150 138 T225 138 T300 138" stroke="#fff" stroke-width="2" fill="none" opacity=".4"/>
+<path d="M0 148 Q45 144 90 148 T180 148 T300 148" stroke="#fff" stroke-width="1.5" fill="none" opacity=".25"/>
+</svg><div class="shade"></div><span class="cap">봄 · 나리분지</span><span class="stars">★★★★★</span></div>
+<div class="motion-thumb"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="kmt1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8ebfc"/><stop offset="1" stop-color="#a9d2f4"/></linearGradient>
+<linearGradient id="mmt1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1668b3"/><stop offset="1" stop-color="#0a3a6b"/></linearGradient>
+</defs>
+<rect width="300" height="132" fill="url(#kmt1)"/>
+<circle cx="245" cy="30" r="14" fill="#ffffff" opacity=".85"/>
+<ellipse cx="90" cy="28" rx="30" ry="7" fill="#fff" opacity=".55"/>
+<ellipse cx="165" cy="18" rx="24" ry="6" fill="#fff" opacity=".4"/>
+<path d="M-18 132 Q60 60 126 132 Z" fill="#175640"/><path d="M90 132 L174 44 L270 132 Z" fill="#2b7d5f"/><circle cx="279" cy="126" r="20" fill="#175640"/>
+<rect y="132" width="300" height="68" fill="url(#mmt1)"/>
+<path d="M0 138 Q36 134 75 138 T150 138 T225 138 T300 138" stroke="#fff" stroke-width="2" fill="none" opacity=".4"/>
+<path d="M0 148 Q45 144 90 148 T180 148 T300 148" stroke="#fff" stroke-width="1.5" fill="none" opacity=".25"/>
+</svg><div class="shade"></div><span class="cap">여름 · 저동 바다</span><span class="stars">★★★★★</span></div>
+<div class="motion-thumb"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="kmt2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c8e4"/><stop offset="1" stop-color="#8299c4"/></linearGradient>
+<linearGradient id="mmt2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26467f"/><stop offset="1" stop-color="#122852"/></linearGradient>
+</defs>
+<rect width="300" height="132" fill="url(#kmt2)"/>
+<circle cx="245" cy="30" r="14" fill="#ffffff" opacity=".85"/>
+<ellipse cx="90" cy="28" rx="30" ry="7" fill="#fff" opacity=".55"/>
+<ellipse cx="165" cy="18" rx="24" ry="6" fill="#fff" opacity=".4"/>
+<path d="M-24 132 L84 56 L156 132 Z" fill="#1a4032" opacity=".85"/><path d="M108 132 L198 32 L306 132 Z" fill="#2c5f4a"/><path d="M180 132 L245 88 L318 132 Z" fill="#1a4032" opacity=".7"/>
+<rect y="132" width="300" height="68" fill="url(#mmt2)"/>
+<path d="M0 138 Q36 134 75 138 T150 138 T225 138 T300 138" stroke="#fff" stroke-width="2" fill="none" opacity=".4"/>
+<path d="M0 148 Q45 144 90 148 T180 148 T300 148" stroke="#fff" stroke-width="1.5" fill="none" opacity=".25"/>
+</svg><div class="shade"></div><span class="cap">가을 · 독도 조망</span><span class="stars">★★★★☆</span></div>
+</div>
+</div>
+</div></div>
+
+<div class="panel"><div class="wrap" style="padding-bottom:54px">
+<div class="section" style="padding-bottom:8px">
+<div class="sec-head"><div><h2>여행자들이 사랑한 숙소</h2><p>어느 동네에 묵을지부터 골라보세요</p></div><a class="sec-link" href="stay.html">숙박 가이드 →</a></div>
+<div class="chips" id="stayChips"><button class="chip on" data-stay="dodong">도동</button><button class="chip" data-stay="jeodong">저동</button><button class="chip" data-stay="sadong">사동</button><button class="chip" data-stay="bukmyeon">북면 · 나리</button></div>
+<div class="stay-grid on" data-stay="dodong"><div class="stcard"><div class="stcard-img"><span class="stcard-badge">스테이</span><span class="stcard-heart">♡</span><img src="images/stay-salome.jpg" alt="살로메스테이" loading="lazy"></div><div class="stcard-body"><div class="stcard-head"><h3>살로메스테이</h3><div class="stcard-price">₩100,000<span>/박~</span></div></div><p class="stcard-desc">수영장이 있는 아늑한 가족형 스테이</p><p class="stcard-rate">★ 4.5 · 훌륭해요 · 스테이</p><div class="stcard-specs"><span>🛏️ 기준 2인</span><span>🍳 취사 가능</span><span>🅿️ 주차</span></div><a class="stcard-cta" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%9A%B8%EB%A6%89%EB%8F%84%20%EC%82%B4%EB%A1%9C%EB%A9%94%EC%8A%A4%ED%85%8C%EC%9D%B4">예약하기</a></div></div><div class="stcard"><div class="stcard-img"><span class="stcard-badge">호텔</span><span class="stcard-heart">♡</span><img src="images/stay-sombody.jpg" alt="섬바디 관광호텔" loading="lazy"></div><div class="stcard-body"><div class="stcard-head"><h3>섬바디 관광호텔</h3><div class="stcard-price">₩100,000<span>/박~</span></div></div><p class="stcard-desc">깔끔한 객실, 도동 중심의 신축 호텔</p><p class="stcard-rate">★ 4.5 · 훌륭해요 · 호텔</p><div class="stcard-specs"><span>🛏️ 기준 2인</span><span>🍳 조식 운영</span><span>🅿️ 주차</span></div><a class="stcard-cta" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%9A%B8%EB%A6%89%EB%8F%84%20%EC%84%AC%EB%B0%94%EB%94%94%20%EA%B4%80%EA%B4%91%ED%98%B8%ED%85%94">예약하기</a></div></div><div class="stcard"><div class="stcard-img"><span class="stcard-badge">펜션</span><span class="stcard-heart">♡</span><img src="images/stay-punggyeongchae.jpg" alt="울릉 풍경채펜션" loading="lazy"></div><div class="stcard-body"><div class="stcard-head"><h3>울릉 풍경채펜션</h3><div class="stcard-price">₩170,000<span>/박~</span></div></div><p class="stcard-desc">숲을 등지고 앉은 모던 펜션</p><p class="stcard-rate">★ 4.4 · 좋아요 · 펜션</p><div class="stcard-specs"><span>🛏️ 기준 2인</span><span>🍳 취사 가능</span><span>🅿️ 주차</span></div><a class="stcard-cta" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%9A%B8%EB%A6%89%EB%8F%84%20%EC%9A%B8%EB%A6%89%20%ED%92%8D%EA%B2%BD%EC%B1%84%ED%8E%9C%EC%85%98">예약하기</a></div></div></div><div class="stay-grid" data-stay="jeodong"><div class="stcard"><div class="stcard-img"><span class="stcard-badge">스테이</span><span class="stcard-heart">♡</span><img src="images/stay-aura.jpg" alt="울릉 부티크 아우라" loading="lazy"></div><div class="stcard-body"><div class="stcard-head"><h3>울릉 부티크 아우라</h3><div class="stcard-price">₩170,000<span>/박~</span></div></div><p class="stcard-desc">화이트톤 감성의 부티크 스테이</p><p class="stcard-rate">★ 4.6 · 훌륭해요 · 스테이</p><div class="stcard-specs"><span>🛏️ 기준 2인</span><span>🍳 취사 가능</span><span>🅿️ 주차</span></div><a class="stcard-cta" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%9A%B8%EB%A6%89%EB%8F%84%20%EC%9A%B8%EB%A6%89%20%EB%B6%80%ED%8B%B0%ED%81%AC%20%EC%95%84%EC%9A%B0%EB%9D%BC">예약하기</a></div></div><div class="stcard"><div class="stcard-img"><span class="stcard-badge">스테이</span><span class="stcard-heart">♡</span><img src="images/stay-binteum.jpg" alt="울릉, 빈틈" loading="lazy"></div><div class="stcard-body"><div class="stcard-head"><h3>울릉, 빈틈</h3><div class="stcard-price">₩230,000<span>/박~</span></div></div><p class="stcard-desc">따뜻한 조명이 좋은 감성 스테이</p><p class="stcard-rate">★ 4.7 · 훌륭해요 · 스테이</p><div class="stcard-specs"><span>🛏️ 기준 2인</span><span>🍳 취사 가능</span><span>🅿️ 주차</span></div><a class="stcard-cta" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%9A%B8%EB%A6%89%EB%8F%84%20%EC%9A%B8%EB%A6%89%2C%20%EB%B9%88%ED%8B%88">예약하기</a></div></div><div class="stcard"><div class="stcard-img"><span class="stcard-badge">⭐ 인기</span><span class="stcard-heart">♡</span><img src="images/stay-centum.jpg" alt="울릉도 센텀스테이" loading="lazy"></div><div class="stcard-body"><div class="stcard-head"><h3>울릉도 센텀스테이</h3><div class="stcard-price">₩700,000<span>/박~</span></div></div><p class="stcard-desc">저동 바다로 열린 프리미엄 스테이</p><p class="stcard-rate">★ 4.8 · 최고예요 · 스테이</p><div class="stcard-specs"><span>🛏️ 기준 2인</span><span>🍳 취사 가능</span><span>🅿️ 주차</span></div><a class="stcard-cta" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%9A%B8%EB%A6%89%EB%8F%84%20%EC%9A%B8%EB%A6%89%EB%8F%84%20%EC%84%BC%ED%85%80%EC%8A%A4%ED%85%8C%EC%9D%B4">예약하기</a></div></div></div><div class="stay-grid" data-stay="sadong"><div class="stcard"><div class="stcard-img"><span class="stcard-badge">리조트</span><span class="stcard-heart">♡</span><img src="images/stay-daea.jpg" alt="울릉 대아리조트" loading="lazy"></div><div class="stcard-body"><div class="stcard-head"><h3>울릉 대아리조트</h3><div class="stcard-price">₩150,000<span>/박~</span></div></div><p class="stcard-desc">오션뷰 코티지, 울릉 대표 리조트</p><p class="stcard-rate">★ 4.5 · 훌륭해요 · 리조트</p><div class="stcard-specs"><span>🛏️ 기준 2~4인</span><span>🍳 조식 운영</span><span>🅿️ 주차</span></div><a class="stcard-cta" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%9A%B8%EB%A6%89%EB%8F%84%20%EC%9A%B8%EB%A6%89%20%EB%8C%80%EC%95%84%EB%A6%AC%EC%A1%B0%ED%8A%B8">예약하기</a></div></div><div class="stcard"><div class="stcard-img"><span class="stcard-badge">리조트</span><span class="stcard-heart">♡</span><img src="images/stay-lafeluz.jpg" alt="라페루즈 리조트" loading="lazy"></div><div class="stcard-body"><div class="stcard-head"><h3>라페루즈 리조트</h3><div class="stcard-price">₩300,000<span>/박~</span></div></div><p class="stcard-desc">밤이 더 아름다운 정원 리조트</p><p class="stcard-rate">★ 4.7 · 훌륭해요 · 리조트</p><div class="stcard-specs"><span>🛏️ 기준 2~4인</span><span>🍳 조식 운영</span><span>🅿️ 주차</span></div><a class="stcard-cta" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%9A%B8%EB%A6%89%EB%8F%84%20%EB%9D%BC%ED%8E%98%EB%A3%A8%EC%A6%88%20%EB%A6%AC%EC%A1%B0%ED%8A%B8">예약하기</a></div></div><div class="stcard"><div class="stcard-img"><span class="stcard-badge">호텔</span><span class="stcard-heart">♡</span><img src="images/stay-beachon.jpg" alt="비치온관광호텔" loading="lazy"></div><div class="stcard-body"><div class="stcard-head"><h3>비치온관광호텔</h3><div class="stcard-price">₩120,000<span>/박~</span></div></div><p class="stcard-desc">사동항 앞 신축 관광호텔</p><p class="stcard-rate">★ 4.5 · 훌륭해요 · 호텔</p><div class="stcard-specs"><span>🛏️ 기준 2인</span><span>🍳 조식 운영</span><span>🅿️ 주차</span></div><a class="stcard-cta" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%9A%B8%EB%A6%89%EB%8F%84%20%EB%B9%84%EC%B9%98%EC%98%A8%EA%B4%80%EA%B4%91%ED%98%B8%ED%85%94">예약하기</a></div></div><div class="stcard"><div class="stcard-img"><span class="stcard-badge">호텔</span><span class="stcard-heart">♡</span><img src="images/stay-daon.jpg" alt="다온프라임호텔" loading="lazy"></div><div class="stcard-body"><div class="stcard-head"><h3>다온프라임호텔</h3><div class="stcard-price">₩120,000<span>/박~</span></div></div><p class="stcard-desc">창밖이 곧 울릉 바다인 호텔</p><p class="stcard-rate">★ 4.4 · 좋아요 · 호텔</p><div class="stcard-specs"><span>🛏️ 기준 2인</span><span>🍳 조식 운영</span><span>🅿️ 주차</span></div><a class="stcard-cta" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%9A%B8%EB%A6%89%EB%8F%84%20%EB%8B%A4%EC%98%A8%ED%94%84%EB%9D%BC%EC%9E%84%ED%98%B8%ED%85%94">예약하기</a></div></div><div class="stcard"><div class="stcard-img"><span class="stcard-badge">펜션</span><span class="stcard-heart">♡</span><img src="images/stay-sangil.jpg" alt="상일펜션" loading="lazy"></div><div class="stcard-body"><div class="stcard-head"><h3>상일펜션</h3><div class="stcard-price">₩280,000<span>/박~</span></div></div><p class="stcard-desc">바다로 열린 테라스가 있는 펜션</p><p class="stcard-rate">★ 4.6 · 훌륭해요 · 펜션</p><div class="stcard-specs"><span>🛏️ 기준 2인</span><span>🍳 취사 가능</span><span>🅿️ 주차</span></div><a class="stcard-cta" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%9A%B8%EB%A6%89%EB%8F%84%20%EC%83%81%EC%9D%BC%ED%8E%9C%EC%85%98">예약하기</a></div></div></div><div class="stay-grid" data-stay="bukmyeon"><div class="stcard"><div class="stcard-img"><span class="stcard-badge">⭐ 인기</span><span class="stcard-heart">♡</span><img src="images/stay-neowa.jpg" alt="스테이 너와" loading="lazy"></div><div class="stcard-body"><div class="stcard-head"><h3>스테이 너와</h3><div class="stcard-price">₩200,000<span>/박~</span></div></div><p class="stcard-desc">너와집 감성의 나리분지 프라이빗 스테이</p><p class="stcard-rate">★ 4.8 · 최고예요 · 스테이</p><div class="stcard-specs"><span>🛏️ 기준 2인</span><span>🍳 취사 가능</span><span>🅿️ 주차</span></div><a class="stcard-cta" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%9A%B8%EB%A6%89%EB%8F%84%20%EC%8A%A4%ED%85%8C%EC%9D%B4%20%EB%84%88%EC%99%80">예약하기</a></div></div><div class="stcard"><div class="stcard-img"><span class="stcard-badge">⭐ 인기</span><span class="stcard-heart">♡</span><img src="images/stay-kosmos.jpg" alt="코스모스 울릉도" loading="lazy"></div><div class="stcard-body"><div class="stcard-head"><h3>코스모스 울릉도</h3><div class="stcard-price">₩1,000,000<span>/박~</span></div></div><p class="stcard-desc">송곳봉 아래, 울릉을 대표하는 건축 리조트</p><p class="stcard-rate">★ 4.9 · 최고예요 · 리조트</p><div class="stcard-specs"><span>🛏️ 기준 2~4인</span><span>🍳 조식 운영</span><span>🅿️ 주차</span></div><a class="stcard-cta" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%9A%B8%EB%A6%89%EB%8F%84%20%EC%BD%94%EC%8A%A4%EB%AA%A8%EC%8A%A4%20%EC%9A%B8%EB%A6%89%EB%8F%84">예약하기</a></div></div><div class="stcard"><div class="stcard-img"><span class="stcard-badge">⭐ 인기</span><span class="stcard-heart">♡</span><img src="images/stay-thehamhouse.jpg" alt="더함하우스" loading="lazy"></div><div class="stcard-body"><div class="stcard-head"><h3>더함하우스</h3><div class="stcard-price">₩300,000<span>/박~</span></div></div><p class="stcard-desc">벽돌집 감성의 프라이빗 하우스</p><p class="stcard-rate">★ 4.8 · 최고예요 · 독채</p><div class="stcard-specs"><span>🏠 독채 전체</span><span>🍳 취사 가능</span><span>🅿️ 주차</span></div><a class="stcard-cta" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%9A%B8%EB%A6%89%EB%8F%84%20%EB%8D%94%ED%95%A8%ED%95%98%EC%9A%B0%EC%8A%A4">예약하기</a></div></div><div class="stcard"><div class="stcard-img"><span class="stcard-badge">펜션</span><span class="stcard-heart">♡</span><img src="images/stay-sansae.jpg" alt="산새소리펜션" loading="lazy"></div><div class="stcard-body"><div class="stcard-head"><h3>산새소리펜션</h3><div class="stcard-price">₩200,000<span>/박~</span></div></div><p class="stcard-desc">산자락 아래 통나무집의 하룻밤</p><p class="stcard-rate">★ 4.5 · 훌륭해요 · 펜션</p><div class="stcard-specs"><span>🛏️ 기준 2인</span><span>🍳 취사 가능</span><span>🅿️ 주차</span></div><a class="stcard-cta" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%9A%B8%EB%A6%89%EB%8F%84%20%EC%82%B0%EC%83%88%EC%86%8C%EB%A6%AC%ED%8E%9C%EC%85%98">예약하기</a></div></div><div class="stcard"><div class="stcard-img"><span class="stcard-badge">스테이</span><span class="stcard-heart">♡</span><img src="images/stay-yeonhajeong.jpg" alt="천부 연하정" loading="lazy"></div><div class="stcard-body"><div class="stcard-head"><h3>천부 연하정</h3><div class="stcard-price">₩200,000<span>/박~</span></div></div><p class="stcard-desc">파도 소리 들리는 바닷가 스테이</p><p class="stcard-rate">★ 4.6 · 훌륭해요 · 스테이</p><div class="stcard-specs"><span>🛏️ 기준 2인</span><span>🍳 취사 가능</span><span>🅿️ 주차</span></div><a class="stcard-cta" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%9A%B8%EB%A6%89%EB%8F%84%20%EC%B2%9C%EB%B6%80%20%EC%97%B0%ED%95%98%EC%A0%95">예약하기</a></div></div></div>
+</div>
+</div></div>
+
+<div class="panel thrift-panel"><div class="wrap section">
+<div class="sec-head"><div><h2>알뜰하게, 더 넓게</h2><p>같은 예산으로 울릉도를 더 오래, 더 깊게 여행하는 방법</p></div></div>
+<div class="thrift-grid"><div class="thrift-tile t-plain"><span class="tt-num">TIP 01</span><h3>조기 예매 할인</h3><p>여객선은 일찍 예매할수록 좋은 시간대와<br> 좌석을 잡을 수 있어요</p></div><div class="thrift-tile t-teal"><span class="tt-num">TIP 02</span><h3>비수기 평일 여행</h3><p>숙소·렌터카 요금이 내려가고<br> 명소 대기도 짧아집니다</p></div><div class="thrift-tile t-amber"><span class="tt-num">TIP 03</span><h3>섬 내 순환버스</h3><p>울릉순환로 노선버스로 주요 명소를<br> 알뜰하게 이동하세요</p></div><div class="thrift-tile t-navy"><span class="tt-num">TIP 04</span><h3>결항 대비 플랜 B</h3><p>일정에 하루 여유를 두면<br> 기상 변수에도 든든합니다</p></div></div>
+</div></div>
+
+<div class="panel"><div class="wrap section">
+<div class="sec-head"><div><div class="kicker">D-Day Planner</div><h2>울릉 여행 준비 타임라인</h2><p>출발 전 이것만 챙기면 완벽해요. 체크한 항목은 브라우저에 저장됩니다</p></div></div>
+<div class="prep-row"><div class="prep-col"><div class="prep-dot"></div><span class="prep-d">D-30</span><h3>배편 · 숙소 예약</h3>
+<div class="prep-items"><label class="prep-item"><input type="checkbox" data-prep="0-0"><span>여객선 왕복 예매 (성수기 필수)</span></label><label class="prep-item"><input type="checkbox" data-prep="0-1"><span>숙소 예약 · 환불 규정 확인</span></label></div></div><div class="prep-col"><div class="prep-dot"></div><span class="prep-d">D-14</span><h3>일정 확정</h3>
+<div class="prep-items"><label class="prep-item"><input type="checkbox" data-prep="1-0"><span>렌터카 · 택시 투어 예약</span></label><label class="prep-item"><input type="checkbox" data-prep="1-1"><span>독도 여객선 예매</span></label></div></div><div class="prep-col"><div class="prep-dot"></div><span class="prep-d">D-7</span><h3>정보 체크</h3>
+<div class="prep-items"><label class="prep-item"><input type="checkbox" data-prep="2-0"><span>기상 · 운항 공지 확인</span></label><label class="prep-item"><input type="checkbox" data-prep="2-1"><span>축제 · 명소 휴무 확인</span></label></div></div><div class="prep-col"><div class="prep-dot"></div><span class="prep-d">D-1</span><h3>짐 싸기</h3>
+<div class="prep-items"><label class="prep-item"><input type="checkbox" data-prep="3-0"><span>멀미약 · 바람막이 · 운동화</span></label><label class="prep-item"><input type="checkbox" data-prep="3-1"><span>현금 약간 · 보조배터리</span></label></div></div><div class="prep-col"><div class="prep-dot"></div><span class="prep-d">D-Day</span><h3>출항!</h3>
+<div class="prep-items"><label class="prep-item"><input type="checkbox" data-prep="4-0"><span>출항 30분 전 터미널 도착</span></label><label class="prep-item"><input type="checkbox" data-prep="4-1"><span>신분증 지참 · 멀미약 복용</span></label></div></div></div>
+</div></div>
+
+<div class="chat-win" id="chatWin" aria-hidden="true">
+<div class="chat-head2"><span class="chat-spark">✦</span><b>울릉 AI 비서</b><button type="button" class="chat-close2" id="chatClose" aria-label="닫기">✕</button></div>
+<div class="chat-body" id="chatBody">
+<div class="chat-empty" id="chatEmpty">
+<svg viewBox="0 0 96 96" class="chat-mascot" aria-hidden="true"><defs><linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#37c8d6"/><stop offset="1" stop-color="#3a72e0"/></linearGradient></defs><rect x="14" y="26" width="62" height="44" rx="15" fill="#fff" stroke="url(#cbg)" stroke-width="6"/><path d="M70 64 86 80l-4-18z" fill="url(#cbg)"/><circle cx="36" cy="48" r="5" fill="#1c2554"/><circle cx="55" cy="48" r="5" fill="#1c2554"/></svg>
+<b>무엇을 도와드릴까요?</b>
+<span>아래 추천 질문을 누르거나<br>직접 입력해 보세요</span>
+</div>
+</div>
+<div class="chat-sugs"><small>추천 질문</small>
+<div class="chat-sug-row">
+<button type="button" class="chat-sug" data-q="추천 여행코스 알려줘">추천 여행코스</button>
+<button type="button" class="chat-sug" data-q="배편 시간표 확인">배편 시간표</button>
+<button type="button" class="chat-sug" data-q="오늘 독도 갈 수 있어?">오늘 독도 갈 수 있어?</button>
+<button type="button" class="chat-sug" data-q="맛집 추천해줘">맛집 추천</button>
+</div>
+</div>
+<div class="chat-inrow"><input id="chatInput" type="text" placeholder="울릉 AI에게 무엇이든 물어보세요"><button type="button" id="chatSend">➤</button></div>
+</div>
+
+<div class="dokdo-fab-wrap">
+<div class="dokdo-pop" id="dokdoPop">
+<div class="dp-top">
+<div><h3>독도 접안정보</h3><p>파도에 따라 독도 접안 가능성<br> 정도를 나타냅니다</p></div>
+<img src="images/hero2.jpg" alt="독도">
+</div>
+<div class="dp-body">
+<div class="dl-slots" id="dokdoSlots"></div>
+<a class="btn btn-primary dp-link" href="https://www.ulleung.go.kr/forecast/index.do" target="_blank" rel="noopener">실시간 정보 확인 →</a>
+</div>
+</div>
+<button class="dokdo-fab" id="dokdoFab"><span class="fab-dot"></span><svg viewBox="0 0 48 48" class="ic fab-ic"><defs><linearGradient id="hg4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd8a0"/><stop offset="1" stop-color="#2f9e56"/></linearGradient></defs><path d="M8 34 20 12l8 13 4-6 8 15z" fill="url(#hg4)"/><circle cx="37" cy="9" r="4" fill="#ffd08a"/></svg> 독도 접안정보</button>
+</div>
+
+<footer class="site-footer"><div class="wrap">
+<div class="footer-inner">
+<div class="about"><div class="footer-logo"><img src="images/logo.png" alt="울릉트립"></div>
+<p>울릉도 여행의 정보·일정·현장을 한곳에서. 명소, 코스, 맛집, 뱃길 정보를 모은 여행 플랫폼입니다</p></div>
+<div class="footer-col"><h4>둘러보기</h4><a href="courses.html">AI 추천 코스</a><a href="places.html">볼거리</a><a href="experience.html">즐길거리</a><a href="food.html">먹거리·특산물</a><a href="stay.html">숙박</a><a href="info.html">여행 정보</a><a href="chart.html">울릉 맛집차트</a><a href="ulog.html">울릉로그 (내 일정 만들기)</a></div>
+<div class="footer-col"><h4>공식 정보</h4><a href="https://www.ulleung.go.kr" target="_blank" rel="noopener">울릉군청</a><a href="https://www.ulleung.go.kr/tour/index.do" target="_blank" rel="noopener">울릉군 문화관광</a><a href="https://www.ulcruise.co.kr" target="_blank" rel="noopener">울릉크루즈 (포항)</a></div>
+<div class="footer-col"><h4>고객 지원</h4><a href="info.html">자주 묻는 질문</a><a href="info.html">뱃길 안내</a><a href="info.html">준비물 체크리스트</a></div>
+</div>
+<div class="footer-bottom"><span>© 2026 Ulleungtrip</span><span>요금·운항 정보는 변동될 수 있으니 예약 전 공식 채널에서 확인하세요</span></div>
+</div></footer>
+<script src="js/main.js"></script>
 </body>
 </html>

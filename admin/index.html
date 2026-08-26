@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>숙소 목록 — 울릉트립 관리자 (데모)</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sb">
+  <div class="sb-logo"><i>🌊</i>울릉트립 관리자</div>
+  <nav></nav>
+</aside>
+<div class="main">
+  <div class="topbar">
+    <span class="crumb">숙박 관리 &nbsp;›&nbsp; <b>숙소 목록 (전체)</b></span>
+    <div class="top-right">
+      <span class="bell">🔔<em>12</em></span>
+      <span class="who"><i>👤</i>관리자님 ▾</span>
+    </div>
+  </div>
+  <div class="content">
+    <div class="page-head">
+      <h1>숙소 목록</h1><span class="cnt-badge">총 48개</span>
+      <span class="sp"></span>
+      <a href="stay-edit.html"><button class="btn btn-pri">+ 숙소 등록</button></a>
+    </div>
+
+    <div class="panel">
+      <div class="filters">
+        <span class="search">🔍 <input placeholder="숙소명 검색"></span>
+        <select><option>숙소 유형 전체</option><option>호텔</option><option>리조트</option><option>펜션</option><option>모텔</option><option>민박</option><option>호스텔</option><option>기타</option></select>
+        <select><option>지역 전체</option><option>도동</option><option>저동</option><option>사동</option><option>천부</option><option>나리</option></select>
+        <select><option>운영 상태 전체</option><option>운영중</option><option>휴업중</option><option>시즌 운영</option></select>
+        <select><option>등급 전체</option><option>★5</option><option>★4</option><option>★3 이하</option></select>
+        <button class="btn btn-ghost" onclick="toast('필터를 초기화했습니다 (데모)')">초기화</button>
+        <button class="btn btn-pri" onclick="toast('검색 결과 8건 (데모)')">검색</button>
+      </div>
+    </div>
+
+    <div class="panel" style="padding:0;overflow-x:auto">
+      <table class="grid" id="stayTable">
+        <thead><tr>
+          <th>순위 ⇅</th><th>숙소 유형 ⇅</th><th>호텔명 ⇅</th><th>호텔 등급 ⇅</th><th>요금 ⓘ</th><th>지역</th><th>대표사진</th><th>운영 상태</th><th>최종 수정일 ⇅</th><th>관리</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <div style="display:flex;align-items:center;padding:0 16px">
+        <span style="font-size:12.5px;color:var(--ink3)">전체 48개 중 1–10개 표시</span>
+        <div class="pager" style="flex:1">
+          <button onclick="toast('데모입니다')">‹</button><button class="on">1</button><button onclick="toast('데모입니다')">2</button><button onclick="toast('데모입니다')">3</button><button onclick="toast('데모입니다')">4</button><button onclick="toast('데모입니다')">5</button><button onclick="toast('데모입니다')">…</button><button onclick="toast('데모입니다')">›</button>
+        </div>
+        <select style="border:1px solid var(--line);border-radius:8px;padding:7px 10px"><option>10개씩 보기</option><option>30개씩 보기</option><option>50개씩 보기</option></select>
+      </div>
+    </div>
+
+    <div class="foot-note">
+      <b>안내</b>
+      · 숙소명을 클릭하면 숙소 상세 페이지로 이동합니다.<br>
+      · 요금 관리 버튼을 클릭하면 숙소의 객실별 요금 정보를 입력/수정할 수 있습니다.<br>
+      · 운영 상태가 '휴업' 또는 '시즌 운영'인 숙소는 AI 추천에서 제외될 수 있습니다.
+      <span style="float:right"><button class="btn btn-ghost" onclick="toast('도움말 (데모)')">❓ 도움말 보기</button></span>
+    </div>
+  </div>
+</div>
+</div>
+<div class="demo-tag">DEMO · 기획 시안 — 실제 데이터가 아닙니다</div>
+<script src="admin.js"></script>
+<script>
+sidebar('list');
+var ROWS = [
+  ['호텔','t-hotel','코스모스 호텔',5,'저동','../images/stay-kosmos.jpg','on','2026-08-22'],
+  ['리조트','t-resort','씨앤뷰 리조트',4,'도동','../images/stay-lafeluz.jpg','on','2026-08-21'],
+  ['펜션','t-pension','바다정원 펜션',4,'사동','../images/stay-punggyeongchae.jpg','on','2026-08-21'],
+  ['모텔','t-motel','울릉모텔',3,'저동','../images/stay-daon.jpg','on','2026-08-20'],
+  ['민박','t-minbak','해안가 민박',3,'천부','../images/stay-yeonhajeong.jpg','on','2026-08-20'],
+  ['호스텔','t-hostel','울릉 백패커스 호스텔',3,'도동','../images/stay-binteum.jpg','on','2026-08-19'],
+  ['기타','t-etc','독도사랑 게스트하우스',3,'저동','../images/stay-aura.jpg','on','2026-08-19'],
+  ['호텔','t-hotel','한마음 호텔',4,'저동','../images/stay-beachon.jpg','on','2026-08-18'],
+  ['리조트','t-resort','울릉 대아리조트',4,'사동','../images/stay-daea.jpg','on','2026-08-18'],
+  ['펜션','t-pension','상일펜션',4,'사동','../images/stay-sangil.jpg','off','2026-08-17']
+];
+document.querySelector('#stayTable tbody').innerHTML = ROWS.map(function(r,i){
+  var stars=''; for(var s=0;s<5;s++) stars += s<r[3] ? '★' : '<i>★</i>';
+  return '<tr>'
+   +'<td>'+(i+1)+'</td>'
+   +'<td><span class="typechip '+r[1]+'">'+r[0]+'</span></td>'
+   +'<td><span class="stname" onclick="location.href=\'stay-edit.html\'">'+r[2]+'</span></td>'
+   +'<td><span class="stars">'+stars+'</span></td>'
+   +'<td><button class="btn-mini blue" onclick="location.href=\'room-price.html\'">요금 관리</button></td>'
+   +'<td>'+r[4]+'</td>'
+   +'<td><img class="thumb" src="'+r[5]+'" alt=""></td>'
+   +'<td><span class="state '+(r[6]==='on'?'s-on':'s-off')+'"><i></i>'+(r[6]==='on'?'운영중':'휴업중')+'</span></td>'
+   +'<td>'+r[7]+'</td>'
+   +'<td><button class="btn-mini" onclick="location.href=\'stay-edit.html\'">수정</button> <button class="btn-danger-o" onclick="toast(\'삭제는 데모에서 지원하지 않아요\')">삭제</button></td>'
+  +'</tr>';
+}).join('');
+</script>
+</body>
+</html>
