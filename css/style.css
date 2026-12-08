@@ -1443,3 +1443,189 @@ details.faq .faq-body{padding:0 22px 17px;font-size:14px;color:var(--ink-2)}
 .pl-opts5 .pl-opt{width:104px}
 .pl-opts5 .pl-opt span{width:84px;height:84px;display:flex;align-items:center;justify-content:center}
 @media (max-width:640px){.pl-opts5 .pl-opt{width:calc(33% - 12px)}.pl-pill{padding:10px 16px;font-size:13.5px}}
+
+/* ── 홈 개편: 히어로 AI 질문바 ── */
+.hero-overlay{padding-bottom:64px}
+.hero-ai{margin-top:26px;width:min(660px,100%)}
+.hero-ai-bar{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.97);border-radius:999px;padding:7px 7px 7px 20px;box-shadow:0 18px 48px rgba(4,14,34,.42);text-align:left}
+.hai-spark{color:#2eb4c4;font-size:19px;flex:none;transform:translateY(-1px)}
+.hero-ai-bar input{flex:1;min-width:0;border:none;outline:none;background:transparent;font-family:inherit;font-size:15px;color:var(--ink)}
+.hero-ai-bar input::placeholder{color:#8b96ad;font-weight:600}
+.hai-btn{flex:none;border:none;cursor:pointer;font-family:inherit;font-size:14.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,#37c8d6,#3a72e0);border-radius:999px;padding:13px 22px;display:inline-flex;align-items:center;gap:7px;transition:.2s;animation:haiPulse 2.6s ease-out infinite}
+.hai-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+@keyframes haiPulse{0%{box-shadow:0 0 0 0 rgba(55,200,214,.55)}70%{box-shadow:0 0 0 12px rgba(55,200,214,0)}100%{box-shadow:0 0 0 0 rgba(55,200,214,0)}}
+.hero-ai-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.hai-chip{border:1px solid rgba(255,255,255,.5);background:rgba(13,25,52,.28);color:#fff;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border-radius:999px;padding:8px 15px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.18s;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.hai-chip:hover{background:rgba(255,255,255,.92);color:var(--ink);text-shadow:none}
+@media (max-width:640px){
+  .hero-media{height:440px}
+  .hero-overlay{padding-bottom:56px}
+  .hero-ai-bar{flex-wrap:wrap;border-radius:22px;padding:12px 14px}
+  .hero-ai-bar input{width:100%;flex:1 1 100%;padding:2px 0 10px;text-align:center}
+  .hai-spark{display:none}
+  .hai-btn{flex:1 1 100%;justify-content:center;padding:13px 18px}
+  .hero-ai-chips{gap:6px}
+  .hai-chip{padding:7px 12px;font-size:12px}
+}
+
+/* ── AI 비서 플로팅 버튼 (전 페이지) ── */
+.ai-fab{position:fixed;right:24px;bottom:24px;z-index:78;display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font-family:inherit;font-size:14.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,#37c8d6,#3a72e0);border-radius:999px;padding:15px 22px;box-shadow:0 14px 34px rgba(24,58,150,.42);transition:.2s;animation:haiPulse 3.2s ease-out infinite}
+.ai-fab:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.ai-fab-spark{font-size:17px}
+.ai-fab.with-dokdo{bottom:92px}
+@media (max-width:640px){
+  .ai-fab{right:14px;bottom:14px;padding:13px 17px;font-size:13.5px}
+  .ai-fab.with-dokdo{bottom:82px}
+}
+
+/* ════════════════════════════════════════════════════════
+   Airbnb-style theme layer (2026-12 개편)
+   순백 캔버스 · 헤어라인 구분 · 단일 포인트(틸) · 포토 퍼스트 카드
+   ════════════════════════════════════════════════════════ */
+:root{
+  --ink:#222222; --ink-2:#6a6a6a; --ink-3:#929292;
+  --page:#ffffff; --panel:#ffffff; --band:#f7f7f7; --line:#dddddd; --line-soft:#ebebeb;
+  --r-xl:20px; --r-lg:14px; --r-md:8px;
+  --shadow:rgba(0,0,0,.02) 0 0 0 1px, rgba(0,0,0,.04) 0 2px 6px 0, rgba(0,0,0,.1) 0 4px 8px 0;
+  --shadow-sm:rgba(0,0,0,.03) 0 0 0 1px, rgba(0,0,0,.05) 0 2px 6px 0;
+}
+body{background:var(--page);color:var(--ink)}
+
+/* ── 섹션: 플로팅 패널 → 연속 캔버스 + 헤어라인 ── */
+.panel{border-radius:0;max-width:none;margin:0 auto;box-shadow:none;border-bottom:1px solid var(--line-soft)}
+.panel:last-of-type{border-bottom:none}
+@media (max-width:1400px){.panel{margin:0 auto}}
+.section{padding:52px 0}
+.sec-head{margin-bottom:22px}
+.sec-head h2{font-size:22px;font-weight:600;letter-spacing:-.44px;color:var(--ink)}
+.sec-head p{color:var(--ink-2);font-size:14.5px}
+.sec-link{color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.map-title{font-size:22px;font-weight:600;letter-spacing:-.44px;color:var(--ink)}
+.kicker{color:var(--ink-2)}
+
+/* ── 헤더: 80px 화이트 + 헤어라인 ── */
+.site-header{background:#fff;backdrop-filter:none;border-bottom:1px solid var(--line-soft)}
+.nav{height:80px}
+.nav-links a{font-weight:500;color:var(--ink-2);font-size:15px}
+.nav-links a:hover{background:var(--band);color:var(--ink)}
+.nav-links a.active{background:transparent;color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--ink);border-radius:0;padding-bottom:7px}
+.chip-sm{border-color:transparent;background:transparent;color:var(--ink);font-weight:600}
+.chip-sm:hover{background:var(--band)}
+.avatar{background:var(--ink)}
+
+/* ── 버튼/칩 ── */
+.btn{border-radius:var(--r-md);font-weight:500;font-size:15px}
+.btn-primary{background:var(--teal)}
+.btn-navy{background:var(--ink)}
+.btn-navy:hover{background:#000}
+.chip{border-color:var(--line);color:var(--ink-2);font-weight:500;padding:9px 17px}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* ── 히어로: 포토가 주인공, 바는 Airbnb 서치필 ── */
+.hero-media{border-radius:var(--r-lg)}
+.hero-overlay{background:linear-gradient(180deg,rgba(10,16,30,.22),rgba(10,16,30,.45))}
+.hero-overlay h1{font-weight:700;font-size:clamp(26px,3.4vw,38px)}
+.hero-ai-bar{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);padding:8px 8px 8px 24px}
+.hai-spark{color:var(--teal)}
+.hai-btn{background:var(--teal);animation:none;border-radius:999px;font-weight:600}
+.hai-btn:hover{background:var(--teal-dark);transform:none;filter:none}
+.hero-ai-chips{margin-top:16px}
+.hai-chip{background:rgba(255,255,255,.95);border:1px solid rgba(255,255,255,.95);color:var(--ink);text-shadow:none;font-weight:500;backdrop-filter:none;-webkit-backdrop-filter:none}
+.hai-chip:hover{background:#fff;border-color:var(--ink)}
+
+/* ── 날씨 스트립: 헤어라인 필 ── */
+.wx-strip{box-shadow:none;border-color:var(--line);margin-bottom:8px}
+.wx-strip:hover{border-color:var(--ink);box-shadow:var(--shadow);transform:none}
+.wxs-item{font-weight:500;color:var(--ink-2)}
+.wxs-item b{font-weight:600}
+.wxs-more{background:transparent;color:var(--ink);font-weight:500;padding:0;border-radius:0;text-decoration:underline;text-underline-offset:3px}
+.wx-strip:hover .wxs-more{background:transparent;color:var(--ink)}
+
+/* ── 취향 큐레이션: 검색바 필 + 오브 ── */
+.theme-banner{border-radius:var(--r-lg);box-shadow:none}
+.tb-search{border-radius:999px;box-shadow:var(--shadow);padding:8px 8px 8px 10px;border:1px solid var(--line-soft)}
+.tbs-field label{color:var(--ink);font-weight:600;font-size:12px}
+.tbs-field .val,.tbs-field select,.tbs-field input[type=date]{font-weight:500;color:var(--ink)}
+.tbs-field .ux-value span{font-weight:500;color:var(--ink)}
+.tb-search .btn{border-radius:999px;font-weight:600;margin-left:8px}
+@media (max-width:900px){.tb-search{border-radius:var(--r-lg)}}
+
+/* ── 명소 카드: 오버레이 → 포토 퍼스트 ── */
+.dest-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 16px}
+.dest-card{aspect-ratio:auto;max-width:none;display:block;overflow:visible;border-radius:0;box-shadow:none;align-items:initial}
+.dest-card:hover{transform:none;box-shadow:none}
+.dest-ph{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1/1.02;object-fit:cover;border-radius:var(--r-lg);transition:box-shadow .2s}
+.dest-card:hover .dest-ph{box-shadow:var(--shadow)}
+.dest-card .shade{display:none}
+.dest-card .txt{position:static;color:var(--ink);padding:11px 2px 0}
+.dest-card .txt h3{font-size:15.5px;font-weight:600}
+.dest-card .txt .from{color:var(--ink-2);font-weight:400;font-size:13.5px;margin-top:2px}
+.dest-card .txt p{color:var(--ink-2);opacity:1;font-size:13.5px;margin-top:2px}
+@media (max-width:960px){.dest-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.dest-grid{grid-template-columns:1fr}}
+
+/* ── 맛집차트 배너 ── */
+.chart-banner{background:var(--band);border:1px solid var(--line-soft);border-radius:var(--r-lg)}
+.chart-banner:hover{transform:none;box-shadow:var(--shadow)}
+
+/* ── 액티비티 카드 ── */
+.card{border:none;border-radius:0;box-shadow:none;overflow:visible;background:transparent}
+.card:hover{transform:none;box-shadow:none}
+.thumb{border-radius:var(--r-lg);overflow:hidden}
+.card:hover .thumb{box-shadow:var(--shadow)}
+.card-body{padding:11px 2px 0}
+.card-body h3{color:var(--ink);font-weight:600}
+.card-body .loc{color:var(--ink-2)}
+.card-body p{color:var(--ink-2)}
+.rate-row{color:var(--ink-2)}
+.rate-badge{background:transparent;color:var(--ink);padding:0;font-weight:600}
+.rate-badge::before{content:"★ "}
+.deal-badge{background:var(--band);color:var(--ink);font-weight:500;border-radius:999px;padding:4px 11px}
+.price-row{color:var(--ink-2)}
+.price-row b{font-weight:600}
+.act-video{border-radius:var(--r-lg)}
+
+/* ── 권역 지도 ── */
+.rg-tab b{font-weight:600;color:var(--ink-2)}
+.rg-tab.on{border-bottom-color:var(--ink)}
+.rg-tab.on b{color:var(--ink)}
+.rg-tab:hover b{color:var(--ink)}
+.rg-card{border-radius:var(--r-lg);box-shadow:none}
+
+/* ── 숙소 카드: 보더리스 포토 퍼스트 ── */
+.stcard{border:none;border-radius:0;padding:0;box-shadow:none;background:transparent}
+.stcard:hover{transform:none;box-shadow:none}
+.stcard-img{border-radius:var(--r-lg);height:230px;transition:box-shadow .2s}
+.stcard:hover .stcard-img{box-shadow:var(--shadow)}
+.stcard:hover .stcard-img img{transform:none}
+.stcard-badge{font-weight:600;box-shadow:var(--shadow)}
+.stcard-body{padding:12px 2px 0}
+.stcard-head h3{font-weight:600;font-size:15.5px}
+.stcard-price{color:var(--ink);font-weight:600}
+.stcard-desc{color:var(--ink-2)}
+.stcard-rate{color:var(--ink-2)}
+.stcard-specs span{color:var(--ink-2)}
+.stcard-cta{background:#fff;border:1px solid var(--ink);color:var(--ink);border-radius:var(--r-md);font-weight:500}
+.stcard-cta:hover{background:var(--band)}
+
+/* ── 준비 타임라인 ── */
+.prep-col{border-color:var(--line-soft);border-radius:var(--r-lg);box-shadow:none}
+.prep-col:hover{transform:none;box-shadow:var(--shadow)}
+.prep-d{background:var(--band);color:var(--ink);font-weight:600}
+.prep-col:last-child .prep-d{background:var(--teal);color:#fff}
+.prep-col h3{color:var(--ink);font-weight:600}
+
+/* ── 푸터: 화이트 + 헤어라인 + 리걸 밴드 ── */
+.site-footer{background:#fff;color:var(--ink);border-top:1px solid var(--line);margin-top:0}
+.footer-logo{background:transparent;padding:0}
+.footer-inner .about p{color:var(--ink-2)}
+.footer-col h4{color:var(--ink);font-weight:600;font-size:14px}
+.footer-col a{color:var(--ink-2);font-weight:400}
+.footer-col a:hover{color:var(--ink);text-decoration:underline}
+.footer-bottom{border-top:1px solid var(--line-soft);color:var(--ink-2);font-size:13px}
+
+/* ── AI 비서 FAB/채팅 ── */
+.ai-fab{background:var(--teal);animation:none;box-shadow:var(--shadow)}
+.ai-fab:hover{background:var(--teal-dark);transform:translateY(-1px);filter:none}
+.chat-win{background:#fff;border:1px solid var(--line-soft);box-shadow:0 8px 28px rgba(0,0,0,.18)}

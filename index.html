@@ -25,7 +25,21 @@
 <img class="hero-slide" src="images/hero3.jpg" alt="울릉 바다 스노클링">
 <img class="hero-slide" src="images/hero4.jpg" alt="울릉도 항구 전경">
 <div class="hero-overlay"><h1>AI가 설계하는 나만의 울릉 여행</h1>
-<p>날씨·뱃길·취향까지 읽는 AI 맞춤 추천 — 명소부터 맛집까지 한 번에</p></div>
+<p>날씨·뱃길·취향까지 읽는 AI 맞춤 추천 — 명소부터 맛집까지 한 번에</p>
+<div class="hero-ai">
+<div class="hero-ai-bar">
+<span class="hai-spark">✦</span>
+<input id="aiInput" type="text" placeholder="울릉 여행, 무엇이든 물어보세요 — 예: 내일 배 뜨나요?">
+<button class="hai-btn" onclick="aiAsk()">AI 비서에게 묻기</button>
+</div>
+<div class="hero-ai-chips">
+<button class="hai-chip" onclick="aiAsk('추천 여행코스 알려줘')">🧭 추천 코스</button>
+<button class="hai-chip" onclick="aiAsk('배편 시간표 확인')">⛴️ 배편 시간표</button>
+<button class="hai-chip" onclick="aiAsk('오늘 독도 갈 수 있어?')">🏝️ 오늘 독도 갈 수 있어?</button>
+<button class="hai-chip" onclick="aiAsk('맛집 추천해줘')">🍚 맛집 추천</button>
+</div>
+</div>
+</div>
 <div class="hero-dots"><span class="on"></span><span></span><span></span><span></span></div>
 </div>
 
@@ -40,20 +54,6 @@
 <span class="wxs-item"><i><svg viewBox="0 0 48 48" class="ic"><defs><linearGradient id="hg4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd8a0"/><stop offset="1" stop-color="#2f9e56"/></linearGradient></defs><path d="M8 34 20 12l8 13 4-6 8 15z" fill="url(#hg4)"/><circle cx="37" cy="9" r="4" fill="#ffd08a"/></svg></i>독도 접안 <b class="mid">보통</b></span>
 <span class="wxs-more">날씨 대시보드 →</span>
 </a>
-
-<div class="search-wrap"><div class="ai-card">
-<div class="ai-tabs">
-<button class="ai-chip" onclick="aiAsk('추천 여행코스 알려줘')"><svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd8e2"/><stop offset="1" stop-color="#2eb4c4"/></linearGradient></defs><path d="M9 4 4 5.6v14L9 18l6 1.6 5-1.6v-14L15 5.6z" fill="url(#m1)" opacity=".9"/><path d="M9 4v14M15 5.6v14" stroke="#fff" stroke-width="1.2"/></svg> 추천 여행코스 알려줘</button>
-<button class="ai-chip" onclick="aiAsk('배편 시간표 확인')"><svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb7f6"/><stop offset="1" stop-color="#3a72e0"/></linearGradient></defs><rect x="8.5" y="4.5" width="7" height="4.5" rx="1.2" fill="#cfe0f5"/><path d="M4 11h16l-2 6H6z" fill="url(#m2)"/><path d="M4 20c1.6 1 3.2 1 4.8 0s3.2-1 4.8 0 3.2 1 4.8 0" stroke="#9fd4ee" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg> 배편 시간표 확인</button>
-<button class="ai-chip" onclick="aiAsk('오늘 독도 갈 수 있어?')"><svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="m3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd8a0"/><stop offset="1" stop-color="#2f9e56"/></linearGradient></defs><path d="M4 18 11 6l4.4 7.6L17 11l3 7z" fill="url(#m3)"/><circle cx="18.5" cy="5.5" r="2.2" fill="#ffd08a"/></svg> 오늘 독도 갈 수 있어?</button>
-<button class="ai-chip" onclick="aiAsk('맛집 추천해줘')"><svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="m4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc46e"/><stop offset="1" stop-color="#f0864c"/></linearGradient></defs><path d="M4 11h16a8 8 0 0 1-16 0z" fill="url(#m4)"/><ellipse cx="12" cy="11" rx="7" ry="2.4" fill="#fff" opacity=".85"/></svg> 맛집 추천해줘</button>
-</div>
-<div class="ai-input-row">
-<input id="aiInput" type="text" placeholder="궁금한 걸 물어보세요 — 예: 내일 배 뜨나요?">
-<button class="ai-ask" onclick="aiAsk()">💬 AI 비서에게 묻기</button>
-</div>
-
-</div></div>
 
 <div class="section" style="padding-bottom:0">
 <div class="theme-banner">
@@ -141,14 +141,7 @@
 <div class="price-row">1인 <b>₩약 55,000</b></div></div></a><a class="card pv-card" href="spot.html?id=cablecar"><div class="thumb"><span class="heart">♡</span><img src="images/deal-cablecar.jpg" alt="케이블카 + 전망대" loading="lazy"></div>
 <div class="card-body"><div class="rate-row"><span class="rate-badge">4.7</span><b>아주 좋음</b><span>리뷰 483</span></div>
 <h3>케이블카 + 전망대</h3><div class="loc">울릉읍 도동</div><span class="deal-badge">인기</span>
-<div class="price-row">1인 <b>₩왕복 7,500</b></div></div></a><a class="card pv-card" href="spot.html?id=monorail"><div class="thumb"><span class="heart">♡</span><img src="images/deal-monorail.jpg" alt="태하향목 모노레일" loading="lazy"></div>
-<div class="card-body"><div class="rate-row"><span class="rate-badge">4.8</span><b>아주 좋음</b><span>리뷰 356</span></div>
-<h3>태하향목 모노레일</h3><div class="loc">서면 태하리</div><span class="deal-badge">필수 코스</span>
-<div class="price-row">1인 <b>₩약 4,000</b></div></div></a><a class="card pv-card" href="spot.html?id=yerimwon"><div class="thumb"><span class="heart">♡</span><img src="images/deal-yerim.jpg" alt="예림원 정원 산책" loading="lazy"></div>
-<div class="card-body"><div class="rate-row"><span class="rate-badge">4.5</span><b>아주 좋음</b><span>리뷰 128</span></div>
-<h3>예림원 정원 산책</h3><div class="loc">북면 울릉순환로</div><span class="deal-badge">여유롭게</span>
-<div class="price-row">1인 <b>₩입장 5,000</b></div></div></a></div>
-</div>
+<div class="price-row">1인 <b>₩왕복 7,500</b></div></div></a></div></div>
 </div>
 </div></div>
 
@@ -168,96 +161,8 @@
 </div>
 </div></div>
 
-<div class="panel"><div class="wrap section">
-<div class="quiz-wrap">
-<div class="quiz-intro">
-<div class="kicker">AI Travel Type Test</div>
-<h2 class="map-title" style="margin-bottom:12px">나는 어떤<br>울릉 여행자일까?</h2>
-<p style="color:var(--ink-2);font-size:15px;max-width:340px">세 가지 질문에 답하면 AI가 여행 유형을 진단하고, 딱 맞는 테마 코스를 추천해드려요</p>
-<div class="tag-row" style="margin-top:18px"><span class="tag">🔥 액티브 탐험가</span><span class="tag">🌿 물멍 힐링러</span><span class="tag">🍚 맛길 미식가</span><span class="tag">📸 감성 수집가</span></div>
-</div>
-<div class="quiz-card" id="quizCard"></div>
-</div>
-</div></div>
 
 
-<div class="rv-band"><div class="wrap section">
-<div class="sec-head" style="justify-content:center;text-align:center"><div><div class="kicker">Real Travelers Course</div><h2>다녀온 사람들의 리얼 코스</h2><p style="margin-left:auto;margin-right:auto">실제 여행자들의 후기를 모았어요. 카드를 누르면 그 여행자가 다녀온 동선을 지도로 볼 수 있어요</p></div></div>
-<div class="rv-row" id="rvRow"></div>
-<div class="rv-ctrl"><span class="rv-count" id="rvCount">1 / 5</span><div><button class="rv-nav" id="rvPrev" aria-label="이전">‹</button><button class="rv-nav" id="rvNext" aria-label="다음">›</button></div></div>
-</div></div>
-<div class="rv-modal" id="rvModal" aria-hidden="true"><div class="rv-box" role="dialog" aria-modal="true">
-<button class="rv-close" id="rvClose" aria-label="닫기">✕</button>
-<div id="rvBody"></div>
-</div></div>
-
-<div class="panel" style="display:none"><div class="wrap section">
-<div class="sec-head"><div><h2>영상으로 만나는 울릉</h2></div></div>
-<div class="motion">
-<div class="motion-main"><svg viewBox="0 0 900 420" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<linearGradient id="kmo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3c2"/><stop offset="1" stop-color="#ffb27c"/></linearGradient>
-<linearGradient id="mmo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5cae"/><stop offset="1" stop-color="#4a3486"/></linearGradient>
-</defs>
-<rect width="900" height="277" fill="url(#kmo)"/>
-<circle cx="738" cy="63" r="29" fill="#fff2d9" opacity=".85"/>
-<ellipse cx="270" cy="58" rx="90" ry="14" fill="#fff" opacity=".55"/>
-<ellipse cx="495" cy="37" rx="72" ry="12" fill="#fff" opacity=".4"/>
-<path d="M-72 277 L360 75 L792 277 Z" fill="#3f7d5c"/><path d="M495 277 L765 168 L972 277 Z" fill="#265640" opacity=".8"/>
-<rect y="277" width="900" height="143" fill="url(#mmo)"/>
-<path d="M0 283 Q108 279 225 283 T450 283 T675 283 T900 283" stroke="#fff" stroke-width="2" fill="none" opacity=".4"/>
-<path d="M0 293 Q135 289 270 293 T540 293 T900 293" stroke="#fff" stroke-width="1.5" fill="none" opacity=".25"/>
-</svg><div class="shade"></div>
-<div class="motion-txt"><h2>사계절이 다른 섬,<br>울릉의 순간들</h2>
-<p>봄의 나리분지부터 겨울 설경까지 —<br> 울릉도의 가장 아름다운 장면들을 모았습니다</p>
-<a class="btn btn-primary" href="places.html">전체 보기</a></div>
-</div>
-<div class="motion-side">
-<div class="motion-thumb"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<linearGradient id="kmt0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6e1f8"/><stop offset="1" stop-color="#c3b8ec"/></linearGradient>
-<linearGradient id="mmt0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6ea8"/><stop offset="1" stop-color="#1b4778"/></linearGradient>
-</defs>
-<rect width="300" height="132" fill="url(#kmt0)"/>
-<circle cx="245" cy="30" r="14" fill="#ffffff" opacity=".85"/>
-<ellipse cx="90" cy="28" rx="30" ry="7" fill="#fff" opacity=".55"/>
-<ellipse cx="165" cy="18" rx="24" ry="6" fill="#fff" opacity=".4"/>
-<ellipse cx="75" cy="140" rx="114" ry="60" fill="#356b52"/><path d="M150 132 L225 40 L315 132 Z" fill="#204b38"/>
-<rect y="132" width="300" height="68" fill="url(#mmt0)"/>
-<path d="M0 138 Q36 134 75 138 T150 138 T225 138 T300 138" stroke="#fff" stroke-width="2" fill="none" opacity=".4"/>
-<path d="M0 148 Q45 144 90 148 T180 148 T300 148" stroke="#fff" stroke-width="1.5" fill="none" opacity=".25"/>
-</svg><div class="shade"></div><span class="cap">봄 · 나리분지</span><span class="stars">★★★★★</span></div>
-<div class="motion-thumb"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<linearGradient id="kmt1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8ebfc"/><stop offset="1" stop-color="#a9d2f4"/></linearGradient>
-<linearGradient id="mmt1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1668b3"/><stop offset="1" stop-color="#0a3a6b"/></linearGradient>
-</defs>
-<rect width="300" height="132" fill="url(#kmt1)"/>
-<circle cx="245" cy="30" r="14" fill="#ffffff" opacity=".85"/>
-<ellipse cx="90" cy="28" rx="30" ry="7" fill="#fff" opacity=".55"/>
-<ellipse cx="165" cy="18" rx="24" ry="6" fill="#fff" opacity=".4"/>
-<path d="M-18 132 Q60 60 126 132 Z" fill="#175640"/><path d="M90 132 L174 44 L270 132 Z" fill="#2b7d5f"/><circle cx="279" cy="126" r="20" fill="#175640"/>
-<rect y="132" width="300" height="68" fill="url(#mmt1)"/>
-<path d="M0 138 Q36 134 75 138 T150 138 T225 138 T300 138" stroke="#fff" stroke-width="2" fill="none" opacity=".4"/>
-<path d="M0 148 Q45 144 90 148 T180 148 T300 148" stroke="#fff" stroke-width="1.5" fill="none" opacity=".25"/>
-</svg><div class="shade"></div><span class="cap">여름 · 저동 바다</span><span class="stars">★★★★★</span></div>
-<div class="motion-thumb"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<linearGradient id="kmt2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c8e4"/><stop offset="1" stop-color="#8299c4"/></linearGradient>
-<linearGradient id="mmt2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26467f"/><stop offset="1" stop-color="#122852"/></linearGradient>
-</defs>
-<rect width="300" height="132" fill="url(#kmt2)"/>
-<circle cx="245" cy="30" r="14" fill="#ffffff" opacity=".85"/>
-<ellipse cx="90" cy="28" rx="30" ry="7" fill="#fff" opacity=".55"/>
-<ellipse cx="165" cy="18" rx="24" ry="6" fill="#fff" opacity=".4"/>
-<path d="M-24 132 L84 56 L156 132 Z" fill="#1a4032" opacity=".85"/><path d="M108 132 L198 32 L306 132 Z" fill="#2c5f4a"/><path d="M180 132 L245 88 L318 132 Z" fill="#1a4032" opacity=".7"/>
-<rect y="132" width="300" height="68" fill="url(#mmt2)"/>
-<path d="M0 138 Q36 134 75 138 T150 138 T225 138 T300 138" stroke="#fff" stroke-width="2" fill="none" opacity=".4"/>
-<path d="M0 148 Q45 144 90 148 T180 148 T300 148" stroke="#fff" stroke-width="1.5" fill="none" opacity=".25"/>
-</svg><div class="shade"></div><span class="cap">가을 · 독도 조망</span><span class="stars">★★★★☆</span></div>
-</div>
-</div>
-</div></div>
 
 <div class="panel"><div class="wrap" style="padding-bottom:54px">
 <div class="section" style="padding-bottom:8px">
@@ -267,9 +172,6 @@
 </div>
 </div></div>
 
-<div class="panel thrift-panel"><div class="wrap section">
-<div class="sec-head"><div><h2>알뜰하게, 더 넓게</h2><p>같은 예산으로 울릉도를 더 오래, 더 깊게 여행하는 방법</p></div></div>
-<div class="thrift-grid"><div class="thrift-tile t-plain"><span class="tt-num">TIP 01</span><h3>조기 예매 할인</h3><p>여객선은 일찍 예매할수록 좋은 시간대와<br> 좌석을 잡을 수 있어요</p></div><div class="thrift-tile t-teal"><span class="tt-num">TIP 02</span><h3>비수기 평일 여행</h3><p>숙소·렌터카 요금이 내려가고<br> 명소 대기도 짧아집니다</p></div><div class="thrift-tile t-amber"><span class="tt-num">TIP 03</span><h3>섬 내 순환버스</h3><p>울릉순환로 노선버스로 주요 명소를<br> 알뜰하게 이동하세요</p></div><div class="thrift-tile t-navy"><span class="tt-num">TIP 04</span><h3>결항 대비 플랜 B</h3><p>일정에 하루 여유를 두면<br> 기상 변수에도 든든합니다</p></div></div>
 </div></div>
 
 <div class="panel"><div class="wrap section">
@@ -281,26 +183,6 @@
 <div class="prep-items"><label class="prep-item"><input type="checkbox" data-prep="3-0"><span>멀미약 · 바람막이 · 운동화</span></label><label class="prep-item"><input type="checkbox" data-prep="3-1"><span>현금 약간 · 보조배터리</span></label></div></div><div class="prep-col"><div class="prep-dot"></div><span class="prep-d">D-Day</span><h3>출항!</h3>
 <div class="prep-items"><label class="prep-item"><input type="checkbox" data-prep="4-0"><span>출항 30분 전 터미널 도착</span></label><label class="prep-item"><input type="checkbox" data-prep="4-1"><span>신분증 지참 · 멀미약 복용</span></label></div></div></div>
 </div></div>
-
-<div class="chat-win" id="chatWin" aria-hidden="true">
-<div class="chat-head2"><span class="chat-spark">✦</span><b>울릉 AI 비서</b><button type="button" class="chat-close2" id="chatClose" aria-label="닫기">✕</button></div>
-<div class="chat-body" id="chatBody">
-<div class="chat-empty" id="chatEmpty">
-<svg viewBox="0 0 96 96" class="chat-mascot" aria-hidden="true"><defs><linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#37c8d6"/><stop offset="1" stop-color="#3a72e0"/></linearGradient></defs><rect x="14" y="26" width="62" height="44" rx="15" fill="#fff" stroke="url(#cbg)" stroke-width="6"/><path d="M70 64 86 80l-4-18z" fill="url(#cbg)"/><circle cx="36" cy="48" r="5" fill="#1c2554"/><circle cx="55" cy="48" r="5" fill="#1c2554"/></svg>
-<b>무엇을 도와드릴까요?</b>
-<span>아래 추천 질문을 누르거나<br>직접 입력해 보세요</span>
-</div>
-</div>
-<div class="chat-sugs"><small>추천 질문</small>
-<div class="chat-sug-row">
-<button type="button" class="chat-sug" data-q="추천 여행코스 알려줘">추천 여행코스</button>
-<button type="button" class="chat-sug" data-q="배편 시간표 확인">배편 시간표</button>
-<button type="button" class="chat-sug" data-q="오늘 독도 갈 수 있어?">오늘 독도 갈 수 있어?</button>
-<button type="button" class="chat-sug" data-q="맛집 추천해줘">맛집 추천</button>
-</div>
-</div>
-<div class="chat-inrow"><input id="chatInput" type="text" placeholder="울릉 AI에게 무엇이든 물어보세요"><button type="button" id="chatSend">➤</button></div>
-</div>
 
 <div class="dokdo-fab-wrap">
 <div class="dokdo-pop" id="dokdoPop">

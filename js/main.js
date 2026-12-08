@@ -49,10 +49,49 @@ function aiAsk(q) {
   var tp = chatMsg('bot', '<span class="chat-typing"><i></i><i></i><i></i></span>');
   setTimeout(function () { tp.innerHTML = aiReply(q); tp.parentNode && (tp.parentNode.scrollTop = tp.parentNode.scrollHeight); }, 700);
 }
+// ── AI 비서 공통 주입 (전 페이지: 채팅창 + 플로팅 버튼) ──
 (function () {
+  if (!document.getElementById('chatWin')) {
+    var html = ''
+      + '<div class="chat-win" id="chatWin" aria-hidden="true">'
+      + '<div class="chat-head2"><span class="chat-spark">✦</span><b>울릉 AI 비서</b><button type="button" class="chat-close2" id="chatClose" aria-label="닫기">✕</button></div>'
+      + '<div class="chat-body" id="chatBody">'
+      + '<div class="chat-empty" id="chatEmpty">'
+      + '<svg viewBox="0 0 96 96" class="chat-mascot" aria-hidden="true"><defs><linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#37c8d6"/><stop offset="1" stop-color="#3a72e0"/></linearGradient></defs><rect x="14" y="26" width="62" height="44" rx="15" fill="#fff" stroke="url(#cbg)" stroke-width="6"/><path d="M70 64 86 80l-4-18z" fill="url(#cbg)"/><circle cx="36" cy="48" r="5" fill="#1c2554"/><circle cx="55" cy="48" r="5" fill="#1c2554"/></svg>'
+      + '<b>무엇을 도와드릴까요?</b>'
+      + '<span>아래 추천 질문을 누르거나<br>직접 입력해 보세요</span>'
+      + '</div></div>'
+      + '<div class="chat-sugs"><small>추천 질문</small>'
+      + '<div class="chat-sug-row">'
+      + '<button type="button" class="chat-sug" data-q="추천 여행코스 알려줘">추천 여행코스</button>'
+      + '<button type="button" class="chat-sug" data-q="배편 시간표 확인">배편 시간표</button>'
+      + '<button type="button" class="chat-sug" data-q="오늘 독도 갈 수 있어?">오늘 독도 갈 수 있어?</button>'
+      + '<button type="button" class="chat-sug" data-q="맛집 추천해줘">맛집 추천</button>'
+      + '</div></div>'
+      + '<div class="chat-inrow"><input id="chatInput" type="text" placeholder="울릉 AI에게 무엇이든 물어보세요"><button type="button" id="chatSend">➤</button></div>'
+      + '</div>';
+    document.body.insertAdjacentHTML('beforeend', html);
+  }
+  // 플로팅 AI 비서 버튼
+  var fab = document.createElement('button');
+  fab.type = 'button';
+  fab.className = 'ai-fab';
+  fab.id = 'aiFab';
+  fab.setAttribute('aria-label', 'AI 비서에게 묻기');
+  fab.innerHTML = '<span class="ai-fab-spark">✦</span><span class="ai-fab-txt">AI 비서</span>';
+  if (document.querySelector('.dokdo-fab-wrap')) fab.classList.add('with-dokdo');
+  fab.addEventListener('click', function () {
+    var w = document.getElementById('chatWin');
+    if (w.classList.contains('on')) { w.classList.remove('on'); return; }
+    chatOpen();
+  });
+  document.body.appendChild(fab);
+  // 이벤트 바인딩
   var input = document.getElementById('aiInput');
-  if (!input) return;
-  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') aiAsk(); });
+  if (input) {
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') aiAsk(); });
+    if (window.innerWidth <= 640) input.placeholder = '울릉 여행, 무엇이든 물어보세요';
+  }
   document.getElementById('chatSend').addEventListener('click', function () { aiAsk(); });
   document.getElementById('chatInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') aiAsk(); });
   document.getElementById('chatClose').addEventListener('click', function () { document.getElementById('chatWin').classList.remove('on'); });
@@ -1586,11 +1625,12 @@ document.addEventListener('click', function (e) {
     });
   }
   clamp(document.querySelector('.act-grid'), 330);
-  ['지금 뜨는 울릉 명소', '여행자들이 사랑한 숙소'].forEach(function (title) {
+  // 명소 그리드는 태그당 1줄(4카드)이라 접기 불필요 — 숙소만 1줄 넘을 때 접기
+  ['여행자들이 사랑한 숙소'].forEach(function (title) {
     var h2 = Array.prototype.slice.call(document.querySelectorAll('h2')).filter(function (h) { return h.textContent.indexOf(title) >= 0; })[0];
     if (!h2) return;
     var sec = h2.closest('section, .section');
-    var grid = sec && sec.querySelector('.dest-grid.on, .stay-grid.on');
-    if (grid) clamp(grid.parentNode === sec ? grid : grid.parentNode, 340);
+    var grid = sec && sec.querySelector('.stay-grid.on');
+    if (grid) clamp(grid.parentNode === sec ? grid : grid.parentNode, 420);
   });
 })();
