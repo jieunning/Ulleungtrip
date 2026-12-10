@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>선사별 운항정보 — 울릉트립</title>
+<meta name="description" content="울릉도 선사별 운항표 · 운임 · 잔여석 · AI 결항 예측을 한눈에.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.fr-hero{padding:52px 0 30px;border-bottom:1px solid var(--line-soft)}
+.fr-hero h1{font-size:28px;font-weight:700;color:var(--ink);letter-spacing:-.5px;margin-top:8px}
+.fr-hero p{color:var(--ink-2);font-size:15px;margin-top:8px}
+.fr-predict{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:14px 20px}
+.fr-predict>b{font-size:14px;font-weight:600;color:var(--ink)}
+.fr-pd{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
+.fr-pd i{font-style:normal;font-weight:700;border-radius:999px;padding:4px 12px;font-size:12.5px}
+.fr-pd i.lo{background:var(--green-soft);color:var(--green)}
+.fr-pd i.md{background:#fdf3d8;color:#b47d0e}
+.fr-predict small{margin-left:auto;font-size:12px;color:var(--ink-3)}
+.fr-filters{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:26px 0 18px}
+.fr-fg{display:flex;gap:6px;align-items:center}
+.fr-fg label{font-size:12.5px;font-weight:600;color:var(--ink-3);margin-right:4px}
+.fr-table-wrap{border:1px solid var(--line-soft);border-radius:var(--r-lg);overflow:hidden}
+.fr-table{width:100%;border-collapse:collapse;min-width:720px}
+.fr-table th{background:var(--band);font-size:12.5px;font-weight:600;color:var(--ink-2);text-align:left;padding:12px 16px}
+.fr-table td{padding:14px 16px;border-top:1px solid var(--line-soft);font-size:14px;color:var(--ink-2);vertical-align:middle}
+.fr-table td b{font-weight:600;color:var(--ink)}
+.fr-table td small{display:block;font-size:12px;color:var(--ink-3)}
+.fr-time{font-weight:700;color:var(--ink);font-size:15px;white-space:nowrap}
+.fr-time em{font-style:normal;color:var(--ink-3);font-weight:400;font-size:12px}
+.fr-st{font-style:normal;font-weight:600;font-size:12.5px;border-radius:999px;padding:5px 12px;white-space:nowrap}
+.fr-st.ok{background:var(--green-soft);color:var(--green)}
+.fr-st.warn{background:#fdf3d8;color:#b47d0e}
+.fr-st.stop{background:#fdecec;color:#c13515}
+.fr-book{display:inline-block;border:1px solid var(--ink);border-radius:var(--r-md);padding:8px 16px;font-size:13px;font-weight:500;color:var(--ink);background:#fff;cursor:pointer;font-family:inherit;transition:.15s;white-space:nowrap}
+.fr-book:hover{background:var(--band)}
+.fr-book[disabled]{border-color:var(--line);color:var(--ink-3);cursor:not-allowed}
+.fr-scroll{overflow-x:auto}
+.fr-note{font-size:12.5px;color:var(--ink-3);margin-top:12px}
+.fr-cols{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}
+.fr-panel{border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:24px}
+.fr-panel h3{font-size:17px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.fr-panel .desc{font-size:13.5px;color:var(--ink-2);margin-bottom:14px}
+.fr-fare{width:100%;border-collapse:collapse}
+.fr-fare th{font-size:12px;font-weight:600;color:var(--ink-3);text-align:left;padding:7px 0;border-bottom:1px solid var(--line)}
+.fr-fare td{font-size:13.5px;color:var(--ink);padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.fr-fare td:last-child,.fr-fare th:last-child{text-align:right}
+.fr-fare .wp{font-size:11px;font-weight:600;color:var(--teal-dark);background:var(--teal-soft);border-radius:999px;padding:2px 8px;margin-left:6px}
+.fr-calc .pl-stepper{min-width:0}
+.fr-calcrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.fr-calc select{width:100%;border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;font-family:inherit;font-size:14px;color:var(--ink);outline:none;background:#fff}
+.fr-sum{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.fr-sum span{font-size:13.5px;color:var(--ink-2)}
+.fr-sum b{font-size:22px;font-weight:700;color:var(--ink)}
+.fr-calc .btn{width:100%;justify-content:center;margin-top:14px}
+.fr-steppers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.fr-step{border:1px solid var(--line-soft);border-radius:var(--r-md);padding:10px;text-align:center}
+.fr-step span{display:block;font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+.fr-step small{display:block;font-size:10.5px;color:var(--ink-3);margin-top:3px}
+.fr-step .row{display:flex;align-items:center;justify-content:center;gap:10px}
+.fr-step button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:14px;cursor:pointer;color:var(--ink);line-height:1}
+.fr-step b{font-size:15px;color:var(--ink);min-width:16px}
+@media (max-width:960px){.fr-cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap nav">
+<a class="logo" href="index.html"><img src="images/logo.png" alt="울릉트립"></a>
+<nav class="nav-links" id="navLinks"><a href="index.html" class="">홈</a><a href="courses.html" class=""><em class="nav-ai">AI</em>추천 코스</a><a href="places.html" class="">볼거리</a><a href="experience.html" class="">즐길거리</a><a href="food.html" class="">먹거리·특산물</a><a href="stay.html" class="">숙박</a><a href="info.html" class="">여행 정보</a></nav>
+<div class="nav-side"><span class="chip-sm">₩ KRW</span><span class="chip-sm">한국어</span><span class="avatar">지</span>
+<button class="menu-btn" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button></div>
+</div></header>
+
+<div class="panel"><div class="wrap">
+<div class="fr-hero">
+<div class="kicker">FERRY SCHEDULE &amp; FARES</div>
+<h1>선사별 운항정보</h1>
+<p>운항표 · 운임 · 잔여석 · 결항 예측까지, 예매 전에 꼭 필요한 정보만 모았어요. <span style="color:var(--ink-3)">기준 12.10(목) 06:00 · 데모 데이터</span></p>
+<div class="fr-predict">
+<b>🤖 AI 결항 예측</b>
+<span class="fr-pd">D-3 <i class="md">보통 25%</i></span>
+<span class="fr-pd">D-2 <i class="md">보통 20%</i></span>
+<span class="fr-pd">D-1 <i class="lo">낮음 15%</i></span>
+<small>기상청 파고·풍속 예보 + 최근 3년 운항 실적 학습 · 매일 06시 갱신</small>
+</div>
+</div>
+</div></div>
+
+<div class="panel"><div class="wrap section">
+<div class="fr-filters">
+<div class="fr-fg"><label>날짜</label>
+<button class="chip on" data-day="0">오늘 12.10 (목)</button>
+<button class="chip" data-day="1">내일 12.11 (금)</button>
+<button class="chip" data-day="2">모레 12.12 (토)</button>
+</div>
+<div class="fr-fg"><label>방향</label>
+<button class="chip on" data-dir="in">육지 → 울릉</button>
+<button class="chip" data-dir="out">울릉 → 육지</button>
+<button class="chip" data-dir="dokdo">독도</button>
+</div>
+</div>
+<div class="fr-table-wrap"><div class="fr-scroll">
+<table class="fr-table">
+<thead><tr><th>선사 · 선박</th><th>항로</th><th>출항 → 도착</th><th>대인 운임</th><th>상태</th><th>잔여석</th><th></th></tr></thead>
+<tbody id="frBody"></tbody>
+</table>
+</div></div>
+<p class="fr-note">연계 데이터: 선사 운항공지 · 해양수산부 운항정보 · 울릉알리미 통제 공지 · 울릉트립 예약 DB — 수치는 개발 협의용 예시입니다. 소인(초등) 50% · 경로 20% 할인, 유아 무료.</p>
+</div></div>
+
+<div class="panel"><div class="wrap section">
+<div class="fr-cols">
+<div class="fr-panel">
+<h3>운임 상세 · 할인 안내</h3>
+<p class="desc">선실 등급과 할인 대상을 미리 확인하세요. 표시 운임은 유류할증료 포함이에요.</p>
+<table class="fr-fare">
+<tr><th>구분</th><th>일반석</th><th>우등석</th></tr>
+<tr><td>대인 (만 13세~)</td><td>76,500원</td><td>89,000원</td></tr>
+<tr><td>소인 (초등 이하) · 50%</td><td>38,300원</td><td>44,500원</td></tr>
+<tr><td>경로 (만 65세~) · 20%</td><td>61,200원<span class="wp">윈터패스 대상</span></td><td>71,200원</td></tr>
+<tr><td>유아 (24개월 미만)</td><td>무료</td><td>무료</td></tr>
+</table>
+<p class="fr-note">· 포항(쾌속선) 기준 예시 — 선사·항로별로 달라요<br>· <b style="color:var(--ink)">윈터패스</b>: 12~2월 울릉 여행객 뱃삯 최대 50% 지원 (울릉군 지원사업, 선착순)<br>· 결항 시: 전액 환불 또는 무료 날짜 변경, 전날 카페리 대체편 우선 안내</p>
+</div>
+<div class="fr-panel fr-calc">
+<h3>가족 운임 계산</h3>
+<p class="desc">인원을 넣으면 왕복 합계를 계산하고, 그대로 AI 플래너 일정으로 이어져요.</p>
+<div class="fr-calcrow" style="grid-template-columns:1fr">
+<select id="frRoute">
+<option value="76500">포항 → 울릉 · 쾌속선 (76,500원)</option>
+<option value="68500">포항 → 울릉 · 카페리 3등 (68,500원)</option>
+<option value="69500">후포 → 울릉 · 쾌속선 (69,500원)</option>
+</select>
+</div>
+<div class="fr-steppers">
+<div class="fr-step"><span>성인</span><div class="row"><button data-k="a-">−</button><b id="fA">2</b><button data-k="a+">+</button></div></div>
+<div class="fr-step"><span>초등</span><div class="row"><button data-k="c-">−</button><b id="fC">0</b><button data-k="c+">+</button></div><small>50% 할인</small></div>
+<div class="fr-step"><span>유아</span><div class="row"><button data-k="i-">−</button><b id="fI">0</b><button data-k="i+">+</button></div><small>무료</small></div>
+<div class="fr-step"><span>경로</span><div class="row"><button data-k="s-">−</button><b id="fS">0</b><button data-k="s+">+</button></div><small>20% 할인</small></div>
+</div>
+<div class="fr-sum"><span>왕복 합계 (유류할증료 포함)</span><b id="frTotal">₩306,000</b></div>
+<a class="btn btn-primary" id="frToPlanner" href="planner.html">이 인원으로 AI 플래너 일정 만들기 →</a>
+</div>
+</div>
+</div></div>
+
+<footer class="site-footer"><div class="wrap">
+<div class="footer-inner">
+<div class="about"><div class="footer-logo"><img src="images/logo.png" alt="울릉트립"></div>
+<p>울릉도 여행의 정보·일정·현장을 한곳에서. 명소, 코스, 맛집, 뱃길 정보를 모은 여행 플랫폼입니다</p></div>
+<div class="footer-col"><h4>둘러보기</h4><a href="courses.html">AI 추천 코스</a><a href="places.html">볼거리</a><a href="experience.html">즐길거리</a><a href="food.html">먹거리·특산물</a><a href="stay.html">숙박</a><a href="ulleungplace.html">울릉 플레이스</a><a href="info.html">여행 정보</a><a href="chart.html">울릉 맛집차트</a></div>
+<div class="footer-col"><h4>공식 정보</h4><a href="https://www.ulleung.go.kr" target="_blank" rel="noopener">울릉군청</a><a href="https://www.ulleung.go.kr/tour/index.do" target="_blank" rel="noopener">울릉군 문화관광</a><a href="https://www.ulcruise.co.kr" target="_blank" rel="noopener">울릉크루즈 (포항)</a></div>
+<div class="footer-col"><h4>고객 지원</h4><a href="info.html">자주 묻는 질문</a><a href="info.html">뱃길 안내</a><a href="info.html">준비물 체크리스트</a></div>
+</div>
+<div class="footer-bottom"><span>© 2026 Ulleungtrip</span><span>요금·운항 정보는 변동될 수 있으니 예약 전 공식 채널에서 확인하세요</span></div>
+</div></footer>
+
+<script src="js/main.js"></script>
+<script>
+(function () {
+  var DATA = {
+    in: [
+      { c: '울릉크루즈', v: '뉴시다오펄 (카페리 2만t)', r: '포항 영일만항 → 사동', t: ['23:50', '06:20', '+1'], f: '68,500원', fs: '3등실 · 차량 선적 가능', st: ['ok', '정상'], seat: '여유' },
+      { c: '대저해운', v: '엘도라도 익스프레스 (쾌속)', r: '포항 영일만항 → 사동', t: ['09:50', '13:20', ''], f: '76,500원', fs: '우등 89,000원', st: ['ok', '정상'], seat: '126석' },
+      { c: '에이치해운', v: '씨스타5 (쾌속)', r: '후포 → 사동', t: ['08:30', '11:00', ''], f: '69,500원', fs: '', st: ['ok', '정상'], seat: '84석' },
+      { c: '씨스타라인', v: '씨스타11 (쾌속)', r: '강릉 → 저동', t: ['—', '—', ''], f: '—', fs: '', st: ['stop', '운항 중단'], seat: '재개 협의 중' }
+    ],
+    out: [
+      { c: '대저해운', v: '엘도라도 익스프레스 (쾌속)', r: '사동 → 포항 영일만항', t: ['13:40', '17:10', ''], f: '76,500원', fs: '', st: ['ok', '정상'], seat: '98석' },
+      { c: '울릉크루즈', v: '뉴시다오펄 (카페리)', r: '사동 → 포항 영일만항', t: ['17:30', '23:50', ''], f: '68,500원', fs: '차량 선적 가능', st: ['ok', '정상'], seat: '여유' },
+      { c: '에이치해운', v: '씨스타5 (쾌속)', r: '사동 → 후포', t: ['14:00', '16:30', ''], f: '69,500원', fs: '', st: ['warn', '지연 20분'], seat: '41석' }
+    ],
+    dokdo: [
+      { c: '돌핀해운', v: '돌핀호', r: '저동 → 독도 (왕복)', t: ['07:30', '10:50', '귀항'], f: '55,000원', fs: '접안 불가 시 선회 관람', st: ['warn', '접안 보통'], seat: '112석' },
+      { c: '울릉크루즈', v: '씨플라워 (독도)', r: '사동 → 독도 (왕복)', t: ['13:00', '16:20', '귀항'], f: '55,000원', fs: '', st: ['warn', '접안 보통'], seat: '76석' }
+    ]
+  };
+  var dir = 'in', day = 0;
+  var body = document.getElementById('frBody');
+  function draw() {
+    body.innerHTML = DATA[dir].map(function (x) {
+      var stop = x.st[0] === 'stop';
+      var st = x.st; if (day === 2 && st[0] === 'ok') st = ['warn', '풍랑 주의'];
+      return '<tr><td><b>' + x.c + '</b><small>' + x.v + '</small></td><td>' + x.r + '</td>'
+        + '<td class="fr-time">' + x.t[0] + ' → ' + x.t[1] + (x.t[2] ? ' <em>' + x.t[2] + '</em>' : '') + '</td>'
+        + '<td><b>' + x.f + '</b>' + (x.fs ? '<small>' + x.fs + '</small>' : '') + '</td>'
+        + '<td><i class="fr-st ' + st[0] + '">' + st[1] + '</i></td><td>' + x.seat + '</td>'
+        + '<td><button class="fr-book"' + (stop ? ' disabled' : '') + '>' + (stop ? '예약 불가' : '예약') + '</button></td></tr>';
+    }).join('');
+  }
+  document.querySelectorAll('[data-dir]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      dir = b.dataset.dir;
+      document.querySelectorAll('[data-dir]').forEach(function (x) { x.classList.toggle('on', x === b); });
+      draw();
+    });
+  });
+  document.querySelectorAll('[data-day]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      day = +b.dataset.day;
+      document.querySelectorAll('[data-day]').forEach(function (x) { x.classList.toggle('on', x === b); });
+      draw();
+    });
+  });
+  body.addEventListener('click', function (e) {
+    if (!e.target.closest('.fr-book') || e.target.closest('.fr-book').disabled) return;
+    var t = document.querySelector('.pl-toast');
+    if (!t) { t = document.createElement('div'); t.className = 'pl-toast'; document.body.appendChild(t); }
+    t.textContent = '데모 화면이에요 — 실서비스에서는 선사 예약·결제로 연결돼요';
+    t.classList.add('on');
+    clearTimeout(t._tm); t._tm = setTimeout(function () { t.classList.remove('on'); }, 2200);
+  });
+  draw();
+
+  // 가족 운임 계산
+  var n = { a: 2, c: 0, i: 0, s: 0 };
+  function calc() {
+    var f = +document.getElementById('frRoute').value;
+    var total = Math.round((n.a * f + n.c * f * 0.5 + n.s * f * 0.8) * 2);
+    document.getElementById('fA').textContent = n.a; document.getElementById('fC').textContent = n.c;
+    document.getElementById('fI').textContent = n.i; document.getElementById('fS').textContent = n.s;
+    document.getElementById('frTotal').textContent = '₩' + total.toLocaleString('ko-KR');
+  }
+  document.querySelectorAll('.fr-step button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = b.dataset.k[0], op = b.dataset.k[1];
+      var min = k === 'a' ? 1 : 0;
+      n[k] = Math.max(min, Math.min(9, n[k] + (op === '+' ? 1 : -1)));
+      calc();
+    });
+  });
+  document.getElementById('frRoute').addEventListener('change', calc);
+  calc();
+})();
+</script>
+</body>
+</html>

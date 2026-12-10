@@ -43,17 +43,52 @@
 <div class="hero-dots"><span class="on"></span><span></span><span></span><span></span></div>
 </div>
 
-<a class="wx-strip" href="weather.html">
-<span class="wxs-live"><i></i>LIVE</span>
-<span class="wxs-item"><i><svg viewBox="0 0 48 48" class="ic"><defs><linearGradient id="hg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd76e"/><stop offset="1" stop-color="#f5a623"/></linearGradient></defs><circle cx="20" cy="19" r="10" fill="url(#hg1)"/><path d="M14 34a8 8 0 0 1 2-15.8A10 10 0 0 1 35 21a7 7 0 0 1 3 13z" fill="#e8f0f8" stroke="#d4e0ec" stroke-width="1.5"/></svg></i><b>26°</b> 울릉 오늘</span>
-<span class="wxs-div"></span>
-<span class="wxs-item"><i><svg viewBox="0 0 48 48" class="ic"><defs><linearGradient id="hg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb7f6"/><stop offset="1" stop-color="#3a72e0"/></linearGradient></defs><path d="M6 30c0-11 8-19 19-19-4 2.5-5.5 5-5.5 8 6.5-1.6 12 1.6 13.6 7-3.2-1.6-6.4-1.6-8.8 0 2.4 1.6 3.2 3.2 3.2 5.6H9a6.5 6.5 0 0 1-3-1.6z" fill="url(#hg2)"/></svg></i>파고 <b>0.8m</b></span>
-<span class="wxs-div"></span>
-<span class="wxs-item"><i><svg viewBox="0 0 48 48" class="ic"><defs><linearGradient id="hg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd8e2"/><stop offset="1" stop-color="#2eb4c4"/></linearGradient></defs><rect x="17" y="10" width="14" height="8" rx="2.5" fill="#fff" stroke="#cfe0ea" stroke-width="1.6"/><path d="M10 22h28l-4 12H14z" fill="url(#hg3)"/><path d="M7 39c3 2.4 6 2.4 9 0s6-2.4 9 0 6 2.4 9 0" stroke="#9fd4ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg></i>여객선 <b class="ok">정상 운항</b></span>
-<span class="wxs-div"></span>
-<span class="wxs-item"><i><svg viewBox="0 0 48 48" class="ic"><defs><linearGradient id="hg4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd8a0"/><stop offset="1" stop-color="#2f9e56"/></linearGradient></defs><path d="M8 34 20 12l8 13 4-6 8 15z" fill="url(#hg4)"/><circle cx="37" cy="9" r="4" fill="#ffd08a"/></svg></i>독도 접안 <b class="mid">보통</b></span>
-<span class="wxs-more">날씨 대시보드 →</span>
+<div class="today-sec">
+<div class="sec-head" style="margin-top:34px"><div><h2>오늘의 울릉</h2><p>배편 · 기상 · 시설 운영을 한눈에</p></div><span class="today-asof">기준 12.10(목) 06:00 · 데모 데이터</span></div>
+<div class="today-grid">
+
+<a class="today-card" href="weather.html">
+<div class="tc-head"><span class="tc-ico">🌤️</span><b>오늘의 기상·특보</b><i class="tc-badge ok">특보 없음</i></div>
+<div class="tc-main">4° <small>구름 조금 · 체감 −1°</small></div>
+<ul class="tc-rows">
+<li><span>파고 (울릉 앞바다)</span><b>0.8 m</b></li>
+<li><span>바람</span><b>북서 6 m/s</b></li>
+<li><span>AI 결항 예측 <em>D-1</em></span><b class="tcb ok">낮음 15%</b></li>
+</ul>
+<span class="tc-link">날씨 대시보드 →</span>
 </a>
+
+<a class="today-card" href="ferry.html">
+<div class="tc-head"><span class="tc-ico">⛴️</span><b>오늘의 배편</b><i class="tc-badge ok">6편 정상 운항</i></div>
+<table class="tc-table">
+<tr><td>울릉크루즈</td><td>포항 23:50 → 사동</td><td><i class="tcb ok">정상</i></td></tr>
+<tr><td>대저해운</td><td>포항 09:50 → 사동</td><td><i class="tcb ok">정상</i></td></tr>
+<tr><td>에이치해운</td><td>후포 08:30 → 사동</td><td><i class="tcb ok">정상</i></td></tr>
+<tr><td>강릉 노선</td><td>운항 재개 협의 중</td><td><i class="tcb stop">중단</i></td></tr>
+</table>
+<span class="tc-link">선사별 운임·시간표·잔여석 →</span>
+</a>
+
+<a class="today-card" href="info.html">
+<div class="tc-head"><span class="tc-ico">🚠</span><b>관광시설 운영</b><i class="tc-badge mid">1곳 운휴</i></div>
+<ul class="tc-rows">
+<li><span>독도전망대 케이블카</span><b class="tcb ok">정상 09–17시</b></li>
+<li><span>태하향목 모노레일</span><b class="tcb ok">정상</b></li>
+<li><span>관음도</span><b class="tcb stop">운휴 · 강풍</b></li>
+<li><span>봉래폭포 <em>동절기 무료</em></span><b class="tcb ok">개방</b></li>
+</ul>
+<span class="tc-link">전체 시설 운영정보 →</span>
+</a>
+</div>
+
+<div class="precheck">
+<b>여행 전 체크</b>
+<a href="info.html">📱 울릉알리미 앱</a>
+<a href="ferry.html">🎫 선사 예매 안내</a>
+<a href="info.html">🗺️ 울릉 지도 받기</a>
+<a href="info.html">🎟️ 원패스 · 윈터패스</a>
+</div>
+</div>
 
 <div class="section" style="padding-bottom:0">
 <div class="theme-banner">

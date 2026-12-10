@@ -12,8 +12,51 @@
   }, 5000);
 })();
 
+// ── AI 비서: Top10 즉답 + 대안 (기능개발 동작화면 v2 반영, 데모 데이터) ──
+var AI_SRC = '<small class="chat-src">근거: 운항 DB · 기상청 · 기준 12.10 06:00 (데모 데이터)</small>';
+var TOP10 = [
+  { k: /어디서.*몇 시|몇 시에|출발.*시간|배는 어디/, q: '배는 어디서, 몇 시에 떠요?',
+    a: '오늘 울릉행은 <b>3편</b>이에요. 포항 영일만항 <b>09:50</b>(쾌속·잔여 126석) · <b>23:50</b>(카페리), 후포 <b>08:30</b>(쾌속). 모두 사동항 도착.',
+    alt: [['다른 항구·시간대 보기', 'ferry.html'], ['대형 카페리 선택', 'ferry.html']] },
+  { k: /배삯|할인|운임|요금.*배|표.*얼마/, q: '배삯·할인은 얼마예요?',
+    a: '포항→울릉 쾌속 대인 <b>76,500원</b> · 소인 38,300원, 카페리 3등 <b>68,500원</b>. 겨울엔 <b>윈터패스</b>로 최대 50% 지원 대상이 있어요.',
+    alt: [['저렴한 선실·항로 비교', 'ferry.html'], ['윈터패스 안내', 'info.html']] },
+  { k: /내일.*배|배.*뜨|결항/, q: '내일 배 떠요?',
+    a: '내일(12.11) 결항 확률 <b class="ok">15% · 낮음</b> — 예보 파고 0.9m예요. D-1 기준 운항 가능성이 높아요.',
+    alt: [['전날 카페리로 변경', 'ferry.html'], ['출발일 변경 검토', 'planner.html'], ['결항 알림 유지', 'weather.html']] },
+  { k: /날씨|옷차림|준비물|기온/, q: '날씨·옷차림·준비물은?',
+    a: '오늘 울릉 <b>4°</b>(체감 −1°), 눈 가능. <b>방한·방풍 겉옷, 미끄럼 방지 신발, 멀미약</b>을 챙기세요.',
+    alt: [['우천·강풍 시 실내 코스', 'courses.html'], ['주간 예보 보기', 'weather.html']] },
+  { k: /섬 안|이동|버스|택시|렌터카/, q: '섬 안에서는 어떻게 이동해요?',
+    a: '농어촌버스 1일 <b>22회</b>(도동 첫차 06:20), 택시 기본 <b>4,500원</b>, 렌터카 1일 8만 원대부터예요.',
+    alt: [['결빙 시 택시투어', 'info.html'], ['버스+도보 코스', 'courses.html']] },
+  { k: /뭐 먹|혼자|혼밥|맛집|먹거리/, q: '뭐 먹어요? 혼자도 괜찮아요?',
+    a: '<b>홍합밥 · 따개비칼국수 · 약소불고기</b>가 대표 메뉴예요. <b>혼밥 OK 인증 12곳</b>이 지금 영업 중이에요.',
+    alt: [['울릉 플레이스: 신뢰가격·혼밥 OK', 'ulleungplace.html'], ['울릉 맛집차트', 'chart.html']] },
+  { k: /어디서 자|숙소|호텔|펜션|잘 곳/, q: '어디서 자요?',
+    a: '도동·저동 도보권 숙소 <b>32곳</b>, 오늘 예약 가능 <b>14곳</b>, 10만 원대부터예요.',
+    alt: [['동선 근접 숙소', 'stay.html'], ['오션뷰·가성비 비교', 'stay.html']] },
+  { k: /어디를 가|가볼 만|볼거리|코스 추천/, q: '어디를 가볼까요?',
+    a: '테마코스 4종 — <b>트레킹·전망 / 먹거리·휴식 / 액티비티 / 독도방문</b>. 오늘은 관음도가 운휴라 대체 코스를 추천해드려요.',
+    alt: [['AI 플래너로 일정 만들기', 'planner.html'], ['테마코스 보기', 'courses.html']] },
+  { k: /케이블카|모노레일|운행|운휴/, q: '케이블카·모노레일 운행해요?',
+    a: '독도전망대 케이블카 <b class="ok">정상</b>(09–17시) · 태하향목 모노레일 <b class="ok">정상</b>. 12~2월엔 <b>동절기 무료 개방 시설</b>도 있어요.',
+    alt: [['운휴 시 대체 시설', 'info.html'], ['시설 운영정보 전체', 'info.html']] },
+  { k: /독도/, q: '독도는 어떻게 가요?',
+    a: '동절기엔 독도 운항이 축소돼요. 오늘 접안 가능성 <b>보통</b>, 사동·저동 출발 왕복 약 <b>55,000원</b>, 2시간 30분 소요예요.',
+    alt: [['운휴 시: 독도박물관·전망대', 'places.html'], ['접안 지수 보기', 'weather.html']] }
+];
+function aiAltHtml(alt) {
+  return '<span class="chat-alts">대안 ' + alt.map(function (a) { return '<a href="' + a[1] + '">' + a[0] + '</a>'; }).join('') + '</span>';
+}
+
 // ── AI 비서 카드 ──
 function aiReply(q) {
+  for (var i = 0; i < TOP10.length; i++) {
+    if (TOP10[i].q === q || TOP10[i].k.test(q)) {
+      return TOP10[i].a + aiAltHtml(TOP10[i].alt) + AI_SRC;
+    }
+  }
   if (/코스|일정|여행지|어디/.test(q)) return '처음이시라면 <b>2박 3일 핵심 일주 코스</b>를 추천드려요. 모노레일·케이블카·관음도·나리분지까지 담겨 있어요. <a href="courses.html">추천 코스 보러 가기 →</a>';
   if (/배|뱃|선박|시간표|결항|출항|여객/.test(q)) return '포항·강릉·묵호·후포에서 울릉도행 여객선이 출발해요. 포항 쾌속선 기준 약 3시간 30분이에요. 운항 여부는 기상에 따라 달라지니 예매 전 선사 공지를 확인하세요. <a href="info.html">뱃길 안내 →</a>';
   if (/독도/.test(q)) return '오늘 독도 접안 지수는 <b>보통</b>이에요. 독도 여객선은 저동항에서 출발하고, 기상에 따라 접안이 어려울 수 있어 일정 중반 배치를 추천드려요. <a href="weather.html">날씨 대시보드 →</a>';
@@ -61,12 +104,9 @@ function aiAsk(q) {
       + '<b>무엇을 도와드릴까요?</b>'
       + '<span>아래 추천 질문을 누르거나<br>직접 입력해 보세요</span>'
       + '</div></div>'
-      + '<div class="chat-sugs"><small>추천 질문</small>'
-      + '<div class="chat-sug-row">'
-      + '<button type="button" class="chat-sug" data-q="추천 여행코스 알려줘">추천 여행코스</button>'
-      + '<button type="button" class="chat-sug" data-q="배편 시간표 확인">배편 시간표</button>'
-      + '<button type="button" class="chat-sug" data-q="오늘 독도 갈 수 있어?">오늘 독도 갈 수 있어?</button>'
-      + '<button type="button" class="chat-sug" data-q="맛집 추천해줘">맛집 추천</button>'
+      + '<div class="chat-sugs"><small>자주 묻는 질문 Top 10</small>'
+      + '<div class="chat-sug-row chat-sug-grid">'
+      + TOP10.map(function (t, i) { return '<button type="button" class="chat-sug" data-q="' + t.q + '"><i>' + (i + 1) + '</i>' + t.q + '</button>'; }).join('')
       + '</div></div>'
       + '<div class="chat-inrow"><input id="chatInput" type="text" placeholder="울릉 AI에게 무엇이든 물어보세요"><button type="button" id="chatSend">➤</button></div>'
       + '</div>';
@@ -86,6 +126,26 @@ function aiAsk(q) {
     chatOpen();
   });
   document.body.appendChild(fab);
+  // 헤더 우측 AI 챗봇 버튼 (기획: 모든 화면 우측 상단 고정)
+  var side = document.querySelector('.nav-side');
+  if (side) {
+    var hb = document.createElement('button');
+    hb.type = 'button';
+    hb.className = 'nav-ai-btn';
+    hb.innerHTML = '✦ AI 챗봇';
+    hb.addEventListener('click', function () { chatOpen(); });
+    side.insertBefore(hb, side.firstChild);
+  }
+  // 울릉 플레이스 내비 링크 주입 (전 페이지)
+  var links = document.getElementById('navLinks');
+  if (links && !links.querySelector('a[href="ulleungplace.html"]')) {
+    var pl = document.createElement('a');
+    pl.href = 'ulleungplace.html';
+    pl.innerHTML = '울릉 플레이스';
+    if ((location.pathname.split('/').pop() || '') === 'ulleungplace.html') pl.className = 'active';
+    var infoA = links.querySelector('a[href="info.html"]');
+    links.insertBefore(pl, infoA || null);
+  }
   // 이벤트 바인딩
   var input = document.getElementById('aiInput');
   if (input) {
@@ -588,8 +648,8 @@ var AI_RECO = {
   var step = 0, TOTAL = 5;
   var sel = {
     dur: 1, dateMode: 'auto', date: nextFriday(),
-    comp: 'couple', adults: 2, kids: 0,
-    port: null, move: null,
+    comp: 'couple', adults: 2, kids: 0, infants: 0, seniors: 0,
+    origin: '', port: null, move: null,
     stay: null, themes: []
   };
 
@@ -630,13 +690,17 @@ var AI_RECO = {
         + COMP.map(function (c) {
           return '<button type="button" class="pl-opt' + (sel.comp === c.k ? ' on' : '') + '" data-k="' + c.k + '"><span>' + ICONS[c.k] + '</span><b>' + c.t + '</b></button>';
         }).join('') + '</div>'
-        + '<div class="pl-grouplabel">인원을 조정할 수 있어요</div>'
+        + '<div class="pl-grouplabel">인원을 조정할 수 있어요 — 운임 할인(소인·경로)이 자동 반영돼요</div>'
         + '<div class="pl-steppers">'
         + '<div class="pl-stepper"><span>성인</span><button type="button" data-st="a-">−</button><b>' + sel.adults + '</b><button type="button" data-st="a+">+</button></div>'
-        + '<div class="pl-stepper"><span>아동</span><button type="button" data-st="c-">−</button><b>' + sel.kids + '</b><button type="button" data-st="c+">+</button></div>'
+        + '<div class="pl-stepper"><span>초등</span><button type="button" data-st="c-">−</button><b>' + sel.kids + '</b><button type="button" data-st="c+">+</button></div>'
+        + '<div class="pl-stepper"><span>유아</span><button type="button" data-st="i-">−</button><b>' + sel.infants + '</b><button type="button" data-st="i+">+</button></div>'
+        + '<div class="pl-stepper"><span>경로</span><button type="button" data-st="s-">−</button><b>' + sel.seniors + '</b><button type="button" data-st="s+">+</button></div>'
         + '</div>';
     } else if (step === 2) {
       html = '<p class="pl-sub">출발 지역과 이동 방법에 따라 배편과 여행 동선이 달라져요.</p><h3 class="pl-q">어떻게 울릉도로 떠나고,<br>여행하고 싶으세요?</h3>'
+        + '<div class="pl-grouplabel">⓪ 어디에서 출발하세요? — 집에서 집까지(door-to-door) 일정을 만들어드려요</div>'
+        + '<div class="pl-originbox"><input type="text" id="plOrigin" placeholder="출발지 입력 (선택) — 예: 서울 강남구, 대구 수성구" value="' + sel.origin.replace(/"/g, '') + '"></div>'
         + '<div class="pl-grouplabel">① 울릉도로 가는 배는 어디에서 타실까요?</div>' + pills(PORTS, 'port', 'port')
         + (sel.port === 'auto' ? '<p class="pl-datehint">배편이 많고 가장 많이 이용하는 <b>포항</b>으로 추천해 드릴게요.</p>' : '')
         + '<div class="pl-grouplabel">② 울릉도에서는 어떻게 이동하고 싶으세요?</div>' + pills(MOVES, 'move', 'move')
@@ -681,9 +745,15 @@ var AI_RECO = {
         if (k === 'a-') sel.adults = Math.max(1, sel.adults - 1);
         if (k === 'c+') sel.kids = Math.min(9, sel.kids + 1);
         if (k === 'c-') sel.kids = Math.max(0, sel.kids - 1);
+        if (k === 'i+') sel.infants = Math.min(9, sel.infants + 1);
+        if (k === 'i-') sel.infants = Math.max(0, sel.infants - 1);
+        if (k === 's+') sel.seniors = Math.min(9, sel.seniors + 1);
+        if (k === 's-') sel.seniors = Math.max(0, sel.seniors - 1);
         render();
       });
     });
+    var originInput = document.getElementById('plOrigin');
+    if (originInput) originInput.addEventListener('input', function () { sel.origin = originInput.value; });
     body.querySelectorAll('[data-port]').forEach(function (b) {
       b.addEventListener('click', function () { sel.port = b.dataset.port; render(); });
     });
@@ -774,13 +844,158 @@ var AI_RECO = {
     return plan;
   }
 
+  // ── v2: 운임·시각·출처 데모 데이터 ──
+  var PORT_DEP = { pohang: 590, gangneung: 480, mukho: 510, hupo: 510 };
+  var PORT_MIN = { pohang: 210, gangneung: 180, mukho: 180, hupo: 150 };
+  var FARE = { pohang: 76500, gangneung: 72000, mukho: 71000, hupo: 69500 };
+  var ENTRY = { '독도전망대 케이블카': 7500, '태하향목 모노레일 · 대풍감': 4000, '관음도': 4000, '봉래폭포': 2000, '예림원': 5000, '독도 (여객선 왕복)': 55000, '해양 체험 (스노클링·카약·낚시)': 35000 };
+  var STAY_PRICE = { value: 100000, hotel: 120000, familyroom: 150000, emo: 300000 };
+  var SRC_LABEL = { spot: '군 관광홈페이지', food: '네이버 평판', cafe: '현지인 추천', stay: '울릉트립 예약', port: '선사 운항표' };
+  var ALT_BADGES = ['네이버 4.6', '현지인 추천', '혼밥 OK', '신뢰가격'];
+  function hm(m) { m = ((m % 1440) + 1440) % 1440; return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2); }
+  function won(n) { return '₩' + n.toLocaleString('ko-KR'); }
+  function paxCount() { return sel.adults + sel.kids + sel.seniors; }
+  function portKey() { return sel.port === 'auto' ? 'pohang' : sel.port; }
+  function entryFor(it) { var e = ENTRY[it.n] || 0; return e * (sel.adults + sel.seniors) + Math.round(e * 0.5) * sel.kids; }
+  function itemCost(it) {
+    if (it.type === 'food') return 12000 * paxCount();
+    if (it.type === 'cafe') return 6000 * paxCount();
+    if (it.type === 'spot') return entryFor(it);
+    if (it.type === 'stay') return STAY_PRICE[(sel.stay && sel.stay !== 'auto') ? sel.stay : 'hotel'];
+    return 0;
+  }
+  function ferryCost() { var f = FARE[portKey()]; return Math.round((sel.adults * f + sel.kids * f * 0.5 + sel.seniors * f * 0.8) * 2); }
+  function islandTransportCost(days) {
+    var k = sel.move;
+    if (k === 'rent' || k === 'auto') return 80000 * days;
+    if (k === 'mycar') return 190000;
+    if (k === 'bus') return 10000 * paxCount() * days;
+    if (k === 'taxi') return 60000 * days;
+    return 0;
+  }
+  function badgeFor(name) { return ALT_BADGES[name.length % ALT_BADGES.length]; }
+
+  var curPlan = null, curDay = 0;
+  function planHas(n) { return curPlan.some(function (d) { return d.some(function (it) { return it.n === n; }); }); }
+  function altsFor(it, di) {
+    if (it.type === 'port' && it.n.indexOf('출항 —') >= 0 && di === 0) {
+      return [
+        { n: '울릉크루즈 카페리 — 전날 23:50 출항', type: 'port', area: '선내 1박 · 약 6시간 30분 · 차량 선적 가능', fer: 1, tOv: 1430 },
+        { n: '후포(울진) 쾌속선 — 08:30 출항', type: 'port', area: '약 2시간 30분 · 사동항 도착', fer: 1, tOv: 510 }
+      ];
+    }
+    if (it.type === 'stay') {
+      var arr = [];
+      for (var k in STAY_BY_PREF) { var s = STAY_BY_PREF[k]; if (s.n !== it.n) arr.push(Object.assign({}, s)); }
+      return arr.slice(0, 2);
+    }
+    if (it.type === 'spot' || it.type === 'food' || it.type === 'cafe') {
+      return POIS.filter(function (p) { return p.type === it.type && !p.dokdo && p.n !== it.n && !planHas(p.n); }).slice(0, 2);
+    }
+    return [];
+  }
+
+  function dayRowsHtml(day, di, days) {
+    var pk = portKey(), dep = PORT_DEP[pk], sail = PORT_MIN[pk];
+    var move = resolvedMove();
+    var rows = '', dayCost = 0, t = di === 0 ? dep + sail + 40 : 540;
+    if (di === 0 && sel.origin) {
+      rows += '<div class="pl-item plv2 t-origin"><span class="pl-time">' + hm(dep - 180) + '</span><span class="pl-noimg">🏠</span>'
+        + '<div class="pl-ibody"><span class="pl-type t-port">출발</span><b>자택 출발 — ' + sel.origin + '</b>'
+        + '<span class="pl-area">' + (sel.move === 'mycar' ? '내 차' : '자차·대중교통') + ' 이동 → ' + resolvedPort().t + '항 주차 · 발권 (출항 60분 전 도착)</span>'
+        + '<span class="pl-meta">🚗 카카오모빌리티 예상 약 2시간 · 통행료 포함 · door-to-door</span></div></div>';
+    }
+    day.forEach(function (it, idx) {
+      var time, meta = '', durT = '';
+      if (it.type === 'port') {
+        if (it.n.indexOf('도착') >= 0) { time = dep + sail; }
+        else if (di === days - 1 && it.n.indexOf('귀항') >= 0) { time = 960; }
+        else { time = it.tOv != null ? it.tOv : dep; meta = won(ferryCost()) + ' 왕복 (' + paxTxt() + ') · 잔여석 126 · ' + SRC_LABEL.port; }
+      } else if (it.type === 'stay') {
+        time = Math.max(t, 1110); meta = won(itemCost(it)) + '/박 · ' + SRC_LABEL.stay;
+        dayCost += itemCost(it);
+      } else {
+        time = t;
+        var du = it.type === 'spot' ? 90 : it.type === 'food' ? 70 : 50;
+        durT = '체류 ' + (du >= 60 ? Math.floor(du / 60) + '시간 ' : '') + (du % 60 ? (du % 60) + '분' : '');
+        var c = itemCost(it); dayCost += c;
+        meta = '🚗 ' + resolvedMove().s + ' 25분 · ' + (c ? won(c) + ' · ' : '무료 · ') + SRC_LABEL[it.type];
+        t = time + du + 25;
+      }
+      var thumb = it.img ? '<img src="' + it.img + '" alt="">' : '<span class="pl-noimg">' + (it.type === 'port' ? '⛴️' : it.type === 'stay' ? '🛏️' : it.type === 'cafe' ? '☕' : '🍚') + '</span>';
+      var alts = altsFor(it, di);
+      rows += '<div class="pl-item plv2" data-d="' + di + '" data-i="' + idx + '">'
+        + '<span class="pl-time">' + hm(time) + '</span>' + thumb
+        + '<div class="pl-ibody"><span class="pl-type t-' + it.type + '">' + TYPE_LABEL[it.type] + '</span><b>' + it.n + '</b>'
+        + '<span class="pl-area">' + it.area + (durT ? ' · ' + durT : '') + '</span>'
+        + (meta ? '<span class="pl-meta">' + meta + '</span>' : '')
+        + '</div>'
+        + (alts.length ? '<button type="button" class="pl-altbtn" data-d="' + di + '" data-i="' + idx + '">대안 ' + alts.length + '</button>' : '')
+        + '</div>';
+    });
+    rows += '<div class="pl-daysum">이동 ' + Math.max(1, day.length - 1) + '구간 · 걷기 약 ' + (2 + di) + '.' + ((di * 3 + 1) % 10) + 'km · 일 비용 ' + won(dayCost) + (di === 0 ? ' <em>+ 배편 왕복 별도</em>' : '') + '</div>';
+    return rows;
+  }
+  function paxTxt() {
+    var p = ['성인 ' + sel.adults];
+    if (sel.kids) p.push('초등 ' + sel.kids);
+    if (sel.infants) p.push('유아 ' + sel.infants);
+    if (sel.seniors) p.push('경로 ' + sel.seniors);
+    return p.join(' · ');
+  }
+  function budgetHtml(plan) {
+    var nights = DUR[sel.dur].n, days = nights + 1;
+    var stayC = 0, foodC = 0, entryC = 0;
+    plan.forEach(function (day) {
+      day.forEach(function (it) {
+        if (it.type === 'stay') stayC += itemCost(it);
+        else if (it.type === 'food' || it.type === 'cafe') foodC += itemCost(it);
+        else if (it.type === 'spot') entryC += itemCost(it);
+      });
+    });
+    var landC = sel.origin ? (sel.move === 'mycar' ? 126000 : 60000 * Math.max(1, paxCount())) : 0;
+    var rows = [
+      ['배편 왕복 (' + paxTxt() + ')', ferryCost(), '선사 운임표 · 소인 50% · 경로 20% 할인'],
+      ['숙박 ' + nights + '박', stayC, '울릉트립 예약가'],
+      ['식사 · 카페', foodC, '1인 평균 12,000원 기준'],
+      ['섬 내 교통 (' + resolvedMove().s + ')', islandTransportCost(days), '요금 공시 기준'],
+      ['입장 · 체험', entryC, '시설별 공시 요금']
+    ];
+    if (landC) rows.unshift(['육지 이동 왕복 (' + sel.origin + ' ↔ ' + resolvedPort().t + ')', landC, sel.move === 'mycar' ? '유류 · 통행료 · 주차' : '대중교통 기준']);
+    var total = rows.reduce(function (s, r) { return s + r[1]; }, 0);
+    return '<div class="pl-bhead"><b>실제 금액 기반 예산서</b><span>합계 <b>' + won(total) + '</b> · 1인당 ' + won(Math.round(total / Math.max(1, paxCount()))) + '</span></div>'
+      + '<table class="pl-btable">' + rows.map(function (r) {
+        return '<tr><td>' + r[0] + '</td><td>' + won(r[1]) + '</td><td>' + r[2] + '</td></tr>';
+      }).join('') + '</table>'
+      + '<p class="pl-bnote">결항 시: 전날 카페리 변경 수수료 0원 · 미탑승 전액 환불 · 대체편 자동 안내 (데모 기준)</p>';
+  }
+  function qrSvg(seed) {
+    var s = '', r = seed || 7;
+    function fnd(x, y, ox, oy) { var a = x - ox, b = y - oy; return (a >= 0 && a <= 6 && b >= 0 && b <= 6) ? (a === 0 || a === 6 || b === 0 || b === 6 || (a >= 2 && a <= 4 && b >= 2 && b <= 4)) : null; }
+    for (var y = 0; y < 21; y++) for (var x = 0; x < 21; x++) {
+      r = (r * 1103515245 + 12345) % 2147483648;
+      var f = fnd(x, y, 0, 0); if (f === null) f = fnd(x, y, 14, 0); if (f === null) f = fnd(x, y, 0, 14);
+      if (f === null) f = (r / 2147483648) > 0.52;
+      if (f) s += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>';
+    }
+    return '<svg viewBox="-1 -1 23 23" class="pl-qrsvg" fill="#1c2554">' + s + '</svg>';
+  }
+  function plToast(msg) {
+    var t = document.querySelector('.pl-toast');
+    if (!t) { t = document.createElement('div'); t.className = 'pl-toast'; document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(t._tm); t._tm = setTimeout(function () { t.classList.remove('on'); }, 2400);
+  }
+
   function showResult() {
     card.style.display = 'none';
-    resultEl.innerHTML = '<div class="pl-loading">🤖 AI가 배편·이동·취향을 함께 분석해 동선을 계산하고 있어요...</div>';
+    resultEl.innerHTML = '<div class="pl-loading">🤖 AI가 배편·이동·취향을 함께 분석해 집에서 집까지 동선을 계산하고 있어요...</div>';
     setTimeout(function () {
       var plan = buildCourse();
+      curPlan = plan; curDay = 0;
       var compT = COMP.filter(function (c) { return c.k === sel.comp; })[0].t;
       var port = resolvedPort(), move = resolvedMove();
+      var days = plan.length;
       var total = 0, dist = 0;
       plan.forEach(function (day) {
         var prev = null;
@@ -793,46 +1008,42 @@ var AI_RECO = {
         });
       });
       var km = Math.max(10, Math.round(dist * 0.11 + plan.length * 3));
-      var ex = { t: 40, s: 35, f: 25 };
-      if (sel.comp === 'family' || sel.comp === 'parents') { ex.s += 6; ex.t -= 3; ex.f -= 3; }
-      if (sel.themes.indexOf('미식') >= 0) { ex.f += 8; ex.t -= 4; ex.s -= 4; }
-      if (sel.themes.indexOf('바다체험') >= 0) { ex.t += 6; ex.s -= 3; ex.f -= 3; }
 
-      var daysHtml = '', dayTabs = '';
-      plan.forEach(function (day, di) {
-        var color = DAY_COLORS[di % DAY_COLORS.length];
-        dayTabs += '<button type="button" class="pl-daytab' + (di === 0 ? ' on' : '') + '" data-d="' + di + '" style="--dc:' + color + '"><i></i>Day ' + (di + 1) + '</button>';
-        daysHtml += '<div class="pl-day" data-d="' + di + '"><h4><i style="background:' + color + '"></i>Day ' + (di + 1) + '</h4>';
-        day.forEach(function (it) {
-          var thumb = it.img ? '<img src="' + it.img + '" alt="">' : '<span class="pl-noimg">' + (it.type === 'port' ? '⛴️' : it.type === 'stay' ? '🛏️' : it.type === 'cafe' ? '☕' : '🍚') + '</span>';
-          daysHtml += '<div class="pl-item">' + thumb + '<div><span class="pl-type t-' + it.type + '">' + TYPE_LABEL[it.type] + '</span><b>' + it.n + '</b><span class="pl-area">' + it.area + '</span></div></div>';
+      function allDaysHtml() {
+        var html = '';
+        plan.forEach(function (day, di) {
+          var color = DAY_COLORS[di % DAY_COLORS.length];
+          html += '<div class="pl-day" data-d="' + di + '"><h4><i style="background:' + color + '"></i>Day ' + (di + 1) + '</h4>' + dayRowsHtml(day, di, days) + '</div>';
         });
-        daysHtml += '</div>';
+        return html;
+      }
+      var dayTabs = '';
+      plan.forEach(function (day, di) {
+        dayTabs += '<button type="button" class="pl-daytab' + (di === 0 ? ' on' : '') + '" data-d="' + di + '" style="--dc:' + DAY_COLORS[di % DAY_COLORS.length] + '"><i></i>Day ' + (di + 1) + '</button>';
       });
 
-      var peopleT = '성인 ' + sel.adults + (sel.kids ? ' · 아동 ' + sel.kids : '') + '명';
       resultEl.innerHTML =
-        '<div class="pl-sum"><div><span class="pl-sum-badge">' + fmtDate(sel.date) + ' 출발 · ' + DUR[sel.dur].t + '</span><h3>당신을 위한 울릉 여행코스</h3>'
-        + '<p>' + compT + ' · 테마 ' + sel.themes.map(function (t) { return '#' + t; }).join(' ') + ' · 총 ' + total + '곳 추천</p></div>'
-        + '<button class="btn btn-ghost" id="plRetry" type="button">다시 만들기</button></div>'
+        '<div class="pl-sum"><div><span class="pl-sum-badge">' + fmtDate(sel.date) + ' 출발 · ' + DUR[sel.dur].t + (sel.origin ? ' · door-to-door' : '') + '</span><h3>당신을 위한 울릉 여행코스</h3>'
+        + '<p>' + compT + ' (' + paxTxt() + ') · 테마 ' + sel.themes.map(function (t) { return '#' + t; }).join(' ') + ' · 총 ' + total + '곳 추천</p></div>'
+        + '<div class="pl-sumbtns"><button class="btn btn-ghost" id="plPdf" type="button">📄 PDF 일정표</button>'
+        + '<button class="btn btn-ghost" id="plQr" type="button">📱 키오스크 QR</button>'
+        + '<button class="btn btn-ghost" id="plRetry" type="button">다시 만들기</button></div></div>'
         + '<div class="pl-stats">'
         + '<div class="pl-stat"><span>여행 기간</span><b>' + DUR[sel.dur].t + '</b><small>' + fmtDate(sel.date) + ' 출발 · 변경 가능</small></div>'
-        + '<div class="pl-stat"><span>동행</span><b>' + compT + '</b><small>' + peopleT + ' · 맞춤 숙소 포함</small></div>'
-        + '<div class="pl-stat"><span>출발 · 이동</span><b>' + port.t + ' 출발 · ' + move.s + '</b><small>' + port.dur + ' · 섬 내 약 ' + km + 'km</small></div>'
-        + '<div class="pl-stat pl-exp"><span>예상 경비 비중</span><div class="pl-bubbles">'
-        + '<i class="bb1" style="width:' + (ex.t + 40) + 'px;height:' + (ex.t + 40) + 'px">' + ex.t + '%</i>'
-        + '<i class="bb2" style="width:' + (ex.s + 40) + 'px;height:' + (ex.s + 40) + 'px">' + ex.s + '%</i>'
-        + '<i class="bb3" style="width:' + (ex.f + 40) + 'px;height:' + (ex.f + 40) + 'px">' + ex.f + '%</i></div>'
-        + '<small><em class="l1"></em>교통 <em class="l2"></em>숙박 <em class="l3"></em>식사</small></div>'
+        + '<div class="pl-stat"><span>동행</span><b>' + compT + '</b><small>' + paxTxt() + '</small></div>'
+        + '<div class="pl-stat"><span>출발 · 이동</span><b>' + (sel.origin ? sel.origin + ' → ' : '') + port.t + ' · ' + move.s + '</b><small>' + port.dur + ' · 섬 내 약 ' + km + 'km</small></div>'
+        + '<div class="pl-stat"><span>AI 결항 예측 <em style="font-style:normal;font-size:10px;border:1px solid #ddd;border-radius:4px;padding:0 4px">D-1</em></span><b class="ok" style="color:var(--green)">낮음 15%</b><small>예보 파고 0.9m · 기상청 · 매일 06시 갱신</small></div>'
         + '</div>'
-        + '<div class="pl-res"><div class="pl-days">' + daysHtml + '</div>'
+        + '<div class="pl-budget" id="plBudget">' + budgetHtml(plan) + '</div>'
+        + '<div class="pl-res"><div class="pl-days" id="plDays">' + allDaysHtml() + '</div>'
         + '<div class="pl-mapwrap"><div class="pl-daytabs">' + dayTabs + '</div>'
         + '<div class="pl-map"><img src="images/map.jpg" alt="울릉도 지도"><svg class="pl-routes" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div id="plPins"></div></div>'
         + '<p class="pl-maphint">Day 탭을 누르면 그날의 이동 동선이 지도에 표시돼요. 핀을 누르면 일정에서 위치를 찾아드려요.</p></div></div>'
-        + '<div class="notice">날씨·운항·혼잡도에 따라 동선이 자동으로 조정돼요. ' + (move.k === 'mycar' ? '차량 선적은 선사 사전 예약이 필요해요. ' : '') + '출발 전 최신 정보를 확인하세요.</div>';
+        + '<div class="notice">행마다 <b>대안</b> 버튼으로 배편·식사·관광지를 바꾸면 이후 시각과 예산이 자동으로 다시 계산돼요. ' + (move.k === 'mycar' ? '차량 선적은 선사 사전 예약이 필요해요. ' : '') + '수치는 개발 협의용 예시 데이터예요.</div>';
 
       var svg = resultEl.querySelector('.pl-routes'), pinBox = document.getElementById('plPins');
       function drawDay(di) {
+        curDay = di;
         var color = DAY_COLORS[di % DAY_COLORS.length];
         var pts = plan[di].filter(function (it) { return it.x != null && it.type !== 'port'; });
         var lines = '', arrows = '';
@@ -847,7 +1058,6 @@ var AI_RECO = {
         pinBox.innerHTML = pts.map(function (p, k) {
           return '<span class="pl-pin" style="left:' + p.x + '%;top:' + p.y + '%;background:' + color + '" data-n="' + p.n + '" title="' + p.n + '">' + (k + 1) + '</span>';
         }).join('');
-        // 지도 핀 클릭 → 좌측 일정 리스트의 해당 장소로 스크롤 + 하이라이트 (PC 시안성 개선)
         pinBox.querySelectorAll('.pl-pin').forEach(function (pin) {
           pin.addEventListener('click', function () {
             var name = pin.dataset.n, target = null;
@@ -869,6 +1079,59 @@ var AI_RECO = {
       });
       drawDay(0);
 
+      // 대안 선택 (이벤트 위임)
+      var daysBox = document.getElementById('plDays');
+      daysBox.addEventListener('click', function (e) {
+        var pick = e.target.closest('.pl-altpick');
+        if (pick) {
+          var pop = pick.closest('.pl-altpop');
+          var di = +pop.dataset.d, idx = +pop.dataset.i, ai = +pick.dataset.a;
+          var cands = altsFor(plan[di][idx], di);
+          var next = Object.assign({}, cands[ai]);
+          if (next.fer) { // 배편 대안: 출항 행 텍스트·시각 교체
+            next = { n: next.n, type: 'port', area: next.area, tOv: next.tOv };
+          }
+          plan[di][idx] = next;
+          daysBox.innerHTML = allDaysHtml();
+          document.getElementById('plBudget').innerHTML = budgetHtml(plan);
+          drawDay(di);
+          plToast('대안을 반영했어요 — 이후 시각·이동·예산을 다시 계산했어요');
+          return;
+        }
+        var btn = e.target.closest('.pl-altbtn');
+        if (btn) {
+          var d = +btn.dataset.d, i = +btn.dataset.i;
+          var open = daysBox.querySelector('.pl-altpop');
+          if (open) open.remove();
+          if (btn.classList.contains('open')) { btn.classList.remove('open'); return; }
+          daysBox.querySelectorAll('.pl-altbtn.open').forEach(function (x) { x.classList.remove('open'); });
+          btn.classList.add('open');
+          var cands = altsFor(plan[d][i], d);
+          var pop = document.createElement('div');
+          pop.className = 'pl-altpop'; pop.dataset.d = d; pop.dataset.i = i;
+          pop.innerHTML = '<small>대안을 고르면 이후 시각·이동·예산이 자동으로 다시 계산돼요</small>'
+            + cands.map(function (c, ai) {
+              return '<button type="button" class="pl-altpick" data-a="' + ai + '"><b>' + c.n + '</b><span>' + c.area + '</span><i>' + badgeFor(c.n) + '</i><em>' + (ai === 0 ? '+10분 · 비슷한 가격' : '−15분 · −4,000원') + '</em></button>';
+            }).join('');
+          btn.closest('.pl-item').after(pop);
+        }
+      });
+
+      // PDF · QR
+      document.getElementById('plPdf').addEventListener('click', function () {
+        plToast('브라우저 인쇄 창에서 "PDF로 저장"을 선택하세요 (일자별 표 · 동선 지도 포함)');
+        setTimeout(function () { window.print(); }, 600);
+      });
+      document.getElementById('plQr').addEventListener('click', function () {
+        var m = document.createElement('div');
+        m.className = 'pl-qrmodal';
+        m.innerHTML = '<div class="pl-qrbox"><button type="button" class="pl-qrclose" aria-label="닫기">✕</button>'
+          + '<h4>키오스크 QR</h4>' + qrSvg(sel.adults * 7 + sel.dur * 13 + (sel.origin ? sel.origin.length : 3))
+          + '<p><b>아임베뉴 키오스크</b>에 QR을 비추면<br>일정표와 동선이 다도라 전자지도 위에 표시돼요.<br>로그인 없이 바로 출력·전송할 수 있어요.</p>'
+          + '<small>오프라인 보기 저장 · 카카오톡 공유 지원 (데모)</small></div>';
+        m.addEventListener('click', function (e) { if (e.target === m || e.target.closest('.pl-qrclose')) m.remove(); });
+        document.body.appendChild(m);
+      });
       document.getElementById('plRetry').addEventListener('click', function () {
         card.style.display = ''; resultEl.innerHTML = ''; step = 0; sel.themes = []; render();
         window.scrollTo({ top: 0, behavior: 'smooth' });

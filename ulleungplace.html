@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>울릉 플레이스 — 울릉트립</title>
+<meta name="description" content="울릉군이 검증하고 울릉트립이 운영하는 신뢰 기반 로컬 플랫폼 — 신뢰가격·혼밥 OK·숨은맛집·착한가게.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.plc-hero{padding:52px 0 34px;border-bottom:1px solid var(--line-soft)}
+.plc-hero h1{font-size:28px;font-weight:700;color:var(--ink);letter-spacing:-.5px;margin-top:8px}
+.plc-hero p{color:var(--ink-2);font-size:15px;margin-top:8px;max-width:640px}
+.plc-roles{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.plc-roles span{font-size:12.5px;font-weight:500;color:var(--ink-2);border:1px solid var(--line-soft);border-radius:999px;padding:6px 13px}
+.plc-roles b{color:var(--ink);font-weight:600}
+.plc-filters{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 20px}
+.plc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 16px}
+.plc-card{display:block}
+.plc-card .ph{position:relative;aspect-ratio:1/0.92;border-radius:var(--r-lg);overflow:hidden}
+.plc-card .ph img{width:100%;height:100%;object-fit:cover}
+.plc-badges{position:absolute;top:10px;left:10px;display:flex;gap:5px;flex-wrap:wrap;max-width:85%}
+.plc-badge{background:rgba(255,255,255,.96);color:var(--ink);font-size:11px;font-weight:600;border-radius:999px;padding:4px 9px;box-shadow:var(--shadow)}
+.plc-badge.tp{color:#0b7a68}.plc-badge.hb{color:#9a5b00}.plc-badge.hd{color:#5b3fd1}.plc-badge.gd{color:#c13515}
+.plc-card .meta{padding:11px 2px 0}
+.plc-card .meta .r1{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.plc-card .meta h3{font-size:15.5px;font-weight:600;color:var(--ink)}
+.plc-card .meta .star{font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap}
+.plc-card .meta .star small{color:var(--ink-3);font-weight:400}
+.plc-card .meta .sub{font-size:13.5px;color:var(--ink-2);margin-top:2px}
+.plc-card .meta .price{font-size:13.5px;color:var(--ink);margin-top:4px}
+.plc-card .meta .price em{font-style:normal;font-weight:600;color:#0b7a68}
+.plc-card .meta .price em.up{color:#c13515}
+.plc-split{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:start}
+.plc-panel{border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:24px}
+.plc-panel h3{font-size:17px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px}
+.plc-panel h3 i{font-style:normal;font-size:11px;font-weight:600;color:var(--teal-dark);background:var(--teal-soft);border-radius:999px;padding:3px 9px}
+.plc-panel .desc{font-size:13.5px;color:var(--ink-2);margin:6px 0 14px}
+.plc-mtable{width:100%;border-collapse:collapse}
+.plc-mtable th{font-size:12px;font-weight:600;color:var(--ink-3);text-align:left;padding:6px 0;border-bottom:1px solid var(--line)}
+.plc-mtable td{font-size:13.5px;color:var(--ink);padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.plc-mtable td:last-child,.plc-mtable th:last-child{text-align:right}
+.plc-mtable .dn{color:#0b7a68;font-weight:600}.plc-mtable .up{color:#c13515;font-weight:600}
+.plc-ai{margin-top:14px;background:var(--band);border-radius:var(--r-md);padding:13px 16px;font-size:13px;color:var(--ink-2);line-height:1.6}
+.plc-ai b{color:var(--ink)}
+.plc-sync{display:flex;align-items:center;gap:7px;margin-top:12px;font-size:12.5px;color:var(--ink-2)}
+.plc-sync i{font-style:normal;width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block}
+.plc-honbap{list-style:none;margin:0;padding:0}
+.plc-honbap li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line-soft)}
+.plc-honbap li:last-child{border-bottom:none}
+.plc-honbap img{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none}
+.plc-honbap b{font-size:14.5px;font-weight:600;color:var(--ink);display:block}
+.plc-honbap span{font-size:12.5px;color:var(--ink-2)}
+.plc-st{margin-left:auto;font-size:11.5px;font-weight:600;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.plc-st.y{background:var(--green-soft);color:var(--green)}
+.plc-st.p{background:#fdf3d8;color:#b47d0e}
+.onepass-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.op-card{border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:20px;position:relative;transition:.18s}
+.op-card:hover{border-color:var(--line);box-shadow:var(--shadow)}
+.op-card.hot{border-color:var(--teal)}
+.op-card .tag{position:absolute;top:-10px;left:16px;background:var(--teal);color:#fff;font-size:11px;font-weight:600;border-radius:999px;padding:3px 10px}
+.op-card h4{font-size:15.5px;font-weight:600;color:var(--ink)}
+.op-card .pr{font-size:21px;font-weight:700;color:var(--ink);margin:8px 0 2px}
+.op-card .pr small{font-size:12px;font-weight:400;color:var(--ink-3)}
+.op-card ul{list-style:none;margin:10px 0 0;padding:0}
+.op-card li{font-size:12.5px;color:var(--ink-2);padding:4px 0;border-top:1px solid var(--line-soft)}
+.op-note{display:flex;align-items:center;gap:16px;margin-top:18px;border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:16px 20px;flex-wrap:wrap}
+.op-note svg{width:72px;height:72px;flex:none;background:#fff;border:1px solid var(--line-soft);border-radius:8px;padding:5px}
+.op-note p{font-size:13.5px;color:var(--ink-2);line-height:1.6;flex:1;min-width:220px}
+.op-note b{color:var(--ink)}
+.plc-soon{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.plc-soon .plc-panel h3 em{font-style:normal;font-size:11px;font-weight:600;color:#9a5b00;background:#fdf3d8;border-radius:999px;padding:3px 9px;margin-left:auto}
+.plc-soon ul{list-style:none;margin:10px 0 0;padding:0}
+.plc-soon li{font-size:13.5px;color:var(--ink-2);padding:7px 0;border-top:1px solid var(--line-soft)}
+.plc-road{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plc-road .rd{border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:18px 20px}
+.plc-road .rd b{display:block;font-size:14.5px;font-weight:600;color:var(--ink)}
+.plc-road .rd small{font-size:12px;color:var(--teal-dark);font-weight:600}
+.plc-road .rd p{font-size:12.5px;color:var(--ink-2);margin-top:6px;line-height:1.55}
+@media (max-width:960px){.plc-grid{grid-template-columns:repeat(2,1fr)}.plc-split{grid-template-columns:1fr}.onepass-grid{grid-template-columns:repeat(2,1fr)}.plc-soon{grid-template-columns:1fr}.plc-road{grid-template-columns:1fr}}
+@media (max-width:480px){.plc-grid{grid-template-columns:1fr}.onepass-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap nav">
+<a class="logo" href="index.html"><img src="images/logo.png" alt="울릉트립"></a>
+<nav class="nav-links" id="navLinks"><a href="index.html" class="">홈</a><a href="courses.html" class=""><em class="nav-ai">AI</em>추천 코스</a><a href="places.html" class="">볼거리</a><a href="experience.html" class="">즐길거리</a><a href="food.html" class="">먹거리·특산물</a><a href="stay.html" class="">숙박</a><a href="info.html" class="">여행 정보</a></nav>
+<div class="nav-side"><span class="chip-sm">₩ KRW</span><span class="chip-sm">한국어</span><span class="avatar">지</span>
+<button class="menu-btn" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button></div>
+</div></header>
+
+<div class="panel"><div class="wrap">
+<div class="plc-hero">
+<div class="kicker">ULLEUNG PLACE · 울릉군 AI 플랫폼</div>
+<h1>울릉 플레이스</h1>
+<p>울릉군이 검증·인증하고, 울릉트립이 운영하는 신뢰 기반 로컬 플랫폼이에요. 믿을 수 있는 가격, 혼자여도 편한 가게, 현지인만 알던 집을 모았어요.</p>
+<div class="plc-roles"><span>🏛️ <b>울릉군</b> 현장실사 · 인증 심의</span><span>🤖 <b>울릉트립</b> AI 사전평가 · 플랫폼 운영</span><span>🔎 <b>네이버</b> 플레이스 스쿨 · DX 교육 연계</span></div>
+</div>
+</div></div>
+
+<div class="panel"><div class="wrap section">
+<div class="sec-head"><div><h2>인증 업소</h2><p>배지를 누르면 인증별로 모아볼 수 있어요 · 최종 지정은 울릉군 실사·심의로 확정돼요</p></div><span class="today-asof">예시 데이터 · 개발 협의용</span></div>
+<div class="plc-filters" id="plcFilters">
+<button class="chip on" data-f="all">전체</button>
+<button class="chip" data-f="tp">💰 신뢰가격</button>
+<button class="chip" data-f="hb">🍚 혼밥 OK</button>
+<button class="chip" data-f="hd">🔍 숨은맛집</button>
+<button class="chip" data-f="gd">👍 착한가게</button>
+</div>
+<div class="plc-grid" id="plcGrid">
+<a class="plc-card" data-b="tp hb" href="#trust"><div class="ph"><img src="images/food-honghap.jpg" alt="도동 홍합밥집"><div class="plc-badges"><span class="plc-badge tp">💰 신뢰가격</span><span class="plc-badge hb">🍚 혼밥 OK</span></div></div><div class="meta"><div class="r1"><h3>도동 홍합밥집</h3><span class="star">★ 4.6 <small>(312)</small></span></div><div class="sub">한식 · 도동 시가지</div><div class="price">홍합밥 14,000원 <em>울릉 평균 −7%</em></div></div></a>
+<a class="plc-card" data-b="tp" href="#trust"><div class="ph"><img src="images/food-ttagaebi.jpg" alt="저동 따개비칼국수"><div class="plc-badges"><span class="plc-badge tp">💰 신뢰가격</span></div></div><div class="meta"><div class="r1"><h3>저동 따개비칼국수</h3><span class="star">★ 4.5 <small>(201)</small></span></div><div class="sub">한식 · 저동항</div><div class="price">따개비칼국수 12,000원 <em>평균 수준</em></div></div></a>
+<a class="plc-card" data-b="gd" href="#trust"><div class="ph"><img src="images/food-yakso.jpg" alt="울릉 약소명가"><div class="plc-badges"><span class="plc-badge gd">👍 착한가게</span></div></div><div class="meta"><div class="r1"><h3>울릉 약소명가</h3><span class="star">★ 4.7 <small>(428)</small></span></div><div class="sub">구이 · 사동</div><div class="price">약소불고기 200g 38,000원 <em class="up">평균 +9% · 사유 공개</em></div></div></a>
+<a class="plc-card" data-b="hd hb" href="#trust"><div class="ph"><img src="images/food-sanchae.jpg" alt="나리분지 산채밥상"><div class="plc-badges"><span class="plc-badge hd">🔍 숨은맛집</span><span class="plc-badge hb">🍚 혼밥 OK</span></div></div><div class="meta"><div class="r1"><h3>나리분지 산채밥상</h3><span class="star">★ 4.8 <small>(96)</small></span></div><div class="sub">산채 · 북면 나리</div><div class="price">산채정식 15,000원 <em>울릉 평균 −12%</em></div></div></a>
+<a class="plc-card" data-b="tp hb" href="#trust"><div class="ph"><img src="images/place-hoecenter.jpg" alt="저동항 회센터 2호"><div class="plc-badges"><span class="plc-badge tp">💰 신뢰가격</span><span class="plc-badge hb">🍚 혼밥 OK</span></div></div><div class="meta"><div class="r1"><h3>저동항 회센터 2호</h3><span class="star">★ 4.4 <small>(177)</small></span></div><div class="sub">회 · 저동항</div><div class="price">모둠회(소) 45,000원 <em>평균 수준</em></div></div></a>
+<a class="plc-card" data-b="hd" href="#trust"><div class="ph"><img src="images/place-glim.jpg" alt="글림 베이커리"><div class="plc-badges"><span class="plc-badge hd">🔍 숨은맛집</span></div></div><div class="meta"><div class="r1"><h3>글림 베이커리</h3><span class="star">★ 4.9 <small>(64)</small></span></div><div class="sub">카페·빵 · 천부</div><div class="price">호박빵 4,000원 <em>울릉 평균 −5%</em></div></div></a>
+<a class="plc-card" data-b="gd hb" href="#trust"><div class="ph"><img src="images/food-mulhoe.jpg" alt="저동 아침식당"><div class="plc-badges"><span class="plc-badge gd">👍 착한가게</span><span class="plc-badge hb">🍚 혼밥 OK</span></div></div><div class="meta"><div class="r1"><h3>저동 아침식당</h3><span class="star">★ 4.3 <small>(88)</small></span></div><div class="sub">백반 · 저동</div><div class="price">오징어내장탕 10,000원 <em>울릉 평균 −15%</em></div></div></a>
+<a class="plc-card" data-b="tp" href="#trust"><div class="ph"><img src="images/place-hoefood.jpg" alt="도동 해담식당"><div class="plc-badges"><span class="plc-badge tp">💰 신뢰가격</span></div></div><div class="meta"><div class="r1"><h3>도동 해담식당</h3><span class="star">★ 4.5 <small>(142)</small></span></div><div class="sub">한식 · 도동</div><div class="price">독도새우장 정식 22,000원 <em>평균 수준</em></div></div></a>
+</div>
+</div></div>
+
+<div class="panel"><div class="wrap section" id="trust">
+<div class="sec-head"><div><h2>신뢰가격 AI · 혼밥 OK</h2><p>메뉴판 OCR로 중량·구성까지 표준 표시하고, 현장 메뉴판과 가격 일치를 확인해요</p></div></div>
+<div class="plc-split">
+<div class="plc-panel">
+<h3>💰 신뢰가격 메뉴 표준표시 <i>도동 홍합밥집</i></h3>
+<p class="desc">메뉴판 촬영 → AI가 중량(g)·부위·구성·가격을 표준화해요</p>
+<table class="plc-mtable">
+<tr><th>메뉴</th><th>중량·구성</th><th>가격</th><th>울릉 평균 대비</th></tr>
+<tr><td>홍합밥 (1인)</td><td>자연산 홍합 90g · 반찬 5종</td><td>14,000원</td><td class="dn">−7%</td></tr>
+<tr><td>홍합전</td><td>홍합 60g · 지름 18cm</td><td>15,000원</td><td class="dn">−3%</td></tr>
+<tr><td>따개비밥 (1인)</td><td>따개비 70g · 미역국 포함</td><td>15,000원</td><td>평균</td></tr>
+<tr><td>오징어볶음 (2인)</td><td>울릉 근해 오징어 300g</td><td>28,000원</td><td class="up">+6%</td></tr>
+</table>
+<div class="plc-ai">🤖 <b>AI 설명:</b> 오징어볶음이 평균보다 6% 높은 이유 — 최근 울릉 근해 오징어 어획량 감소로 원물가가 올랐어요. 동일 중량 기준 육지 평균과의 차이는 물류비(+15%)가 반영된 수준이에요.</div>
+<div class="plc-sync"><i></i>현장 메뉴판과 가격 일치 확인됨 · 12.08 점검 · 불일치 시 자동 알림</div>
+</div>
+<div class="plc-panel">
+<h3>🍚 지금 혼자 가기 좋은 곳</h3>
+<p class="desc">1인 메뉴 · 1인석 · 단체 피크 시간을 반영해 지금 기준으로 알려드려요</p>
+<ul class="plc-honbap">
+<li><img src="images/food-honghap.jpg" alt=""><div><b>도동 홍합밥집</b><span>1인석 4석 · 홍합밥 1인 주문 가능</span></div><span class="plc-st y">혼밥 환영</span></li>
+<li><img src="images/food-ttagaebi.jpg" alt=""><div><b>저동 따개비칼국수</b><span>바 좌석 · 11:30~13시 단체 피크</span></div><span class="plc-st p">일부 가능</span></li>
+<li><img src="images/food-mulhoe.jpg" alt=""><div><b>저동 아침식당</b><span>아침 6시 오픈 · 1인 백반</span></div><span class="plc-st y">혼밥 환영</span></li>
+<li><img src="images/place-glim.jpg" alt=""><div><b>글림 베이커리</b><span>창가 1인석 · 포장 가능</span></div><span class="plc-st y">혼밥 환영</span></li>
+</ul>
+</div>
+</div>
+</div></div>
+
+<div class="panel"><div class="wrap section">
+<div class="sec-head"><div><h2>원패스로 한 번에</h2><p>시설 6곳 입장 + 인증업소 쿠폰을 하나의 QR로 — 예약·결제·정산은 울릉트립이 처리해요</p></div></div>
+<div class="onepass-grid">
+<div class="op-card"><h4>기본 패스</h4><div class="pr">29,000<small>원</small></div><ul><li>케이블카 + 모노레일 + 관음도</li><li>인증업소 쿠폰 2매</li></ul></div>
+<div class="op-card hot"><span class="tag">인기</span><h4>플러스 패스</h4><div class="pr">49,000<small>원</small></div><ul><li>시설 6곳 전체 입장</li><li>인증업소 쿠폰 4매</li><li>운휴 시 대체 코스 자동 안내</li></ul></div>
+<div class="op-card"><h4>미식 패스</h4><div class="pr">39,000<small>원</small></div><ul><li>신뢰가격 업소 쿠폰 6매</li><li>특산품 5% 할인</li></ul></div>
+<div class="op-card"><h4>윈터 패스</h4><div class="pr">19,000<small>원</small></div><ul><li>동절기 개방 시설 + 실내 명소</li><li>뱃삯 지원 연계 안내</li></ul></div>
+</div>
+<div class="op-note">
+<svg viewBox="-1 -1 23 23" fill="#1c2554"><rect x="0" y="0" width="7" height="7" fill="none" stroke="#1c2554"/><rect x="2" y="2" width="3" height="3"/><rect x="14" y="0" width="7" height="7" fill="none" stroke="#1c2554"/><rect x="16" y="2" width="3" height="3"/><rect x="0" y="14" width="7" height="7" fill="none" stroke="#1c2554"/><rect x="2" y="16" width="3" height="3"/><rect x="9" y="2" width="2" height="2"/><rect x="11" y="6" width="2" height="2"/><rect x="9" y="9" width="3" height="3"/><rect x="14" y="10" width="2" height="2"/><rect x="18" y="9" width="2" height="2"/><rect x="9" y="14" width="2" height="3"/><rect x="13" y="15" width="3" height="2"/><rect x="17" y="13" width="2" height="2"/><rect x="15" y="18" width="3" height="2"/><rect x="19" y="17" width="2" height="2"/><rect x="12" y="19" width="2" height="2"/></svg>
+<p><b>하나의 QR로 전부.</b> 구매 즉시 QR이 발급되고, 시설 입장 · 인증업소 쿠폰 · 음식점 결제까지 이 QR로 끝나요. <b>아임베뉴 키오스크</b>에 비추면 사용 현황과 운휴 시설 대체 코스도 바로 확인돼요. 업소 정산은 울릉트립이 자동 처리해요. <small style="color:var(--ink-3)">(데모 QR)</small></p>
+<a class="btn btn-primary" href="planner.html">AI 플래너에 패스 반영하기</a>
+</div>
+</div></div>
+
+<div class="panel"><div class="wrap section">
+<div class="sec-head"><div><h2>2027년 3월부터 차례로 열려요</h2></div></div>
+<div class="plc-soon">
+<div class="plc-panel"><h3>🧑‍🍳 사장님 AI 비서 <em>2027.03 오픈</em></h3><ul><li>📷 메뉴판 촬영만 하면 표준표시 자동 등록</li><li>✍️ 홍보글·숏폼 자동 생성 (네이버 플레이스 스쿨 연계)</li><li>💬 리뷰 답글 추천 · 다국어 메뉴판</li><li>🔔 착한가격업소·스마트상점 등 맞춤 지원사업 알림</li></ul></div>
+<div class="plc-panel"><h3>🙋 AI 컨시어지 · 불편신고 <em>2027.11 오픈</em></h3><ul><li>대화로 불편 접수 → AI가 유형 분류·담당 배정</li><li>접수→조치→회신 목표 72시간 (울릉군 AI 동행센터)</li><li>급증 이슈 경보 · 평판 대시보드 (군 관리자 전용)</li></ul></div>
+</div>
+<div class="plc-road" style="margin-top:16px">
+<div class="rd"><small>~2027.02 · 오픈 기반</small><b>업소 DB · 플레이스 기본 · 원패스</b><p>업소 직접 입력 화면, 관리자 화면, 원패스 판매</p></div>
+<div class="rd"><small>2027.03~10 · 1단계 MVP</small><b>신뢰가격 · 혼밥 OK · 사장님 비서</b><p>인증제 시범 30개소 · 메뉴판 OCR</p></div>
+<div class="rd"><small>2027.11~ · 2단계 고도화</small><b>발굴 AI · 컨시어지 · 평판 대시보드</b><p>숨은맛집·착한가게 후보 발굴, 다국어</p></div>
+</div>
+<div class="notice" style="margin-top:22px">본 화면은 개발 협의용 예시 시안으로, 업소·가격·평점은 예시 데이터예요. 인증 최종 지정은 울릉군 현장실사와 심의위원회를 거쳐요.</div>
+</div></div>
+
+<footer class="site-footer"><div class="wrap">
+<div class="footer-inner">
+<div class="about"><div class="footer-logo"><img src="images/logo.png" alt="울릉트립"></div>
+<p>울릉도 여행의 정보·일정·현장을 한곳에서. 명소, 코스, 맛집, 뱃길 정보를 모은 여행 플랫폼입니다</p></div>
+<div class="footer-col"><h4>둘러보기</h4><a href="courses.html">AI 추천 코스</a><a href="places.html">볼거리</a><a href="experience.html">즐길거리</a><a href="food.html">먹거리·특산물</a><a href="stay.html">숙박</a><a href="ulleungplace.html">울릉 플레이스</a><a href="info.html">여행 정보</a><a href="chart.html">울릉 맛집차트</a></div>
+<div class="footer-col"><h4>공식 정보</h4><a href="https://www.ulleung.go.kr" target="_blank" rel="noopener">울릉군청</a><a href="https://www.ulleung.go.kr/tour/index.do" target="_blank" rel="noopener">울릉군 문화관광</a><a href="https://www.ulcruise.co.kr" target="_blank" rel="noopener">울릉크루즈 (포항)</a></div>
+<div class="footer-col"><h4>고객 지원</h4><a href="info.html">자주 묻는 질문</a><a href="info.html">뱃길 안내</a><a href="info.html">준비물 체크리스트</a></div>
+</div>
+<div class="footer-bottom"><span>© 2026 Ulleungtrip</span><span>요금·운항 정보는 변동될 수 있으니 예약 전 공식 채널에서 확인하세요</span></div>
+</div></footer>
+
+<script src="js/main.js"></script>
+<script>
+(function () {
+  var wrap = document.getElementById('plcFilters');
+  wrap.addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return;
+    wrap.querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('on', c === b); });
+    var f = b.dataset.f;
+    document.querySelectorAll('#plcGrid .plc-card').forEach(function (card) {
+      card.style.display = (f === 'all' || (card.dataset.b || '').split(' ').indexOf(f) >= 0) ? '' : 'none';
+    });
+  });
+})();
+</script>
+</body>
+</html>
