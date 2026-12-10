@@ -1723,3 +1723,14 @@ body{background:var(--page);color:var(--ink)}
   .pl-res{grid-template-columns:1fr!important}
   body{background:#fff}
 }
+
+/* Day 탭 → 리스트 포커스 플래시 */
+.pl-day.hl-day{animation:dayFlash 1.5s ease}
+@keyframes dayFlash{0%{box-shadow:0 0 0 2px var(--teal)}100%{box-shadow:0 0 0 2px transparent}}
+
+/* 지도 sticky 보정: 래퍼는 행 전체 높이, 내부만 sticky */
+.pl-mapwrap{position:static;align-self:stretch}
+.pl-mapstick{position:sticky;top:86px}
+@media (max-width:960px){.pl-mapstick{position:static}}
+.panel{overflow:visible}
+.pl-stage{overflow:visible}

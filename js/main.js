@@ -1036,9 +1036,9 @@ var AI_RECO = {
         + '</div>'
         + '<div class="pl-budget" id="plBudget">' + budgetHtml(plan) + '</div>'
         + '<div class="pl-res"><div class="pl-days" id="plDays">' + allDaysHtml() + '</div>'
-        + '<div class="pl-mapwrap"><div class="pl-daytabs">' + dayTabs + '</div>'
+        + '<div class="pl-mapwrap"><div class="pl-mapstick"><div class="pl-daytabs">' + dayTabs + '</div>'
         + '<div class="pl-map"><img src="images/map.jpg" alt="울릉도 지도"><svg class="pl-routes" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div id="plPins"></div></div>'
-        + '<p class="pl-maphint">Day 탭을 누르면 그날의 이동 동선이 지도에 표시돼요. 핀을 누르면 일정에서 위치를 찾아드려요.</p></div></div>'
+        + '<p class="pl-maphint">Day 탭을 누르면 그날의 이동 동선이 지도에 표시돼요. 핀을 누르면 일정에서 위치를 찾아드려요.</p></div></div></div>'
         + '<div class="notice">행마다 <b>대안</b> 버튼으로 배편·식사·관광지를 바꾸면 이후 시각과 예산이 자동으로 다시 계산돼요. ' + (move.k === 'mycar' ? '차량 선적은 선사 사전 예약이 필요해요. ' : '') + '수치는 개발 협의용 예시 데이터예요.</div>';
 
       var svg = resultEl.querySelector('.pl-routes'), pinBox = document.getElementById('plPins');
@@ -1074,8 +1074,27 @@ var AI_RECO = {
         resultEl.querySelectorAll('.pl-daytab').forEach(function (t) { t.classList.toggle('on', parseInt(t.dataset.d, 10) === di); });
         resultEl.querySelectorAll('.pl-day').forEach(function (d) { d.classList.toggle('dim', parseInt(d.dataset.d, 10) !== di); });
       }
+      // Day 탭 클릭 → 해당 일차 일정을 리스트 상단으로 스크롤
+      function focusDayList(di) {
+        var dayEl = resultEl.querySelector('.pl-day[data-d="' + di + '"]');
+        if (!dayEl) return;
+        var y = dayEl.getBoundingClientRect().top + window.pageYOffset - 96;
+        // 마지막 일차도 우측 지도가 화면에 남도록 스크롤 상한 적용 (PC 2단 레이아웃)
+        var res = resultEl.querySelector('.pl-res');
+        if (res && window.innerWidth > 960) {
+          var cap = res.getBoundingClientRect().bottom + window.pageYOffset - window.innerHeight + 24;
+          if (y > cap) y = Math.max(cap, 0);
+        }
+        window.scrollTo({ top: y, behavior: 'smooth' });
+        dayEl.classList.add('hl-day');
+        setTimeout(function () { dayEl.classList.remove('hl-day'); }, 1600);
+      }
       resultEl.querySelectorAll('.pl-daytab').forEach(function (t) {
-        t.addEventListener('click', function () { drawDay(parseInt(t.dataset.d, 10)); });
+        t.addEventListener('click', function () {
+          var di = parseInt(t.dataset.d, 10);
+          drawDay(di);
+          focusDayList(di);
+        });
       });
       drawDay(0);
 
