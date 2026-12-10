@@ -1747,3 +1747,7 @@ body{background:var(--page);color:var(--ink)}
   .steps-tt li::before{left:-29px}
   .steps-tt .st-t{left:-74px;width:40px;font-size:11.5px}
 }
+
+/* 관광지 상세: 아임베뉴 키오스크 QR 버튼 */
+.sp-kiosk{background:#fff;border:1px solid var(--ink);color:var(--ink);justify-content:center}
+.sp-kiosk:hover{background:var(--band)}

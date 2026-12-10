@@ -1484,12 +1484,35 @@ var NEAR_EAT = {
     '<li><i>🗓️</i><div><b>휴무</b><span>' + s.closed + '</span></div></li>' +
     '<li><i>💶</i><div><b>요금</b><span>' + s.fee + '</span></div></li>' +
     '<li><i>📍</i><div><b>주소</b><span>' + s.addr + '</span></div></li>' + '<li><i>📞</i><div><b>연락처</b><span>054-791-**** <small style="color:var(--ink-3)">(공개 준비 중)</small></span></div></li>' + '</ul>' +
-    '<button type="button" class="btn btn-navy tel-btn" style="width:100%;margin-bottom:10px">📞 전화하기</button>' + (SPOT_BOOK[id] ? '<div class="sp-price"><b>' + s.fee + '</b><span>예매 필요</span></div><button type="button" class="btn btn-navy sp-book" style="width:100%">예매하기</button>' : '') + '<a class="btn btn-primary" style="width:100%;text-align:center" target="_blank" rel="noopener" href="' + (s.nv || 'https://map.naver.com/p/search/' + encodeURIComponent('울릉도 ' + s.n)) + '">네이버 지도 길찾기 →</a></div>' +
+    '<button type="button" class="btn btn-navy tel-btn" style="width:100%;margin-bottom:10px">📞 전화하기</button>' + (SPOT_BOOK[id] ? '<div class="sp-price"><b>' + s.fee + '</b><span>예매 필요</span></div><button type="button" class="btn btn-navy sp-book" style="width:100%">예매하기</button><button type="button" class="btn sp-kiosk" style="width:100%;margin-top:10px">📱 아임베뉴 키오스크 QR</button>' : '') + '<a class="btn btn-primary" style="width:100%;text-align:center" target="_blank" rel="noopener" href="' + (s.nv || 'https://map.naver.com/p/search/' + encodeURIComponent('울릉도 ' + s.n)) + '">네이버 지도 길찾기 →</a></div>' +
     (function(){ var mq = SPOT_MQ[id] || ('울릉군 ' + s.n); var emb = 'https://maps.google.com/maps?q=' + encodeURIComponent(mq) + '&z=15&hl=ko&output=embed'; return '<div class="sp-card"><h3>위치</h3><div class="sp-gmap"><iframe src="' + emb + '" loading="lazy" allowfullscreen title="지도"></iframe>' + '<button type="button" class="sp-map-zoom" id="spMapZoom" aria-label="지도 크게 보기" title="크게 보기">⛶</button></div>' + '<div class="sp-maplinks"><a target="_blank" rel="noopener" href="' + (s.nv || 'https://map.naver.com/p/search/' + encodeURIComponent(mq)) + '">네이버 지도 ↗</a>' + '<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mq) + '">구글 지도 ↗</a></div></div>'; })() +
     '</aside></div>';
   box.innerHTML = h;
   var bookBtn = box.querySelector('.sp-book');
   if (bookBtn) bookBtn.addEventListener('click', function () { alert('아직 준비 중입니다.'); });
+  // 아임베뉴 키오스크 QR (발권 대상 시설)
+  function spQrSvg(seed) {
+    var out = '', r = seed || 11;
+    function fnd(x, y, ox, oy) { var a = x - ox, b = y - oy; return (a >= 0 && a <= 6 && b >= 0 && b <= 6) ? (a === 0 || a === 6 || b === 0 || b === 6 || (a >= 2 && a <= 4 && b >= 2 && b <= 4)) : null; }
+    for (var y = 0; y < 21; y++) for (var x = 0; x < 21; x++) {
+      r = (r * 1103515245 + 12345) % 2147483648;
+      var f = fnd(x, y, 0, 0); if (f === null) f = fnd(x, y, 14, 0); if (f === null) f = fnd(x, y, 0, 14);
+      if (f === null) f = (r / 2147483648) > 0.52;
+      if (f) out += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>';
+    }
+    return '<svg viewBox="-1 -1 23 23" class="pl-qrsvg" fill="#1c2554">' + out + '</svg>';
+  }
+  var kioskBtn = box.querySelector('.sp-kiosk');
+  if (kioskBtn) kioskBtn.addEventListener('click', function () {
+    var m = document.createElement('div');
+    m.className = 'pl-qrmodal';
+    m.innerHTML = '<div class="pl-qrbox"><button type="button" class="pl-qrclose" aria-label="닫기">✕</button>'
+      + '<h4>키오스크 발권 QR</h4>' + spQrSvg(s.n.length * 17 + (id ? id.length : 1) * 29)
+      + '<p><b>' + s.n + '</b> 입장권 QR이에요.<br><b>아임베뉴 키오스크</b>에 비추면 현장 발권과<br>원패스 적용이 바로 돼요. 로그인은 필요 없어요.</p>'
+      + '<small>종이 QR 출력 · 모바일 티켓 · 운휴 시 대체 코스 안내 (데모)</small></div>';
+    m.addEventListener('click', function (e) { if (e.target === m || e.target.closest('.pl-qrclose')) m.remove(); });
+    document.body.appendChild(m);
+  });
   var zoomBtn = document.getElementById('spMapZoom');
   if (zoomBtn) zoomBtn.addEventListener('click', function () {
     var mq = SPOT_MQ[id] || ('울릉군 ' + s.n);
