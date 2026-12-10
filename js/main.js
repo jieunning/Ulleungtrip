@@ -143,8 +143,8 @@ function aiAsk(q) {
     pl.href = 'ulleungplace.html';
     pl.innerHTML = '울릉 플레이스';
     if ((location.pathname.split('/').pop() || '') === 'ulleungplace.html') pl.className = 'active';
-    var infoA = links.querySelector('a[href="info.html"]');
-    links.insertBefore(pl, infoA || null);
+    var crsA = links.querySelector('a[href="courses.html"]');
+    links.insertBefore(pl, crsA ? crsA.nextSibling : links.firstChild);
   }
   // 이벤트 바인딩
   var input = document.getElementById('aiInput');
