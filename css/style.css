@@ -1751,3 +1751,68 @@ body{background:var(--page);color:var(--ink)}
 /* 관광지 상세: 아임베뉴 키오스크 QR 버튼 */
 .sp-kiosk{background:#fff;border:1px solid var(--ink);color:var(--ink);justify-content:center}
 .sp-kiosk:hover{background:var(--band)}
+
+/* ════════════════════════════════════════════════
+   Airbnb-style layer 2 — 서브페이지 전면 적용 (12/10)
+   ════════════════════════════════════════════════ */
+body{font-family:"Pretendard Variable",Pretendard,"Wanted Sans Variable","Wanted Sans",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+
+/* 코스/플래너 히어로: 다크 그라데이션 → 화이트 캔버스 */
+.planner-hero{background:#fff;animation:none;color:var(--ink);padding:64px 24px 56px;border-bottom:1px solid var(--line-soft)}
+.planner-hero::before{display:none}
+.ph-blob{display:none}
+.ph-eyebrow{color:var(--ink-3);font-weight:600;letter-spacing:.12em}
+.ph-inner h1,.ph-inner h2{color:var(--ink);font-weight:700;text-shadow:none}
+.ph-inner p{color:var(--ink-2);text-shadow:none}
+.ph-start{background:var(--teal);color:#fff;box-shadow:none;font-weight:600;letter-spacing:0}
+.ph-start:hover{background:var(--teal-dark);color:#fff;transform:none}
+.ph-chips span{background:var(--band);border:1px solid var(--line-soft);color:var(--ink-2);font-weight:500}
+
+/* 별점: 앰버 → 잉크 (Airbnb star-rating) */
+.rating,.rating.big{color:var(--ink);font-weight:600}
+
+/* 태그·칩 공통 톤 */
+.tag{background:var(--band);color:var(--ink-2);font-weight:500}
+
+/* 명소·체험 상세 */
+.sp-back{font-weight:500;color:var(--ink-2)}
+.sp-back:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.sp-crumb{background:transparent;color:var(--ink-2);padding:0;margin-left:0;font-weight:500}
+.sp-headrow h1{color:var(--ink);font-weight:700;font-size:clamp(24px,3vw,32px);letter-spacing:-.4px}
+.sp-eng{font-weight:400}
+.sp-card{border-color:var(--line-soft);box-shadow:none;border-radius:var(--r-xl)}
+.sp-card h3{color:var(--ink);font-weight:600;font-size:17px}
+.sp-sub{font-weight:600}
+.sp-tips li{font-weight:400}
+.sp-near li{background:var(--band);border-color:transparent}
+.ne-l b{font-weight:600}
+.ne-l span{font-weight:400}
+.sp-info b{font-weight:600}
+.sp-price{background:var(--band)}
+.sp-price span{background:var(--ink);color:#fff;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:600}
+
+/* 상세 사이드 버튼 위계: 프라이머리 1개 + 세컨더리 + 텍스트 링크 */
+.sp-sec{background:#fff;border:1px solid var(--ink);color:var(--ink);justify-content:center}
+.sp-sec:hover{background:var(--band)}
+.sp-kiosk{justify-content:center}
+.sp-maplink{display:block;text-align:center;margin-top:14px;font-size:14px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.sp-maplink:hover{color:var(--teal-dark)}
+
+/* 추천 코스 카드·상세 */
+.crs-card{border:1px solid var(--line-soft);box-shadow:none}
+.crs-card:hover{box-shadow:var(--shadow)}
+.crs-card.on{border:2px solid var(--ink);box-shadow:none}
+.crs-detail{border-color:var(--line-soft);box-shadow:none;border-radius:var(--r-xl)}
+.crs-info h3{color:var(--ink);font-weight:600;font-size:21px}
+.crs-stats span{background:var(--band);color:var(--ink);font-weight:500}
+.day h4{color:var(--ink);font-weight:600;font-size:15px}
+.steps li b{font-weight:600}
+.crs-cta{background:var(--teal);box-shadow:none;border-radius:var(--r-md);font-weight:600}
+.crs-cta:hover{background:var(--teal-dark);transform:none;box-shadow:none;color:#fff}
+.crs-mapbtn{border:1px solid var(--line);color:var(--ink);font-weight:500}
+.crs-mapbtn:hover{background:var(--band);color:var(--ink);box-shadow:none}
+.crs-mapbtn.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.crs-fbadge{background:rgba(255,255,255,.96);color:var(--ink);font-weight:600;box-shadow:var(--shadow)}
+.crs-hint{color:var(--ink-2);font-weight:500}
+.sp-price b{color:var(--ink);font-weight:700}
+.pl-blob{display:none}
