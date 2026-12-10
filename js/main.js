@@ -137,14 +137,20 @@ function aiAsk(q) {
     side.insertBefore(hb, side.firstChild);
   }
   // 울릉 플레이스 내비 링크 주입 (전 페이지)
+  // Netlify Pretty URLs가 href를 "/courses" 형태로 재작성하므로 정확일치 대신 키 비교로 찾는다
   var links = document.getElementById('navLinks');
-  if (links && !links.querySelector('a[href="ulleungplace.html"]')) {
-    var pl = document.createElement('a');
-    pl.href = 'ulleungplace.html';
-    pl.innerHTML = '울릉 플레이스';
-    if ((location.pathname.split('/').pop() || '') === 'ulleungplace.html') pl.className = 'active';
-    var crsA = links.querySelector('a[href="courses.html"]');
-    links.insertBefore(pl, crsA ? crsA.nextSibling : links.firstChild);
+  if (links) {
+    var navAll = Array.prototype.slice.call(links.querySelectorAll('a'));
+    var navKey = function (a) { return (a.getAttribute('href') || '').replace(/^\.?\//, '').replace(/\/$/, '').replace(/\.html$/, ''); };
+    if (!navAll.some(function (a) { return navKey(a) === 'ulleungplace'; })) {
+      var pl = document.createElement('a');
+      pl.href = 'ulleungplace.html';
+      pl.innerHTML = '울릉 플레이스';
+      var cur = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+      if (cur === 'ulleungplace') pl.className = 'active';
+      var crsA = navAll.filter(function (a) { return navKey(a) === 'courses'; })[0];
+      links.insertBefore(pl, crsA ? crsA.nextSibling : null);
+    }
   }
   // 이벤트 바인딩
   var input = document.getElementById('aiInput');
